@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T13:11:44+00:00",
+  "title": "Design System: Davi Furtado Portfólio",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#fbfcff",
+        "tonalRamp": [
+          "#0f1b3d",
+          "#002080",
+          "#002db2",
+          "#0040ff",
+          "#3d6eff",
+          "#7a9cff",
+          "#b2c6ff",
+          "#ebeefa"
+        ]
+      },
+      "grid-minor": {
+        "role": "neutral",
+        "displayName": "Quadrícula Fina",
+        "canonical": "#e2ebfa",
+        "tonalRamp": [
+          "#162236",
+          "#13346d",
+          "#1a4a98",
+          "#2569da",
+          "#5a8de3",
+          "#8eb1ec",
+          "#bed2f4",
+          "#edf1f8"
+        ]
+      },
+      "grid-major": {
+        "role": "neutral",
+        "displayName": "Quadrícula Forte",
+        "canonical": "#c9daf4",
+        "tonalRamp": [
+          "#172335",
+          "#16376a",
+          "#1e4d94",
+          "#2b6ed4",
+          "#5e91de",
+          "#91b4e9",
+          "#bfd3f2",
+          "#edf1f7"
+        ]
+      },
+      "ballpoint-ink": {
+        "role": "primary",
+        "displayName": "Tinta Esferográfica",
+        "canonical": "#1d3fbf",
+        "tonalRamp": [
+          "#151c37",
+          "#11256f",
+          "#18339b",
+          "#2249dd",
+          "#5775e5",
+          "#8ca0ee",
+          "#bdc8f5",
+          "#edeff8"
+        ]
+      },
+      "ink-deep": {
+        "role": "primary",
+        "displayName": "Tinta Funda",
+        "canonical": "#142a85",
+        "tonalRamp": [
+          "#151c37",
+          "#11236f",
+          "#17319b",
+          "#2146de",
+          "#5772e6",
+          "#8c9fee",
+          "#bcc7f5",
+          "#edeff8"
+        ]
+      },
+      "ink-text": {
+        "role": "neutral",
+        "displayName": "Texto Escuro",
+        "canonical": "#141b3a",
+        "tonalRamp": [
+          "#1b1f31",
+          "#212c5f",
+          "#2e3e85",
+          "#4158be",
+          "#6f80cd",
+          "#9ca8dd",
+          "#c6cdeb",
+          "#eff0f6"
+        ]
+      },
+      "pencil-muted": {
+        "role": "neutral",
+        "displayName": "Grafite Apagado",
+        "canonical": "#44507a",
+        "tonalRamp": [
+          "#20232d",
+          "#2e3652",
+          "#404b73",
+          "#5b6ba4",
+          "#838fba",
+          "#aab2d0",
+          "#ced3e4",
+          "#f0f1f4"
+        ]
+      },
+      "teacher-red": {
+        "role": "secondary",
+        "displayName": "Caneta de Professor",
+        "canonical": "#c81e32",
+        "tonalRamp": [
+          "#371519",
+          "#6f111c",
+          "#9b1727",
+          "#de2137",
+          "#e65667",
+          "#ee8c97",
+          "#f5bcc3",
+          "#f8edee"
+        ]
+      },
+      "highlighter": {
+        "role": "tertiary",
+        "displayName": "Marca-texto",
+        "canonical": "#ffe14d",
+        "tonalRamp": [
+          "#3d350f",
+          "#806a00",
+          "#b29400",
+          "#ffd400",
+          "#ffde3d",
+          "#ffe97a",
+          "#fff2b2",
+          "#faf7eb"
+        ]
+      },
+      "tape": {
+        "role": "tertiary",
+        "displayName": "Fita Crepe",
+        "canonical": "#f6e28c",
+        "tonalRamp": [
+          "#3a3213",
+          "#766209",
+          "#a6890d",
+          "#ecc313",
+          "#f1d24b",
+          "#f5e084",
+          "#f9edb8",
+          "#f9f6ec"
+        ]
+      },
+      "clip-gray": {
+        "role": "neutral",
+        "displayName": "Cinza de Clipe",
+        "canonical": "#4d5876",
+        "tonalRamp": [
+          "#20232d",
+          "#2e3652",
+          "#404b73",
+          "#5b6ba4",
+          "#838fba",
+          "#aab2d0",
+          "#ced3e4",
+          "#f0f1f4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Nome na abertura, escrito na tela."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de seção sobre marca-texto."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nomes de projeto."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Leitura corrida, até 62ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Carimbos de status."
+      }
+    },
+    "shadows": [
+      {
+        "name": "taped-photo",
+        "value": "0 18px 30px -16px rgba(20,42,133,0.5)",
+        "purpose": "Foto presa na folha."
+      },
+      {
+        "name": "printed-page",
+        "value": "0 22px 36px -22px rgba(20,42,133,0.55)",
+        "purpose": "Resumo do artigo preso com clipe."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-ink",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Exponential ease-out para tinta, carimbos, abas e hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "1000px"
+      },
+      {
+        "name": "tablet",
+        "value": "960px"
+      },
+      {
+        "name": "menu",
+        "value": "860px"
+      },
+      {
+        "name": "phone",
+        "value": "620px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação principal de um projeto (Acessar site, Ler o artigo).",
+      "html": "<a class=\"ds-button\" href=\"#\">Acessar site</a>",
+      "css": ".ds-button{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:10px;background:#1d3fbf;border:2px solid #1d3fbf;color:#fff;font:700 1rem \"Atkinson Hyperlegible Next\",system-ui,sans-serif;text-decoration:none;transition:background-color .2s,color .2s}.ds-button:hover{background:#fbfcff;color:#1d3fbf}.ds-button:focus-visible{outline:3px solid #c81e32;outline-offset:3px}"
+    },
+    {
+      "name": "Index Tab",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Aba de índice; a ativa fica em tinta cheia.",
+      "html": "<a class=\"ds-tab\" href=\"#\">Projetos</a> <a class=\"ds-tab ds-tab-active\" href=\"#\">Artigo</a>",
+      "css": ".ds-tab{display:inline-block;padding:9px 18px 8px;min-height:44px;border:2px solid #c9daf4;border-bottom:0;border-radius:12px 12px 0 0;background:#fbfcff;color:#44507a;font:700 .97rem \"Atkinson Hyperlegible Next\",system-ui,sans-serif;text-decoration:none}.ds-tab:hover{color:#1d3fbf;border-color:#1d3fbf}.ds-tab-active{background:#1d3fbf;border-color:#1d3fbf;color:#fff}.ds-tab:focus-visible{outline:3px solid #c81e32;outline-offset:3px}"
+    },
+    {
+      "name": "Status Stamp",
+      "kind": "chip",
+      "refersTo": "stamp",
+      "description": "Carimbo vermelho com status real do projeto.",
+      "html": "<span class=\"ds-stamp\">No ar</span>",
+      "css": ".ds-stamp{display:inline-block;font:700 .74rem ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#c81e32;border:2px solid #c81e32;border-radius:4px;padding:3px 9px 2px;background:rgba(251,252,255,.82);transform:rotate(-5deg)}"
+    },
+    {
+      "name": "Project Entry",
+      "kind": "card",
+      "refersTo": "",
+      "description": "Entrada de projeto sem caixa, com linha de tinta no topo.",
+      "html": "<article class=\"ds-entry\"><h3>PyleTree</h3><p>Biblioteca e ferramenta de linha de comando em Python.</p><ul class=\"ds-notes\"><li>Python</li><li>CLI</li></ul></article>",
+      "css": ".ds-entry{padding-top:20px;border-top:2px solid #1d3fbf;max-width:420px;font-family:\"Atkinson Hyperlegible Next\",system-ui,sans-serif;color:#141b3a}.ds-entry h3{margin:0 0 12px;font:700 1.9rem Kalam,\"Segoe Print\",cursive;color:#1d3fbf}.ds-notes{display:flex;gap:6px 22px;list-style:none;margin:0;padding:0;font:700 .8rem ui-monospace,Consolas,monospace;color:#44507a}.ds-notes li:before{content:\"\";display:inline-block;width:18px;border-top:2px solid #c81e32;margin-right:8px;vertical-align:middle}"
+    },
+    {
+      "name": "Highlighted Heading",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Título de seção em caligrafia sobre marca-texto.",
+      "html": "<h2 class=\"ds-heading\"><span>Projetos</span></h2>",
+      "css": ".ds-heading{margin:0;font:700 2.6rem Kalam,\"Segoe Print\",cursive;color:#1d3fbf}.ds-heading span{background:linear-gradient(transparent 58%,#ffe14d 58%,#ffe14d 92%,transparent 92%);padding:0 .15em}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Graph-Paper Notebook",
+    "overview": "O site é uma única folha de caderno quadriculado de um estudante. Tudo está escrito à caneta azul, corrigido com caneta vermelha e marcado com marca-texto amarelo. Uma linha de tinta atravessa a página inteira e cada projeto é carimbado com o status real.",
+    "keyCharacteristics": [
+      "Papel quadriculado azul-claro com linha mais forte a cada cinco quadrados.",
+      "Uma tinta, uma caneta de correção, um marca-texto.",
+      "Títulos em caligrafia, texto em sans hiperlegível, dados e carimbos em mono.",
+      "Carimbos vermelhos só para status real.",
+      "Linha de tinta contínua ligando seções."
+    ],
+    "rules": [
+      {
+        "name": "The Three Pens Rule",
+        "body": "Azul escreve, vermelho corrige e carimba, amarelo destaca. Nenhuma outra cor de acento entra na página.",
+        "section": "colors"
+      },
+      {
+        "name": "The Real Status Rule",
+        "body": "Vermelho em carimbo só afirma fatos verificáveis do projeto (no ar, código, publicado).",
+        "section": "colors"
+      },
+      {
+        "name": "The Voice Split Rule",
+        "body": "Caligrafia é voz; sans é leitura; mono é dado.",
+        "section": "typography"
+      },
+      {
+        "name": "The Taped-Only Rule",
+        "body": "Só o que está fisicamente colado ou preso na folha projeta sombra.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do manter uma só tinta azul (#1d3fbf) para escrever e uma só caneta vermelha (#c81e32) para corrigir e carimbar.",
+      "Do desenhar a quadrícula só como papel de fundo da folha (28px e 140px).",
+      "Do usar a linha de tinta contínua para ligar novas seções e carimbar apenas fatos verificáveis.",
+      "Do manter títulos em Kalam Bold e texto corrido em Atkinson Hyperlegible Next, com 4.5:1 de contraste ou mais.",
+      "Do respeitar prefers-reduced-motion: tudo visível e parado, linha de tinta completa."
+    ],
+    "donts": [
+      "Don't voltar ao visual escuro de template de desenvolvedor com grade de cards iguais.",
+      "Don't usar emoji ou glifos como ícones.",
+      "Don't colocar sombra em cartões ou botões; só em objetos colados.",
+      "Don't usar easing com repique; a entrada dos carimbos usa ease-out exponencial.",
+      "Don't criar carimbos de identidade ou notas inventadas."
+    ]
+  }
+}

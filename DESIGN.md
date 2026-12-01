@@ -1,0 +1,218 @@
+---
+name: Davi Furtado Portfólio
+description: Uma folha de caderno quadriculado onde uma única linha de tinta azul liga os projetos, carimbados em vermelho com o status real.
+colors:
+  paper: '#fbfcff'
+  grid-minor: '#e2ebfa'
+  grid-major: '#c9daf4'
+  ballpoint-ink: '#1d3fbf'
+  ink-deep: '#142a85'
+  ink-text: '#141b3a'
+  pencil-muted: '#44507a'
+  teacher-red: '#c81e32'
+  highlighter: '#ffe14d'
+  tape: '#f6e28c'
+  clip-gray: '#4d5876'
+typography:
+  display:
+    fontFamily: "Kalam, 'Segoe Print', 'Bradley Hand', cursive"
+    fontSize: 'clamp(2.8rem, 7.4vw, 6rem)'
+    fontWeight: 700
+    lineHeight: 1.04
+    letterSpacing: '-0.02em'
+  headline:
+    fontFamily: "Kalam, 'Segoe Print', 'Bradley Hand', cursive"
+    fontSize: 'clamp(2rem, 4.4vw, 3.2rem)'
+    fontWeight: 700
+    lineHeight: 1.1
+  title:
+    fontFamily: "Kalam, 'Segoe Print', 'Bradley Hand', cursive"
+    fontSize: 'clamp(1.6rem, 2.4vw, 2.1rem)'
+    fontWeight: 700
+    lineHeight: 1.15
+  body:
+    fontFamily: "'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, sans-serif"
+    fontSize: '1.0625rem'
+    fontWeight: 400
+    lineHeight: 1.6
+  label:
+    fontFamily: "'JetBrains Mono Portfolio', ui-monospace, Consolas, monospace"
+    fontSize: '0.74rem'
+    fontWeight: 700
+    lineHeight: 1.4
+    letterSpacing: '0.14em'
+rounded:
+  stamp: '4px'
+  tile: '8px'
+  button: '10px'
+  tab: '12px'
+  pill: '999px'
+spacing:
+  square: '28px'
+  gutter: '56px'
+  entry-gap: '56px'
+components:
+  button-primary:
+    backgroundColor: '{colors.ballpoint-ink}'
+    textColor: '#ffffff'
+    rounded: '{rounded.button}'
+    padding: '8px 18px'
+    height: '44px'
+  button-primary-hover:
+    backgroundColor: '{colors.paper}'
+    textColor: '{colors.ballpoint-ink}'
+  tab:
+    backgroundColor: '{colors.paper}'
+    textColor: '{colors.pencil-muted}'
+    rounded: '{rounded.tab}'
+    padding: '9px 18px 8px'
+  tab-active:
+    backgroundColor: '{colors.ballpoint-ink}'
+    textColor: '#ffffff'
+  stamp:
+    textColor: '{colors.teacher-red}'
+    rounded: '{rounded.stamp}'
+    typography: '{typography.label}'
+    padding: '3px 9px 2px'
+---
+
+# Design System: Davi Furtado Portfólio
+
+## Overview
+
+**Creative North Star: "The Graph-Paper Notebook"**
+
+O site é uma única folha de caderno quadriculado de um estudante. Tudo está escrito à caneta azul, corrigido com caneta vermelha e marcado com marca-texto amarelo. Uma linha de tinta atravessa a página inteira, liga cada seção e desenha-se conforme a rolagem; cada projeto é carimbado com o status real (no ar, código, publicado). A personalidade é de quem mostra o que construiu, sem fingir um currículo que não existe.
+
+A densidade é média e respirada: entradas separadas por uma linha de tinta, tipografia manuscrita só onde há voz (nomes e títulos) e uma sans muito legível onde há leitura. O movimento é um relógio único: a tinta corre em velocidade de caneta, os carimbos batem uma vez e o resto fica parado.
+
+Rejeição confirmada: a aparência de "template de desenvolvedor" (fundo escuro, grade de cards iguais, selos de tecnologia) do site anterior.
+
+**Key Characteristics:**
+
+- Papel quadriculado azul-claro com linha mais forte a cada cinco quadrados.
+- Uma tinta (azul esferográfica), uma caneta de correção (vermelha), um marca-texto (amarelo).
+- Títulos em caligrafia, texto em sans hiperlegível, dados e carimbos em mono.
+- Carimbos vermelhos só para status real; nunca para rótulos de identidade.
+- Linha de tinta contínua ligando seções, com ponta vermelha enquanto desenha.
+
+## Colors
+
+Paleta restrita e de material de papelaria: papel azulado, tinta, vermelho de professor e amarelo de marca-texto.
+
+### Primary
+
+- **Tinta Esferográfica** (#1d3fbf): títulos, linha de tinta, links, botão primário e aba ativa.
+- **Tinta Funda** (#142a85): estado de hover de links e sombra tonal das fotos.
+
+### Secondary
+
+- **Caneta de Professor** (#c81e32): carimbos, círculo do botão de chamada, sublinhado do nome, ponta da tinta e pequenos traços das anotações.
+
+### Tertiary
+
+- **Marca-texto** (#ffe14d): faixa atrás dos títulos de seção e do e-mail.
+- **Fita Crepe** (#f6e28c, 72% de opacidade): fita que prende a foto.
+- **Cinza de Clipe** (#4d5876): clipe que prende a folha do artigo.
+
+### Neutral
+
+- **Papel** (#fbfcff): fundo de toda a página e superfície de botões e abas.
+- **Quadrícula Fina** (#e2ebfa) e **Quadrícula Forte** (#c9daf4): linhas do papel (28px e 140px) e divisórias de lista.
+- **Texto Escuro** (#141b3a): corpo de texto.
+- **Grafite Apagado** (#44507a): textos secundários, rótulos mono e abas inativas.
+
+### Named Rules
+
+**The Three Pens Rule.** Azul escreve, vermelho corrige e carimba, amarelo destaca. Nenhuma outra cor de acento entra na página.
+
+**The Real Status Rule.** Vermelho em carimbo só afirma fatos verificáveis do projeto (no ar, código, publicado). Identidade e descrição são texto comum.
+
+## Typography
+
+**Display Font:** Kalam Bold (com Segoe Print, Bradley Hand, cursive)
+**Body Font:** Atkinson Hyperlegible Next (com system-ui)
+**Label/Mono Font:** JetBrains Mono Bold (já existente no projeto)
+
+**Character:** caligrafia de caderno escolar com legibilidade real nos títulos, par com uma sans desenhada para leitura. A mono aparece só onde há dado ou carimbo.
+
+### Hierarchy
+
+- **Display** (700, clamp(2.8rem, 7.4vw, 6rem), 1.04): o nome "Davi Furtado" na abertura, "escrito" na tela.
+- **Headline** (700, clamp(2rem, 4.4vw, 3.2rem), 1.1): títulos de seção, sobre marca-texto.
+- **Title** (700, clamp(1.6rem, 2.4vw, 2.1rem), 1.15): nomes de projeto; os projetos em destaque usam até 2.6rem.
+- **Body** (400, 1.0625rem, 1.6): descrições, com medida de até 62ch; o texto de abertura usa 500 e até 1.3rem.
+- **Label** (700, 0.74rem, 0.14em, maiúsculas): carimbos. Anotações de tecnologia usam a mono a 0.8rem sem maiúsculas.
+
+### Named Rules
+
+**The Voice Split Rule.** Caligrafia é voz (nomes, títulos, chamadas); sans é leitura; mono é dado. Nunca misture os papéis.
+
+## Layout
+
+Uma folha única com uma coluna de conteúdo de até 1180px e uma margem esquerda de 56px (30px no celular) onde corre a linha de tinta. As seções ficam sobre a quadrícula sem caixas. Os projetos usam uma grade de 12 colunas com larguras variadas (7/5, 5/7 e depois blocos de 4) separados por 56px; em telas até 960px passam a 2 colunas e até 620px a 1. O espaço vertical entre seções é clamp(56px, 8vw, 104px), sempre maior acima do título que abaixo. A abertura é compacta (até 520px) para que o primeiro projeto já apareça na primeira tela; no celular a foto fica ao lado da saudação.
+
+## Elevation & Depth
+
+Plano por padrão: a hierarquia vem do traço (linhas de tinta de 2px) e não de sombras. Sombra existe apenas em objetos "colados" na folha.
+
+### Shadow Vocabulary
+
+- **Foto colada** (`box-shadow: 0 18px 30px -16px rgba(20, 42, 133, 0.5)`): a foto presa com fita.
+- **Folha impressa** (`box-shadow: 0 22px 36px -22px rgba(20, 42, 133, 0.55)`): o resumo do artigo preso com clipe.
+
+### Named Rules
+
+**The Taped-Only Rule.** Só o que está fisicamente colado ou preso na folha projeta sombra. Cartões e botões não flutuam.
+
+## Shapes
+
+Cantos pequenos e honestos de papelaria: carimbos (4px), ícones em ladrilho escuro (8px), botões (10px) abas de índice com cantos superiores de 12px e o seletor de idioma em cápsula (999px). A linha de tinta e os círculos do botão de chamada são traços à mão (geometria vetorial), nunca ilustrações. Nenhuma forma de máscara imita contornos orgânicos.
+
+## Components
+
+### Buttons
+
+- **Shape:** cantos de 10px, altura mínima de 44px.
+- **Primary:** fundo Tinta Esferográfica, texto branco, padding 8px 18px, peso 700.
+- **Hover / Focus:** inverte para fundo Papel com texto azul (borda de 2px azul mantida); foco com contorno vermelho de 3px.
+- **Secondary:** link sublinhado em azul, peso 700, altura de toque de 44px.
+- **Chamada principal:** texto manuscrito vermelho dentro de um círculo vermelho traçado à mão, que "se desenha" na abertura.
+
+### Navigation
+
+Abas de índice no topo da folha: inativas em Papel com borda fina e texto Grafite; a ativa em tinta cheia com texto branco (dois estados claros). O seletor PT/EN é um par de botões em cápsula com `aria-pressed`. No celular, as abas viram uma lista dentro do botão "Menu".
+
+### Stamp
+
+Carimbo vermelho em mono maiúscula, caixa de 2px, 4px de raio, girado -5°. Entra uma vez, de escala 1.7 a 1 com ease exponencial, quando a entrada chega à tela.
+
+### Project Entry
+
+Entrada sem caixa: linha de tinta de 2px no topo, título manuscrito, descrição, anotações de tecnologia com traço vermelho de 18px como linha de chamada e botões. No hover sobe 4px.
+
+### Printed Page (artigo)
+
+Folha branca presa por um clipe cinza, levemente girada (-0.8°), com carimbo "Publicado" e um gráfico de movimento em plano inclinado em linhas de tinta.
+
+### Tech Tile
+
+Ícones de tecnologia ficam sobre ladrilhos escuros de 30px (8px de raio), porque vários ícones do projeto são brancos e somem no papel.
+
+## Do's and Don'ts
+
+### Do:
+
+- **Do** manter uma só tinta azul (#1d3fbf) para escrever e uma só caneta vermelha (#c81e32) para corrigir e carimbar.
+- **Do** desenhar a quadrícula só como papel de fundo da folha (28px e 140px).
+- **Do** usar a linha de tinta contínua para ligar novas seções e carimbar apenas fatos verificáveis.
+- **Do** manter títulos em Kalam Bold e texto corrido em Atkinson Hyperlegible Next, com 4.5:1 de contraste ou mais.
+- **Do** respeitar `prefers-reduced-motion`: tudo visível e parado, linha de tinta completa.
+
+### Don't:
+
+- **Don't** voltar ao visual escuro de template de desenvolvedor com grade de cards iguais.
+- **Don't** usar emoji ou glifos como ícones.
+- **Don't** colocar sombra em cartões ou botões; só em objetos colados.
+- **Don't** usar easing com repique; a entrada dos carimbos usa ease-out exponencial.
+- **Don't** criar carimbos de identidade ou notas inventadas.

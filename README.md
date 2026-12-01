@@ -10,6 +10,7 @@ O site apresenta:
 - tecnologias e ferramentas estudadas;
 - projetos desenvolvidos;
 - contato e link para o GitHub;
+- artigo publicado no SBC-EB 2026;
 - suporte aos idiomas português e inglês;
 - layout responsivo.
 
@@ -37,7 +38,7 @@ Depois, acesse `http://localhost:8000`.
 
 ```text
 ./
-├── assets/     # Imagens, ícones e bandeiras
+├── assets/     # Imagens, ícones, bandeiras e fontes
 ├── css/        # Folhas de estilo
 ├── js/         # Scripts de interação e troca de idioma
 ├── index.html

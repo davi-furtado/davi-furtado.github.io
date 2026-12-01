@@ -7,9 +7,28 @@
       name="description"
       content="Portfólio de Davi, estudante de Informática interessado em desenvolvimento web, backend e Python."
     />
+    <meta name="theme-color" content="#fbfcff" />
+    <link rel="canonical" href="https://davi-furtado.github.io/" />
 
     <title>Davi Furtado | Portfólio</title>
 
+    <script>
+      document.documentElement.classList.add('js')
+    </script>
+    <link
+      rel="preload"
+      href="assets/fonts/Kalam-Bold.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/AtkinsonHyperlegibleNext.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
     <link rel="stylesheet" href="src/css/bootstrap.min.css" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
@@ -21,601 +40,168 @@
       data-en="Skip to content"
       >Ir para o conteúdo</a
     >
-    <nav
-      class="navbar navbar-expand-lg sticky-top border-bottom"
-      aria-label="Principal"
-    >
-      <div class="container">
-        <a class="navbar-brand fw-bold" href="#home">Davi Furtado</a>
-        <button
-          class="navbar-toggler border-secondary"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#mainNav"
-          aria-controls="mainNav"
-          aria-expanded="false"
-          aria-label="Abrir menu"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="mainNav">
-          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-            <li class="nav-item">
-              <a class="nav-link" href="#about" data-pt="Sobre" data-en="About"
-                >Sobre</a
-              >
-            </li>
-            <li class="nav-item">
-              <a
-                class="nav-link"
-                href="#skills"
-                data-pt="Tecnologias"
-                data-en="Technologies"
-                >Tecnologias</a
-              >
-            </li>
-            <li class="nav-item">
-              <a
-                class="nav-link"
-                href="#projects"
-                data-pt="Projetos"
-                data-en="Projects"
-                >Projetos</a
-              >
-            </li>
-            <li class="nav-item">
-              <a
-                class="nav-link"
-                href="#contact"
-                data-pt="Contato"
-                data-en="Contact"
-                >Contato</a
-              >
-            </li>
-            <li class="nav-item">
-              <div class="dropdown">
-                <button
-                  id="language"
-                  class="btn btn-sm btn-outline-secondary dropdown-toggle d-flex align-items-center gap-2"
-                  type="button"
-                  aria-expanded="false"
-                  aria-haspopup="true"
-                  aria-controls="languageMenu"
-                  aria-label="Idioma: Português"
-                >
-                  <img
-                    src="assets/flags/brazil.svg"
-                    alt=""
-                    width="20"
-                    height="14"
-                  />
-                  <span>PT</span>
-                </button>
-                <ul
-                  id="languageMenu"
-                  class="dropdown-menu dropdown-menu-end bg-dark border-secondary"
-                >
-                  <li>
-                    <button
-                      class="dropdown-item language-option text-light d-flex align-items-center gap-2"
-                      type="button"
-                      data-language="pt"
-                    >
-                      <img
-                        src="assets/flags/brazil.svg"
-                        alt=""
-                        width="20"
-                        height="14"
-                      />
-                      <span>Português</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button
-                      class="dropdown-item language-option text-light d-flex align-items-center gap-2"
-                      type="button"
-                      data-language="en"
-                    >
-                      <img
-                        src="assets/flags/united-states.svg"
-                        alt=""
-                        width="20"
-                        height="14"
-                      />
-                      <span>English</span>
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-    </nav>
 
-    <header id="home" class="hero">
-      <div class="container py-5">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-8">
-            <p
-              class="status mb-4"
-              data-pt="Estudante de Informática"
-              data-en="Information Technology student"
+    <header class="tabs">
+      <nav class="tabs-inner" aria-label="Principal">
+        <a class="brand" href="#home">Davi Furtado</a>
+        <button
+          class="menu-btn"
+          id="menuButton"
+          type="button"
+          aria-expanded="false"
+          aria-controls="tabList"
+          data-pt="Menu"
+          data-en="Menu"
+        >
+          Menu
+        </button>
+        <ul class="tab-list" id="tabList">
+          <li>
+            <a
+              class="tab"
+              href="#projects"
+              data-pt="Projetos"
+              data-en="Projects"
+              >Projetos</a
             >
-              Estudante de Informática
-            </p>
-            <div class="hero-title mb-4">
-              <h1
-                class="fw-bold m-0"
+          </li>
+          <li>
+            <a class="tab" href="#article" data-pt="Artigo" data-en="Article"
+              >Artigo</a
+            >
+          </li>
+          <li>
+            <a class="tab" href="#about" data-pt="Sobre" data-en="About"
+              >Sobre</a
+            >
+          </li>
+          <li>
+            <a
+              class="tab"
+              href="#skills"
+              data-pt="Tecnologias"
+              data-en="Technologies"
+              >Tecnologias</a
+            >
+          </li>
+          <li>
+            <a class="tab" href="#contact" data-pt="Contato" data-en="Contact"
+              >Contato</a
+            >
+          </li>
+        </ul>
+        <div class="lang" role="group" aria-label="Idioma">
+          <button type="button" data-language="pt" aria-pressed="true">
+            PT
+          </button>
+          <button type="button" data-language="en" aria-pressed="false">
+            EN
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <div class="sheet" id="sheet">
+      <svg class="ink" id="ink" aria-hidden="true" focusable="false">
+        <path class="ink-path" d="" />
+        <circle class="ink-tip" r="0" cx="0" cy="0" />
+      </svg>
+
+      <header id="home" class="hero">
+        <div class="wrap">
+          <div class="hero-grid">
+            <div>
+              <h1 data-ink>
+                <span class="write">Davi Furtado</span>
+              </h1>
+              <svg
+                class="underline"
+                viewBox="0 0 440 18"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  pathLength="1"
+                  d="M4 11 C 70 3, 150 15, 230 8 S 380 4, 436 10"
+                />
+              </svg>
+              <p
+                class="greeting"
                 data-pt="Olá, eu sou o Davi!"
-                data-en="Hello, I'm Davi!"
+                data-en="Hello, I&#x27;m Davi!"
               >
                 Olá, eu sou o Davi!
-              </h1>
-              <span class="fs-1 wave" aria-hidden="true">👋</span>
+              </p>
+              <p
+                class="status"
+                data-pt="Estudante de Informática"
+                data-en="Information Technology student"
+              >
+                Estudante de Informática
+              </p>
+              <p
+                class="lead"
+                data-pt="Tenho interesse em desenvolvimento web, desenvolvimento backend e Python. Estou construindo minhas habilidades por meio de projetos, estudos e experiências práticas."
+                data-en="I am interested in web development, backend development, and Python. I am building my skills through projects, study, and hands-on experience."
+              >
+                Tenho interesse em desenvolvimento web, desenvolvimento backend
+                e Python. Estou construindo minhas habilidades por meio de
+                projetos, estudos e experiências práticas.
+              </p>
+              <a class="circled" href="#projects">
+                <svg
+                  viewBox="0 0 300 70"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    vector-effect="non-scaling-stroke"
+                    d="M26 20 C 60 4, 200 2, 278 16 C 300 24, 296 52, 250 60 C 190 70, 70 68, 28 54 C 4 44, 10 22, 70 12"
+                  />
+                </svg>
+                <span
+                  data-pt="Conheça meus projetos"
+                  data-en="Explore my projects"
+                  >Conheça meus projetos</span
+                >
+              </a>
             </div>
-            <p
-              class="lead hero-text mb-4 fw-semibold"
-              data-pt="Tenho interesse em desenvolvimento web, desenvolvimento backend e Python. Estou construindo minhas habilidades por meio de projetos, estudos e experiências práticas."
-              data-en="I am interested in web development, backend development, and Python. I am building my skills through projects, study, and hands-on experience."
-            >
-              Tenho interesse em desenvolvimento web, desenvolvimento backend e
-              Python. Estou construindo minhas habilidades por meio de projetos,
-              estudos e experiências práticas.
-            </p>
-            <a
-              class="btn btn-primary btn-lg"
-              href="#projects"
-              data-pt="Conheça meus projetos"
-              data-en="Explore my projects"
-              >Conheça meus projetos</a
-            >
-          </div>
-          <div class="col-lg-4">
-            <div class="portrait">
+            <figure class="portrait">
               <img
                 src="assets/me.jpg"
                 alt="Foto de Davi"
                 width="320"
                 height="320"
               />
-              <div class="code-card" aria-hidden="true">
-                <div class="bar"><i></i><i></i><i></i></div>
-                <pre><span class="ln" style="--i:0"><span class="k">class</span> Davi:</span><span class="ln" style="--i:1">  stack = [<span class="s">"Python"</span>,</span><span class="ln" style="--i:2">           <span class="s">"Web"</span>, <span class="s">"APIs"</span>]</span><span class="ln" style="--i:3">  <span class="c"># sempre aprendendo</span></span><span class="ln" style="--i:4">  status = <span class="s">"build"</span><span class="caret"></span></span></pre>
-              </div>
-            </div>
+              <figcaption
+                data-pt="Davi, 2º ano de Informática"
+                data-en="Davi, 2nd-year IT student"
+              >
+                Davi, 2º ano de Informática
+              </figcaption>
+            </figure>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
 
-    <main id="main" tabindex="-1">
-      <section id="about" class="container py-5">
-        <h2 class="section-title" data-pt="Sobre mim" data-en="About me">
-          Sobre mim
-        </h2>
-        <p
-          class="lead text-muted col-lg-9 fw-semibold"
-          data-pt="Sou estudante do 2º ano do Curso Técnico em Informática Integrado ao Ensino Médio. Atualmente estou aprofundando meus conhecimentos em desenvolvimento web, com foco no front-end e no back-end."
-          data-en="I am a second-year student in a technical high school program in Information Technology. I am currently deepening my knowledge of web development, focusing on both front end and back end."
-        >
-          Sou estudante do 2º ano do Curso Técnico em Informática Integrado ao
-          Ensino Médio. Atualmente estou aprofundando meus conhecimentos em
-          desenvolvimento web, com foco no front-end e no back-end.
-        </p>
-      </section>
-
-      <section id="skills" class="container py-5">
-        <h2
-          class="section-title"
-          data-pt="Tecnologias e ferramentas"
-          data-en="Technologies and tools"
-        >
-          Tecnologias e ferramentas
-        </h2>
-        <div class="technology-panel rounded-3 border p-4">
-          <div class="row g-4">
-            <div class="col-md-6 col-lg-3">
-              <h3
-                class="h5"
-                data-pt="Programação e desenvolvimento"
-                data-en="Programming and development"
+      <main id="main" tabindex="-1">
+        <section id="projects" class="sec">
+          <div class="wrap">
+            <h2 class="sec-title" data-ink>
+              <span class="hl" data-pt="Projetos" data-en="Projects"
+                >Projetos</span
               >
-                Programação e desenvolvimento
-              </h3>
-              <div class="mt-3">
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/python.svg" alt="" />Python</span
+            </h2>
+            <div class="entries">
+              <article class="entry w7" data-ink>
+                <span class="stamp" data-pt="Código" data-en="Code"
+                  >Código</span
                 >
-                <span class="badge badge-tech"
-                  ><img
-                    src="assets/icons/javascript.svg"
-                    alt=""
-                  />JavaScript</span
-                >
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/html5.svg" alt="" />HTML5</span
-                >
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/css3.svg" alt="" />CSS3</span
-                >
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/react.svg" alt="" />React</span
-                >
-                <span class="badge badge-tech"
-                  ><img
-                    src="assets/icons/bootstrap.svg"
-                    alt=""
-                  />Bootstrap</span
-                >
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/jekyll.svg" alt="" />Jekyll</span
-                >
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/fastapi.svg" alt="" />FastAPI</span
-                >
-                <span class="badge badge-tech"
-                  ><img
-                    src="assets/icons/sqlalchemy.svg"
-                    alt=""
-                  />SQLAlchemy</span
-                >
-              </div>
-            </div>
-            <div class="col-md-6 col-lg-3">
-              <h3
-                class="h5"
-                data-pt="Dados e formatos"
-                data-en="Data and formats"
-              >
-                Dados e formatos
-              </h3>
-              <div class="mt-3">
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/pandas.svg" alt="" />Pandas</span
-                >
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/json.svg" alt="" />JSON</span
-                >
-                <span class="badge badge-tech">CSV</span>
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/markdown.svg" alt="" />Markdown</span
-                >
-              </div>
-            </div>
-            <div class="col-md-6 col-lg-3">
-              <h3 class="h5" data-pt="Bancos de dados" data-en="Databases">
-                Bancos de dados
-              </h3>
-              <div class="mt-3">
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/mysql.svg" alt="" />MySQL</span
-                >
-                <span class="badge badge-tech"
-                  ><img
-                    src="assets/icons/postgresql.svg"
-                    alt=""
-                  />PostgreSQL</span
-                >
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/sqlite.svg" alt="" />SQLite</span
-                >
-              </div>
-            </div>
-            <div class="col-md-6 col-lg-3">
-              <h3 class="h5" data-pt="Ferramentas" data-en="Tools">
-                Ferramentas
-              </h3>
-              <div class="mt-3">
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/git.svg" alt="" />Git</span
-                >
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/github.svg" alt="" />GitHub</span
-                >
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/vscode.svg" alt="" />VS Code</span
-                >
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/obsidian.svg" alt="" />Obsidian</span
-                >
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/notion.svg" alt="" />Notion</span
-                >
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="learning" class="container py-5">
-        <h2
-          class="section-title"
-          data-pt="Quero aprender futuramente"
-          data-en="Future learning goals"
-        >
-          Quero aprender futuramente
-        </h2>
-        <div class="technology-panel rounded-3 border p-4">
-          <div class="row g-4">
-            <div class="col-md-4">
-              <h3
-                class="h5"
-                data-pt="Front-end e estilos"
-                data-en="Front end and styling"
-              >
-                Front-end e estilos
-              </h3>
-              <div class="mt-3 d-flex flex-wrap gap-2">
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/tailwindcss.svg" alt="" />Tailwind
-                  CSS</span
-                >
-                <span class="badge badge-tech"
-                  ><img
-                    src="assets/icons/typescript.svg"
-                    alt=""
-                  />TypeScript</span
-                >
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/astro.svg" alt="" />Astro</span
-                >
-                <span class="badge badge-tech"
-                  ><img
-                    src="assets/icons/shadcn-ui.svg"
-                    alt=""
-                  />shadcn/ui</span
-                >
-              </div>
-            </div>
-            <div class="col-md-4">
-              <h3
-                class="h5"
-                data-pt="Ecossistema React"
-                data-en="React ecosystem"
-              >
-                Ecossistema React
-              </h3>
-              <div class="mt-3 d-flex flex-wrap gap-2">
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/reactrouter.svg" alt="" />React
-                  Router</span
-                >
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/nextjs.svg" alt="" />Next.js</span
-                >
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/reactbootstrap.svg" alt="" />React
-                  Bootstrap</span
-                >
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/materialui.svg" alt="" />Material
-                  UI</span
-                >
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/reactnative.svg" alt="" />React
-                  Native</span
-                >
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/reactnavigation.svg" alt="" />React
-                  Navigation</span
-                >
-              </div>
-            </div>
-            <div class="col-md-4">
-              <h3
-                class="h5"
-                data-pt="Plataformas e aplicações"
-                data-en="Platforms and applications"
-              >
-                Plataformas e aplicações
-              </h3>
-              <div class="mt-3 d-flex flex-wrap gap-2">
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/docker.svg" alt="" />Docker</span
-                >
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/express.svg" alt="" />Express</span
-                >
-                <span class="badge badge-tech"
-                  ><img
-                    src="assets/icons/docusaurus.svg"
-                    alt=""
-                  />Docusaurus</span
-                >
-                <span class="badge badge-tech"
-                  ><img src="assets/icons/electron.svg" alt="" />Electron</span
-                >
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="projects" class="container py-5">
-        <h2 class="section-title" data-pt="Projetos" data-en="Projects">
-          Projetos
-        </h2>
-        <div class="row g-4">
-          <div class="col-md-6 col-xl-4">
-            <article class="card project-card">
-              <div class="card-body d-flex flex-column">
-                <div class="project-icon mb-3" aria-hidden="true">🔤</div>
-                <h3 class="h4 card-title">LETRIMAX</h3>
-                <p
-                  class="card-text"
-                  data-pt="Jogo inspirado no Wordle: descubra uma palavra secreta de cinco letras em até seis tentativas, com indicações visuais para letras corretas e posições incorretas. Desenvolvido em Python."
-                  data-en="A Wordle-inspired game: discover a secret five-letter word in up to six attempts, with visual clues for correct letters and incorrect positions. Built with Python."
-                >
-                  Jogo inspirado no Wordle: descubra uma palavra secreta de
-                  cinco letras em até seis tentativas, com indicações visuais
-                  para letras corretas e posições incorretas. Desenvolvido em
-                  Python.
-                </p>
-                <a
-                  class="btn btn-outline-info mt-auto align-self-start"
-                  href="https://github.com/davi-furtado/LETRIMAX"
-                  target="_blank"
-                  rel="noopener"
-                  data-pt="Ver projeto"
-                  data-en="View project"
-                  >Ver projeto</a
-                >
-              </div>
-            </article>
-          </div>
-          <div class="col-md-6 col-xl-4">
-            <article class="card project-card">
-              <div class="card-body d-flex flex-column">
-                <div class="project-icon mb-3" aria-hidden="true">💻</div>
-                <h3
-                  class="h4 card-title"
-                  data-pt="Este portfólio"
-                  data-en="This portfolio"
-                >
-                  Este portfólio
-                </h3>
-                <p
-                  class="card-text"
-                  data-pt="Site pessoal responsivo desenvolvido com HTML, CSS e Bootstrap, suporte a português e inglês e apresentação dos meus projetos e tecnologias."
-                  data-en="Responsive personal website built with HTML, CSS, and Bootstrap, featuring a dark theme, Portuguese and English support, and an overview of my projects and technologies."
-                >
-                  Site pessoal responsivo desenvolvido com HTML, CSS e
-                  Bootstrap, suporte a português e inglês e apresentação dos
-                  meus projetos e tecnologias.
-                </p>
-                <a
-                  class="btn btn-outline-info mt-auto align-self-start"
-                  href="https://github.com/davi-furtado/davi-furtado.github.io"
-                  target="_blank"
-                  rel="noopener"
-                  data-pt="Ver projeto"
-                  data-en="View project"
-                  >Ver projeto</a
-                >
-              </div>
-            </article>
-          </div>
-          <div class="col-md-6 col-xl-4">
-            <article class="card project-card">
-              <div class="card-body d-flex flex-column">
-                <div class="project-icon mb-3" aria-hidden="true">📊</div>
-                <h3
-                  class="h4 card-title"
-                  data-pt="Minicurso de Pandas"
-                  data-en="Pandas Mini-course"
-                >
-                  Minicurso de Pandas
-                </h3>
-                <p
-                  class="card-text"
-                  data-pt="Material introdutório sobre análise e manipulação de dados com Python e Pandas, cobrindo DataFrames, planilhas, seleção, limpeza, agrupamento e combinação de dados."
-                  data-en="Introductory material about data analysis and manipulation with Python and Pandas, covering DataFrames, spreadsheets, selection, cleaning, grouping, and combining data."
-                >
-                  Material introdutório sobre análise e manipulação de dados com
-                  Python e Pandas, cobrindo DataFrames, planilhas, seleção,
-                  limpeza, agrupamento e combinação de dados.
-                </p>
-                <a
-                  class="btn btn-outline-info mt-auto align-self-start"
-                  href="https://github.com/davi-furtado/minicurso-pandas"
-                  target="_blank"
-                  rel="noopener"
-                  data-pt="Ver projeto"
-                  data-en="View project"
-                  >Ver projeto</a
-                >
-              </div>
-            </article>
-          </div>
-          <div class="col-md-6 col-xl-4">
-            <article class="card project-card">
-              <div class="card-body d-flex flex-column">
-                <div class="project-icon mb-3" aria-hidden="true">📖</div>
-                <h3 class="h4 card-title">Wiki Romântica</h3>
-                <p
-                  class="card-text"
-                  data-pt="Wiki educacional sobre as três gerações do Romantismo em verso no Brasil, criada como trabalho escolar com HTML, CSS e Bootstrap e publicada no GitHub Pages."
-                  data-en="An educational wiki about the three generations of Brazilian Romantic poetry, created as a school project with HTML, CSS, and Bootstrap and published on GitHub Pages."
-                >
-                  Wiki educacional sobre as três gerações do Romantismo em verso
-                  no Brasil, criada como trabalho escolar com HTML, CSS e
-                  Bootstrap e publicada no GitHub Pages.
-                </p>
-                <div class="d-flex flex-wrap gap-2 mt-auto align-self-start">
-                  <a
-                    class="btn btn-outline-info"
-                    href="https://github.com/davi-furtado/wiki-romantica"
-                    target="_blank"
-                    rel="noopener"
-                    data-pt="Ver projeto"
-                    data-en="View project"
-                    >Ver projeto</a
-                  >
-                  <a
-                    class="btn btn-primary"
-                    href="https://davi-furtado.github.io/wiki-romantica/"
-                    target="_blank"
-                    rel="noopener"
-                    data-pt="Acessar site"
-                    data-en="Visit site"
-                    >Acessar site</a
-                  >
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="col-md-6 col-xl-4">
-            <article class="card project-card">
-              <div class="card-body d-flex flex-column">
-                <div class="project-icon mb-3" aria-hidden="true">🌳</div>
-                <h3 class="h4 card-title">PyleTree</h3>
-                <p
-                  class="card-text"
-                  data-pt="Biblioteca e ferramenta de linha de comando em Python para gerar árvores de diretórios, com filtros, suporte a .gitignore, ordenação, tamanhos, saída JSON e API Python."
-                  data-en="A Python library and command-line tool for generating directory trees, with filters, .gitignore support, sorting, sizes, JSON output, and a Python API."
-                >
-                  Biblioteca e ferramenta de linha de comando em Python para
-                  gerar árvores de diretórios, com filtros, suporte a
-                  .gitignore, ordenação, tamanhos, saída JSON e API Python.
-                </p>
-                <div class="d-flex flex-wrap gap-2 mt-auto align-self-start">
-                  <a
-                    class="btn btn-outline-info"
-                    href="https://github.com/davi-furtado/pyletree"
-                    target="_blank"
-                    rel="noopener"
-                    data-pt="Ver projeto"
-                    data-en="View project"
-                    >Ver projeto</a
-                  >
-                  <a
-                    class="btn btn-primary"
-                    href="https://davi-furtado.github.io/pyletree/"
-                    target="_blank"
-                    rel="noopener"
-                    data-pt="Ver documentação"
-                    data-en="View documentation"
-                    >Ver documentação</a
-                  >
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="col-md-6 col-xl-4">
-            <article class="card project-card">
-              <div class="card-body d-flex flex-column">
-                <div class="project-icon mb-3" aria-hidden="true">⚛️</div>
-                <h3
-                  class="h4 card-title"
-                  data-pt="Algoritmo Físico"
-                  data-en="Physical Algorithm"
-                >
+                <h3 data-pt="Algoritmo Físico" data-en="Physical Algorithm">
                   Algoritmo Físico
                 </h3>
                 <p
-                  class="card-text"
                   data-pt="Projeto educacional que reconhece blocos físicos com marcadores ArUco, reconstrói pseudocódigo, converte-o para Python e exibe a saída. Inclui uma API FastAPI e uma interface React/Vite."
                   data-en="An educational project that recognizes physical blocks with ArUco markers, reconstructs pseudocode, converts it to Python, and displays the output. It includes a FastAPI API and a React/Vite interface."
                 >
@@ -624,25 +210,63 @@
                   Python e exibe a saída. Inclui uma API FastAPI e uma interface
                   React/Vite.
                 </p>
-                <a
-                  class="btn btn-outline-info mt-auto align-self-start"
-                  href="https://github.com/davi-furtado/algoritmo-fisico"
-                  target="_blank"
-                  rel="noopener"
-                  data-pt="Ver projeto"
-                  data-en="View project"
-                  >Ver projeto</a
-                >
-              </div>
-            </article>
-          </div>
-          <div class="col-md-6 col-xl-4">
-            <article class="card project-card">
-              <div class="card-body d-flex flex-column">
-                <div class="project-icon mb-3" aria-hidden="true">🏋️</div>
-                <h3 class="h4 card-title">PDFit</h3>
+                <ul class="notes">
+                  <li>Python</li>
+                  <li>FastAPI</li>
+                  <li>React</li>
+                </ul>
+                <div class="links">
+                  <a
+                    class="button"
+                    href="https://github.com/davi-furtado/algoritmo-fisico"
+                    target="_blank"
+                    rel="noopener"
+                    data-pt="Ver projeto"
+                    data-en="View project"
+                    >Ver projeto</a
+                  >
+                </div>
+              </article>
+              <article class="entry w5" data-ink>
+                <span class="stamp" data-pt="No ar" data-en="Live">No ar</span>
+                <h3>PyleTree</h3>
                 <p
-                  class="card-text"
+                  data-pt="Biblioteca e ferramenta de linha de comando em Python para gerar árvores de diretórios, com filtros, suporte a .gitignore, ordenação, tamanhos, saída JSON e API Python."
+                  data-en="A Python library and command-line tool for generating directory trees, with filters, .gitignore support, sorting, sizes, JSON output, and a Python API."
+                >
+                  Biblioteca e ferramenta de linha de comando em Python para
+                  gerar árvores de diretórios, com filtros, suporte a
+                  .gitignore, ordenação, tamanhos, saída JSON e API Python.
+                </p>
+                <ul class="notes">
+                  <li>Python</li>
+                  <li>CLI</li>
+                  <li>JSON</li>
+                </ul>
+                <div class="links">
+                  <a
+                    class="button"
+                    href="https://davi-furtado.github.io/pyletree/"
+                    target="_blank"
+                    rel="noopener"
+                    data-pt="Ver documentação"
+                    data-en="View documentation"
+                    >Ver documentação</a
+                  ><a
+                    class="link"
+                    href="https://github.com/davi-furtado/pyletree"
+                    target="_blank"
+                    rel="noopener"
+                    data-pt="Ver projeto"
+                    data-en="View project"
+                    >Ver projeto</a
+                  >
+                </div>
+              </article>
+              <article class="entry w5" data-ink>
+                <span class="stamp" data-pt="No ar" data-en="Live">No ar</span>
+                <h3>PDFit</h3>
+                <p
                   data-pt="Aplicação web para criar fichas de treino e avaliações físicas em PDF, com treinos personalizados, medidas e imagens processados diretamente no navegador."
                   data-en="A web application for creating workout plans and physical assessments as PDFs, with customized workouts, measurements, and images processed directly in the browser."
                 >
@@ -650,9 +274,21 @@
                   em PDF, com treinos personalizados, medidas e imagens
                   processados diretamente no navegador.
                 </p>
-                <div class="d-flex flex-wrap gap-2 mt-auto align-self-start">
+                <ul class="notes">
+                  <li>Web</li>
+                  <li>PDF</li>
+                </ul>
+                <div class="links">
                   <a
-                    class="btn btn-outline-info"
+                    class="button"
+                    href="https://davi-furtado.github.io/PDFit/"
+                    target="_blank"
+                    rel="noopener"
+                    data-pt="Acessar site"
+                    data-en="Visit site"
+                    >Acessar site</a
+                  ><a
+                    class="link"
                     href="https://github.com/davi-furtado/PDFit"
                     target="_blank"
                     rel="noopener"
@@ -660,63 +296,14 @@
                     data-en="View project"
                     >Ver projeto</a
                   >
-                  <a
-                    class="btn btn-primary"
-                    href="https://davi-furtado.github.io/PDFit/"
-                    target="_blank"
-                    rel="noopener"
-                    data-pt="Acessar site"
-                    data-en="Visit site"
-                    >Acessar site</a
-                  >
                 </div>
-              </div>
-            </article>
-          </div>
-          <div class="col-md-6 col-xl-4">
-            <article class="card project-card">
-              <div class="card-body d-flex flex-column">
-                <div class="project-icon mb-3" aria-hidden="true">🚀</div>
-                <h3
-                  class="h4 card-title"
-                  data-pt="Minicurso de FastAPI"
-                  data-en="FastAPI Mini-course"
-                >
-                  Minicurso de FastAPI
-                </h3>
-                <p
-                  class="card-text"
-                  data-pt="Material prático de introdução a APIs REST, HTTP, JSON e FastAPI, com a construção de uma API de tarefas."
-                  data-en="Hands-on introductory material about REST APIs, HTTP, JSON, and FastAPI, building a task API."
-                >
-                  Material prático de introdução a APIs REST, HTTP, JSON e
-                  FastAPI, com a construção de uma API de tarefas.
-                </p>
-                <a
-                  class="btn btn-outline-info mt-auto align-self-start"
-                  href="https://github.com/davi-furtado/minicurso-fastapi"
-                  target="_blank"
-                  rel="noopener"
-                  data-pt="Ver projeto"
-                  data-en="View project"
-                  >Ver projeto</a
-                >
-              </div>
-            </article>
-          </div>
-          <div class="col-md-6 col-xl-4">
-            <article class="card project-card">
-              <div class="card-body d-flex flex-column">
-                <div class="project-icon mb-3" aria-hidden="true">📊</div>
-                <h3
-                  class="h4 card-title"
-                  data-pt="Faltômetro"
-                  data-en="Attendance Calculator"
-                >
+              </article>
+              <article class="entry w7" data-ink>
+                <span class="stamp" data-pt="No ar" data-en="Live">No ar</span>
+                <h3 data-pt="Faltômetro" data-en="Attendance Calculator">
                   Faltômetro
                 </h3>
                 <p
-                  class="card-text"
                   data-pt="Calculadora web para analisar a frequência escolar a partir de faltas, aulas dadas e aulas totais, com limite de faltas personalizável."
                   data-en="Web calculator for analyzing school attendance from absences, classes held, and total classes, with a customizable absence limit."
                 >
@@ -724,9 +311,20 @@
                   faltas, aulas dadas e aulas totais, com limite de faltas
                   personalizável.
                 </p>
-                <div class="d-flex flex-wrap gap-2 mt-auto align-self-start">
+                <ul class="notes">
+                  <li>Web</li>
+                </ul>
+                <div class="links">
                   <a
-                    class="btn btn-outline-info"
+                    class="button"
+                    href="https://davi-furtado.github.io/faltometro/"
+                    target="_blank"
+                    rel="noopener"
+                    data-pt="Acessar site"
+                    data-en="Visit site"
+                    >Acessar site</a
+                  ><a
+                    class="link"
                     href="https://github.com/davi-furtado/faltometro"
                     target="_blank"
                     rel="noopener"
@@ -734,26 +332,79 @@
                     data-en="View project"
                     >Ver projeto</a
                   >
+                </div>
+              </article>
+              <article class="entry" data-ink>
+                <span class="stamp" data-pt="No ar" data-en="Live">No ar</span>
+                <h3>Wiki Romântica</h3>
+                <p
+                  data-pt="Wiki educacional sobre as três gerações do Romantismo em verso no Brasil, criada como trabalho escolar com HTML, CSS e Bootstrap e publicada no GitHub Pages."
+                  data-en="An educational wiki about the three generations of Brazilian Romantic poetry, created as a school project with HTML, CSS, and Bootstrap and published on GitHub Pages."
+                >
+                  Wiki educacional sobre as três gerações do Romantismo em verso
+                  no Brasil, criada como trabalho escolar com HTML, CSS e
+                  Bootstrap e publicada no GitHub Pages.
+                </p>
+                <ul class="notes">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>Bootstrap</li>
+                </ul>
+                <div class="links">
                   <a
-                    class="btn btn-primary"
-                    href="https://davi-furtado.github.io/faltometro/"
+                    class="button"
+                    href="https://davi-furtado.github.io/wiki-romantica/"
                     target="_blank"
                     rel="noopener"
                     data-pt="Acessar site"
                     data-en="Visit site"
                     >Acessar site</a
+                  ><a
+                    class="link"
+                    href="https://github.com/davi-furtado/wiki-romantica"
+                    target="_blank"
+                    rel="noopener"
+                    data-pt="Ver projeto"
+                    data-en="View project"
+                    >Ver projeto</a
                   >
                 </div>
-              </div>
-            </article>
-          </div>
-          <div class="col-md-6 col-xl-4">
-            <article class="card project-card">
-              <div class="card-body d-flex flex-column">
-                <div class="project-icon mb-3" aria-hidden="true">📥</div>
-                <h3 class="h4 card-title">YouTube Downloader</h3>
+              </article>
+              <article class="entry" data-ink>
+                <span class="stamp" data-pt="Código" data-en="Code"
+                  >Código</span
+                >
+                <h3>LETRIMAX</h3>
                 <p
-                  class="card-text"
+                  data-pt="Jogo inspirado no Wordle: descubra uma palavra secreta de cinco letras em até seis tentativas, com indicações visuais para letras corretas e posições incorretas. Desenvolvido em Python."
+                  data-en="A Wordle-inspired game: discover a secret five-letter word in up to six attempts, with visual clues for correct letters and incorrect positions. Built with Python."
+                >
+                  Jogo inspirado no Wordle: descubra uma palavra secreta de
+                  cinco letras em até seis tentativas, com indicações visuais
+                  para letras corretas e posições incorretas. Desenvolvido em
+                  Python.
+                </p>
+                <ul class="notes">
+                  <li>Python</li>
+                </ul>
+                <div class="links">
+                  <a
+                    class="button"
+                    href="https://github.com/davi-furtado/LETRIMAX"
+                    target="_blank"
+                    rel="noopener"
+                    data-pt="Ver projeto"
+                    data-en="View project"
+                    >Ver projeto</a
+                  >
+                </div>
+              </article>
+              <article class="entry" data-ink>
+                <span class="stamp" data-pt="Código" data-en="Code"
+                  >Código</span
+                >
+                <h3>YouTube Downloader</h3>
+                <p
                   data-pt="Aplicativo desktop em Python com interface gráfica e yt-dlp para baixar vídeos (MP4) ou áudios (M4A com capa) do YouTube, individuais ou em playlists, com links colados ou importados de arquivo, pastas organizadas, até três downloads simultâneos, cookies para conteúdo autenticado e executável único para Windows com FFmpeg."
                   data-en="Python desktop app with a graphical interface built on yt-dlp for downloading YouTube videos (MP4) or audio (M4A with cover art), individually or as playlists, with pasted or file-imported links, organized folders, up to three concurrent downloads, cookie support for authenticated content, and a single Windows executable bundling FFmpeg."
                 >
@@ -764,51 +415,57 @@
                   simultâneos, cookies para conteúdo autenticado e executável
                   único para Windows com FFmpeg.
                 </p>
-                <a
-                  class="btn btn-outline-info mt-auto align-self-start"
-                  href="https://github.com/davi-furtado/youtube-downloader"
-                  target="_blank"
-                  rel="noopener"
-                  data-pt="Ver projeto"
-                  data-en="View project"
-                  >Ver projeto</a
+                <ul class="notes">
+                  <li>Python</li>
+                  <li>yt-dlp</li>
+                </ul>
+                <div class="links">
+                  <a
+                    class="button"
+                    href="https://github.com/davi-furtado/youtube-downloader"
+                    target="_blank"
+                    rel="noopener"
+                    data-pt="Ver projeto"
+                    data-en="View project"
+                    >Ver projeto</a
+                  >
+                </div>
+              </article>
+              <article class="entry" data-ink>
+                <span class="stamp" data-pt="Código" data-en="Code"
+                  >Código</span
                 >
-              </div>
-            </article>
-          </div>
-          <div class="col-md-6 col-xl-4">
-            <article class="card project-card">
-              <div class="card-body d-flex flex-column">
-                <div class="project-icon mb-3" aria-hidden="true">🃏</div>
-                <h3 class="h4 card-title">Bisca</h3>
+                <h3>Bisca</h3>
                 <p
-                  class="card-text"
                   data-pt="Jogo de cartas Bisca para terminal, desenvolvido em Python. Jogue contra o computador, acompanhe a pontuação e use o modo de depuração para ver as cartas e decisões do adversário."
-                  data-en="A terminal-based Bisca card game built with Python. Play against the computer, track the score, and use debug mode to see the opponent's cards and decisions."
+                  data-en="A terminal-based Bisca card game built with Python. Play against the computer, track the score, and use debug mode to see the opponent&#x27;s cards and decisions."
                 >
                   Jogo de cartas Bisca para terminal, desenvolvido em Python.
                   Jogue contra o computador, acompanhe a pontuação e use o modo
                   de depuração para ver as cartas e decisões do adversário.
                 </p>
-                <a
-                  class="btn btn-outline-info mt-auto align-self-start"
-                  href="https://github.com/davi-furtado/bisca"
-                  target="_blank"
-                  rel="noopener"
-                  data-pt="Ver projeto"
-                  data-en="View project"
-                  >Ver projeto</a
+                <ul class="notes">
+                  <li>Python</li>
+                  <li>Terminal</li>
+                </ul>
+                <div class="links">
+                  <a
+                    class="button"
+                    href="https://github.com/davi-furtado/bisca"
+                    target="_blank"
+                    rel="noopener"
+                    data-pt="Ver projeto"
+                    data-en="View project"
+                    >Ver projeto</a
+                  >
+                </div>
+              </article>
+              <article class="entry" data-ink>
+                <span class="stamp" data-pt="Código" data-en="Code"
+                  >Código</span
                 >
-              </div>
-            </article>
-          </div>
-          <div class="col-md-6 col-xl-4">
-            <article class="card project-card">
-              <div class="card-body d-flex flex-column">
-                <div class="project-icon mb-3" aria-hidden="true">📚</div>
-                <h3 class="h4 card-title">PPR Courses Downloader</h3>
+                <h3>PPR Courses Downloader</h3>
                 <p
-                  class="card-text"
                   data-pt="Ferramenta para baixar, organizar e pesquisar materiais dos cursos do Padre Paulo Ricardo, com scraper em Selenium, armazenamento local e busca full-text em um banco SQLite."
                   data-en="Tool for downloading, organizing, and searching Padre Paulo Ricardo course materials, with a Selenium scraper, local storage, and full-text search using an SQLite database."
                 >
@@ -816,69 +473,552 @@
                   cursos do Padre Paulo Ricardo, com scraper em Selenium,
                   armazenamento local e busca full-text em um banco SQLite.
                 </p>
-                <a
-                  class="btn btn-outline-info mt-auto align-self-start"
-                  href="https://github.com/davi-furtado/ppr-courses-downloader"
-                  target="_blank"
-                  rel="noopener"
-                  data-pt="Ver projeto"
-                  data-en="View project"
-                  >Ver projeto</a
+                <ul class="notes">
+                  <li>Selenium</li>
+                  <li>SQLite</li>
+                </ul>
+                <div class="links">
+                  <a
+                    class="button"
+                    href="https://github.com/davi-furtado/ppr-courses-downloader"
+                    target="_blank"
+                    rel="noopener"
+                    data-pt="Ver projeto"
+                    data-en="View project"
+                    >Ver projeto</a
+                  >
+                </div>
+              </article>
+              <article class="entry" data-ink>
+                <span class="stamp" data-pt="Código" data-en="Code"
+                  >Código</span
                 >
-              </div>
-            </article>
-          </div>
-          <div class="col-md-6 col-xl-4">
-            <article class="card project-card">
-              <div class="card-body d-flex flex-column">
-                <div class="project-icon mb-3" aria-hidden="true">✨</div>
+                <h3 data-pt="Minicurso de Pandas" data-en="Pandas Mini-course">
+                  Minicurso de Pandas
+                </h3>
+                <p
+                  data-pt="Material introdutório sobre análise e manipulação de dados com Python e Pandas, cobrindo DataFrames, planilhas, seleção, limpeza, agrupamento e combinação de dados."
+                  data-en="Introductory material about data analysis and manipulation with Python and Pandas, covering DataFrames, spreadsheets, selection, cleaning, grouping, and combining data."
+                >
+                  Material introdutório sobre análise e manipulação de dados com
+                  Python e Pandas, cobrindo DataFrames, planilhas, seleção,
+                  limpeza, agrupamento e combinação de dados.
+                </p>
+                <ul class="notes">
+                  <li>Python</li>
+                  <li>Pandas</li>
+                </ul>
+                <div class="links">
+                  <a
+                    class="button"
+                    href="https://github.com/davi-furtado/minicurso-pandas"
+                    target="_blank"
+                    rel="noopener"
+                    data-pt="Ver projeto"
+                    data-en="View project"
+                    >Ver projeto</a
+                  >
+                </div>
+              </article>
+              <article class="entry" data-ink>
+                <span class="stamp" data-pt="Código" data-en="Code"
+                  >Código</span
+                >
                 <h3
-                  class="h4 card-title"
+                  data-pt="Minicurso de FastAPI"
+                  data-en="FastAPI Mini-course"
+                >
+                  Minicurso de FastAPI
+                </h3>
+                <p
+                  data-pt="Material prático de introdução a APIs REST, HTTP, JSON e FastAPI, com a construção de uma API de tarefas."
+                  data-en="Hands-on introductory material about REST APIs, HTTP, JSON, and FastAPI, building a task API."
+                >
+                  Material prático de introdução a APIs REST, HTTP, JSON e
+                  FastAPI, com a construção de uma API de tarefas.
+                </p>
+                <ul class="notes">
+                  <li>FastAPI</li>
+                  <li>REST</li>
+                  <li>JSON</li>
+                </ul>
+                <div class="links">
+                  <a
+                    class="button"
+                    href="https://github.com/davi-furtado/minicurso-fastapi"
+                    target="_blank"
+                    rel="noopener"
+                    data-pt="Ver projeto"
+                    data-en="View project"
+                    >Ver projeto</a
+                  >
+                </div>
+              </article>
+              <article class="entry" data-ink>
+                <span class="stamp" data-pt="Código" data-en="Code"
+                  >Código</span
+                >
+                <h3 data-pt="Este portfólio" data-en="This portfolio">
+                  Este portfólio
+                </h3>
+                <p
+                  data-pt="Site pessoal responsivo desenvolvido com HTML, CSS e Bootstrap, suporte a português e inglês e apresentação dos meus projetos e tecnologias."
+                  data-en="Responsive personal website built with HTML, CSS, and Bootstrap, featuring a dark theme, Portuguese and English support, and an overview of my projects and technologies."
+                >
+                  Site pessoal responsivo desenvolvido com HTML, CSS e
+                  Bootstrap, suporte a português e inglês e apresentação dos
+                  meus projetos e tecnologias.
+                </p>
+                <ul class="notes">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>Bootstrap</li>
+                </ul>
+                <div class="links">
+                  <a
+                    class="button"
+                    href="https://github.com/davi-furtado/davi-furtado.github.io"
+                    target="_blank"
+                    rel="noopener"
+                    data-pt="Ver projeto"
+                    data-en="View project"
+                    >Ver projeto</a
+                  >
+                </div>
+              </article>
+              <article class="entry soon" data-ink>
+                <h3
                   data-pt="Algo novo vem por aí..."
                   data-en="Something new is coming..."
                 >
                   Algo novo vem por aí...
                 </h3>
                 <p
-                  class="card-text"
                   data-pt="Estou trabalhando em novas ideias e projetos. Em breve, mais novidades estarão disponíveis por aqui."
                   data-en="I am working on new ideas and projects. More updates will be available here soon."
                 >
                   Estou trabalhando em novas ideias e projetos. Em breve, mais
                   novidades estarão disponíveis por aqui.
                 </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="article" class="sec">
+          <div class="wrap">
+            <h2 class="sec-title" data-ink>
+              <span
+                class="hl"
+                data-pt="Artigo publicado"
+                data-en="Published article"
+                >Artigo publicado</span
+              >
+            </h2>
+            <article class="print" data-ink>
+              <span class="stamp" data-pt="Publicado" data-en="Published"
+                >Publicado</span
+              >
+              <p
+                class="venue"
+                data-pt="Resumo expandido · SBC-EB 2026 · pp. 141–146"
+                data-en="Extended abstract · SBC-EB 2026 · pp. 141–146"
+              >
+                Resumo expandido · SBC-EB 2026 · pp. 141–146
+              </p>
+              <h3
+                data-pt="Explorando o Movimento em Plano Inclinado por Meio da Robótica Educacional e do Pensamento Computacional"
+                data-en="Exploring Motion on an Inclined Plane Through Educational Robotics and Computational Thinking"
+              >
+                Explorando o Movimento em Plano Inclinado por Meio da Robótica
+                Educacional e do Pensamento Computacional
+              </h3>
+              <p
+                data-pt="Atividade interdisciplinar de Robótica Educacional, Programação e Física, desenvolvida com estudantes do 1º ano de um curso Técnico em Informática integrado ao Ensino Médio, que investigou o movimento em plano inclinado. Publicado no Simpósio Brasileiro de Computação na Educação Básica."
+                data-en="An interdisciplinary activity combining Educational Robotics, Programming and Physics, developed with first-year students of a technical high school program in IT, which investigated motion on an inclined plane. Published at the Brazilian Symposium on Computing in Basic Education."
+              >
+                Atividade interdisciplinar de Robótica Educacional, Programação
+                e Física, desenvolvida com estudantes do 1º ano de um curso
+                Técnico em Informática integrado ao Ensino Médio, que investigou
+                o movimento em plano inclinado. Publicado no Simpósio Brasileiro
+                de Computação na Educação Básica.
+              </p>
+              <svg
+                class="plot"
+                viewBox="0 0 420 170"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  class="axis"
+                  d="M30 8 V142 H404 M24 16 L30 6 L36 16 M394 136 L404 142 L394 148"
+                />
+                <path
+                  class="curve"
+                  pathLength="1"
+                  d="M30 140 Q 210 140 390 14"
+                />
+                <g fill="#c81e32">
+                  <circle cx="30" cy="140" r="4.5" />
+                  <circle cx="102" cy="135" r="4.5" />
+                  <circle cx="174" cy="120" r="4.5" />
+                  <circle cx="246" cy="95" r="4.5" />
+                  <circle cx="318" cy="59" r="4.5" />
+                  <circle cx="390" cy="14" r="4.5" />
+                </g>
+                <text x="44" y="14">s</text>
+                <text x="402" y="164">t</text>
+              </svg>
+              <div class="links">
+                <a
+                  class="button"
+                  href="https://sol.sbc.org.br/index.php/sbceb/article/view/44403"
+                  target="_blank"
+                  rel="noopener"
+                  data-pt="Ler o artigo"
+                  data-en="Read the article"
+                  >Ler o artigo</a
+                >
+                <a
+                  class="link"
+                  href="https://doi.org/10.5753/sbceb.2026.19529"
+                  target="_blank"
+                  rel="noopener"
+                  >DOI 10.5753/sbceb.2026.19529</a
+                >
               </div>
             </article>
           </div>
+        </section>
+
+        <section id="about" class="sec">
+          <div class="wrap">
+            <h2 class="sec-title" data-ink>
+              <span class="hl" data-pt="Sobre mim" data-en="About me"
+                >Sobre mim</span
+              >
+            </h2>
+            <p
+              class="about-text"
+              data-pt="Sou estudante do 2º ano do Curso Técnico em Informática Integrado ao Ensino Médio. Atualmente estou aprofundando meus conhecimentos em desenvolvimento web, com foco no front-end e no back-end."
+              data-en="I am a second-year student in a technical high school program in Information Technology. I am currently deepening my knowledge of web development, focusing on both front end and back end."
+            >
+              Sou estudante do 2º ano do Curso Técnico em Informática Integrado
+              ao Ensino Médio. Atualmente estou aprofundando meus conhecimentos
+              em desenvolvimento web, com foco no front-end e no back-end.
+            </p>
+          </div>
+        </section>
+
+        <section id="skills" class="sec">
+          <div class="wrap">
+            <h2 class="sec-title" data-ink>
+              <span
+                class="hl"
+                data-pt="Tecnologias e ferramentas"
+                data-en="Technologies and tools"
+                >Tecnologias e ferramentas</span
+              >
+            </h2>
+            <div class="tech">
+              <div>
+                <h3
+                  data-pt="Programação e desenvolvimento"
+                  data-en="Programming and development"
+                >
+                  Programação e desenvolvimento
+                </h3>
+                <ul>
+                  <li>
+                    <img
+                      src="assets/icons/python.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span>Python</span>
+                  </li>
+                  <li>
+                    <img
+                      src="assets/icons/javascript.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span>JavaScript</span>
+                  </li>
+                  <li>
+                    <img
+                      src="assets/icons/html5.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span>HTML5</span>
+                  </li>
+                  <li>
+                    <img
+                      src="assets/icons/css3.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span>CSS3</span>
+                  </li>
+                  <li>
+                    <img
+                      src="assets/icons/react.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span>React</span>
+                  </li>
+                  <li>
+                    <img
+                      src="assets/icons/bootstrap.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span>Bootstrap</span>
+                  </li>
+                  <li>
+                    <img
+                      src="assets/icons/jekyll.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span>Jekyll</span>
+                  </li>
+                  <li>
+                    <img
+                      src="assets/icons/fastapi.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span>FastAPI</span>
+                  </li>
+                  <li>
+                    <img
+                      src="assets/icons/sqlalchemy.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span>SQLAlchemy</span>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h3 data-pt="Dados e formatos" data-en="Data and formats">
+                  Dados e formatos
+                </h3>
+                <ul>
+                  <li>
+                    <img
+                      src="assets/icons/pandas.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span>Pandas</span>
+                  </li>
+                  <li>
+                    <img
+                      src="assets/icons/json.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span>JSON</span>
+                  </li>
+                  <li><span class="no-icon"></span><span>CSV</span></li>
+                  <li>
+                    <img
+                      src="assets/icons/markdown.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span>Markdown</span>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h3 data-pt="Bancos de dados" data-en="Databases">
+                  Bancos de dados
+                </h3>
+                <ul>
+                  <li>
+                    <img
+                      src="assets/icons/mysql.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span>MySQL</span>
+                  </li>
+                  <li>
+                    <img
+                      src="assets/icons/postgresql.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span>PostgreSQL</span>
+                  </li>
+                  <li>
+                    <img
+                      src="assets/icons/sqlite.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span>SQLite</span>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h3 data-pt="Ferramentas" data-en="Tools">Ferramentas</h3>
+                <ul>
+                  <li>
+                    <img
+                      src="assets/icons/git.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span>Git</span>
+                  </li>
+                  <li>
+                    <img
+                      src="assets/icons/github.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span>GitHub</span>
+                  </li>
+                  <li>
+                    <img
+                      src="assets/icons/vscode.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span>VS Code</span>
+                  </li>
+                  <li>
+                    <img
+                      src="assets/icons/obsidian.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span>Obsidian</span>
+                  </li>
+                  <li>
+                    <img
+                      src="assets/icons/notion.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span>Notion</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div id="learning">
+              <h2 class="sec-title sec-sub" data-ink>
+                <span
+                  class="hl"
+                  data-pt="Quero aprender futuramente"
+                  data-en="Future learning goals"
+                  >Quero aprender futuramente</span
+                >
+              </h2>
+              <div class="todo">
+                <div>
+                  <h3
+                    data-pt="Front-end e estilos"
+                    data-en="Front end and styling"
+                  >
+                    Front-end e estilos
+                  </h3>
+                  <ul>
+                    <li>Tailwind CSS</li>
+                    <li>TypeScript</li>
+                    <li>Astro</li>
+                    <li>shadcn/ui</li>
+                  </ul>
+                </div>
+                <div>
+                  <h3 data-pt="Ecossistema React" data-en="React ecosystem">
+                    Ecossistema React
+                  </h3>
+                  <ul>
+                    <li>React Router</li>
+                    <li>Next.js</li>
+                    <li>React Bootstrap</li>
+                    <li>Material UI</li>
+                    <li>React Native</li>
+                    <li>React Navigation</li>
+                  </ul>
+                </div>
+                <div>
+                  <h3
+                    data-pt="Plataformas e aplicações"
+                    data-en="Platforms and applications"
+                  >
+                    Plataformas e aplicações
+                  </h3>
+                  <ul>
+                    <li>Docker</li>
+                    <li>Express</li>
+                    <li>Docusaurus</li>
+                    <li>Electron</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="contact" class="contact">
+        <div class="wrap">
+          <h2 data-ink>
+            <span class="hl" data-pt="Entre em contato" data-en="Get in touch"
+              >Entre em contato</span
+            >
+          </h2>
+          <a class="mail" href="mailto:davifurtado.r@gmail.com"
+            >davifurtado.r@gmail.com</a
+          >
+          <br />
+          <a
+            class="gh"
+            href="https://github.com/davi-furtado"
+            target="_blank"
+            rel="noopener"
+          >
+            <img
+              src="assets/icons/github.svg"
+              alt=""
+              width="36"
+              height="36"
+              aria-hidden="true"
+            />
+            <span>github.com/davi-furtado</span>
+          </a>
         </div>
-      </section>
-    </main>
+      </footer>
+    </div>
 
-    <footer id="contact" class="container-fluid py-5 text-center">
-      <p class="mb-1" data-pt="📫 Entre em contato" data-en="📫 Get in touch">
-        📫 Entre em contato
-      </p>
-      <a class="footer-email accent" href="mailto:davifurtado.r@gmail.com"
-        >davifurtado.r@gmail.com</a
-      >
-      <a
-        class="github-link d-inline-flex align-items-center gap-2 mt-3"
-        href="https://github.com/davi-furtado"
-        target="_blank"
-        rel="noopener"
-      >
-        <img
-          src="assets/icons/github.svg"
-          alt=""
-          width="24"
-          height="24"
-          aria-hidden="true"
-        />
-        <span>github.com/davi-furtado</span>
-      </a>
-    </footer>
-
-    <script src="src/js/bootstrap.bundle.min.js"></script>
     <script src="js/script.js"></script>
   </body>
 </html>

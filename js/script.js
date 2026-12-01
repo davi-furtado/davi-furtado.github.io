@@ -1,27 +1,14 @@
-const language = document.getElementById('language')
 const translatable = document.querySelectorAll('[data-pt][data-en]')
-const languageOptions = [...document.querySelectorAll('.language-option')]
-const languageMenu = document.getElementById('languageMenu')
-const languageLabels = {
-  pt: {
-    code: 'PT',
-    name: 'Português',
-    flag: 'assets/flags/brazil.svg',
-    label: 'Idioma',
-    newTab: '(abre em nova aba)'
-  },
-  en: {
-    code: 'EN',
-    name: 'English',
-    flag: 'assets/flags/united-states.svg',
-    label: 'Language',
-    newTab: '(opens in a new tab)'
-  }
+const langGroup = document.querySelector('.lang')
+const langButtons = [...document.querySelectorAll('.lang button')]
+const labels = {
+  pt: { group: 'Idioma', newTab: '(abre em nova aba)' },
+  en: { group: 'Language', newTab: '(opens in a new tab)' }
 }
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
 function setLanguage(value) {
-  if (!languageLabels[value]) value = 'pt'
-  const selectedLanguage = languageLabels[value]
+  if (!labels[value]) value = 'pt'
   document.documentElement.lang = value === 'pt' ? 'pt-BR' : 'en'
   translatable.forEach((element) => {
     element.textContent = element.dataset[value]
@@ -35,162 +22,236 @@ function setLanguage(value) {
       hint.className = 'visually-hidden'
       link.append(hint)
     }
-    hint.textContent = ` ${selectedLanguage.newTab}`
+    hint.textContent = ` ${labels[value].newTab}`
   })
 
-  language.querySelector('img').src = selectedLanguage.flag
-  language.querySelector('span').textContent = selectedLanguage.code
-  language.setAttribute(
-    'aria-label',
-    `${selectedLanguage.label}: ${selectedLanguage.name}`
-  )
-  languageOptions.forEach((option) => {
-    const isCurrent = option.dataset.language === value
-    option.classList.toggle('active', isCurrent)
-    if (isCurrent) option.setAttribute('aria-current', 'true')
-    else option.removeAttribute('aria-current')
+  langGroup.setAttribute('aria-label', labels[value].group)
+  langButtons.forEach((button) => {
+    button.setAttribute(
+      'aria-pressed',
+      String(button.dataset.language === value)
+    )
   })
+  document.title =
+    value === 'pt' ? 'Davi Furtado | Portfólio' : 'Davi Furtado | Portfolio'
   try {
     localStorage.setItem('portfolio-language', value)
   } catch {
     /* armazenamento indisponível */
   }
+  // o texto muda de tamanho entre idiomas: refaz a linha de tinta
+  requestAnimationFrame(buildInk)
 }
 
-function isMenuOpen() {
-  return languageMenu.classList.contains('show')
-}
-
-function openMenu(focusCurrent = false) {
-  languageMenu.classList.add('show')
-  language.setAttribute('aria-expanded', 'true')
-  if (focusCurrent) {
-    const current = languageOptions.findIndex((option) =>
-      option.hasAttribute('aria-current')
-    )
-    languageOptions[Math.max(current, 0)].focus()
-  }
-}
-
-function closeMenu(returnFocus = false) {
-  languageMenu.classList.remove('show')
-  language.setAttribute('aria-expanded', 'false')
-  if (returnFocus) language.focus()
-}
-
-languageOptions.forEach((option) => {
-  option.addEventListener('click', () => {
-    setLanguage(option.dataset.language)
-    closeMenu(true)
-  })
+langButtons.forEach((button) => {
+  button.addEventListener('click', () => setLanguage(button.dataset.language))
 })
 
-language.addEventListener('click', () => {
-  if (isMenuOpen()) closeMenu()
-  else openMenu()
+// menu das abas em telas pequenas
+const menuButton = document.getElementById('menuButton')
+const tabList = document.getElementById('tabList')
+menuButton.addEventListener('click', () => {
+  const open = tabList.classList.toggle('open')
+  menuButton.setAttribute('aria-expanded', String(open))
 })
-
-language.addEventListener('keydown', (event) => {
-  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-    event.preventDefault()
-    openMenu(true)
-  } else if (event.key === 'Escape' && isMenuOpen()) {
-    closeMenu()
-  }
-})
-
-languageMenu.addEventListener('keydown', (event) => {
-  const index = languageOptions.indexOf(document.activeElement)
-  const last = languageOptions.length - 1
-  switch (event.key) {
-    case 'ArrowDown':
-      event.preventDefault()
-      languageOptions[index >= last ? 0 : index + 1].focus()
-      break
-    case 'ArrowUp':
-      event.preventDefault()
-      languageOptions[index <= 0 ? last : index - 1].focus()
-      break
-    case 'Home':
-      event.preventDefault()
-      languageOptions[0].focus()
-      break
-    case 'End':
-      event.preventDefault()
-      languageOptions[last].focus()
-      break
-    case 'Escape':
-      event.preventDefault()
-      closeMenu(true)
-      break
-    case 'Tab':
-      closeMenu()
-      break
-  }
-})
-
-document.addEventListener('click', (event) => {
-  if (!language.closest('.dropdown').contains(event.target)) closeMenu()
-})
-
-// fecha o menu móvel ao escolher uma seção
-const mainNav = document.getElementById('mainNav')
-document.querySelectorAll('#mainNav .nav-link').forEach((link) => {
+tabList.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => {
-    if (mainNav.classList.contains('show')) {
-      bootstrap.Collapse.getOrCreateInstance(mainNav).hide()
-    }
+    tabList.classList.remove('open')
+    menuButton.setAttribute('aria-expanded', 'false')
   })
 })
-
-// botões dos cartões: "Ver projeto" descrito pelo nome do projeto
-document.querySelectorAll('.project-card').forEach((card, index) => {
-  const title = card.querySelector('.card-title')
-  title.id = `project-title-${index}`
-  card.querySelectorAll('a.btn').forEach((link) => {
-    link.setAttribute('aria-describedby', title.id)
-  })
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && tabList.classList.contains('open')) {
+    tabList.classList.remove('open')
+    menuButton.setAttribute('aria-expanded', 'false')
+    menuButton.focus()
+  }
 })
 
-// barra de progresso de leitura
-const progress = document.getElementById('scrollProgress')
-function updateProgress() {
-  const max = document.documentElement.scrollHeight - window.innerHeight
-  const ratio = max > 0 ? window.scrollY / max : 0
-  progress.style.transform = `scaleX(${Math.min(1, ratio)})`
-}
-window.addEventListener('scroll', updateProgress, { passive: true })
-window.addEventListener('resize', updateProgress)
-updateProgress()
-
-// link ativo conforme a seção visível
-const navLinks = document.querySelectorAll('.navbar .nav-link')
+// aba ativa conforme a seção visível
+const tabs = [...document.querySelectorAll('.tab')]
 const sectionObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return
-      navLinks.forEach((link) => {
-        link.classList.toggle(
-          'active',
-          link.getAttribute('href') === `#${entry.target.id}`
-        )
+      tabs.forEach((tab) => {
+        if (tab.getAttribute('href') === `#${entry.target.id}`) {
+          tab.setAttribute('aria-current', 'true')
+        } else {
+          tab.removeAttribute('aria-current')
+        }
       })
     })
   },
   { rootMargin: '-45% 0px -50% 0px' }
 )
 document
-  .querySelectorAll('main section[id]')
+  .querySelectorAll('main section[id], footer[id]')
   .forEach((section) => sectionObserver.observe(section))
 
-// luz que acompanha o cursor nos cartões
-document.querySelectorAll('.project-card').forEach((card) => {
-  card.addEventListener('pointermove', (event) => {
-    const rect = card.getBoundingClientRect()
-    card.style.setProperty('--mx', `${event.clientX - rect.left}px`)
-    card.style.setProperty('--my', `${event.clientY - rect.top}px`)
+// carimbos e marca-texto entram uma vez, quando a tinta chega
+const stampObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return
+      entry.target.classList.add('in')
+      stampObserver.unobserve(entry.target)
+    })
+  },
+  { rootMargin: '0px 0px -12% 0px', threshold: 0.15 }
+)
+document
+  .querySelectorAll('.entry, .print, .sec-title, .contact h2')
+  .forEach((element) => stampObserver.observe(element))
+
+// botões descritos pelo nome do projeto
+document.querySelectorAll('.entry').forEach((entry, index) => {
+  const title = entry.querySelector('h3')
+  title.id = `project-title-${index}`
+  entry.querySelectorAll('a').forEach((link) => {
+    link.setAttribute('aria-describedby', title.id)
   })
 })
+
+/* ---------- linha de tinta ---------- */
+
+const sheet = document.getElementById('sheet')
+const ink = document.getElementById('ink')
+const inkPath = ink.querySelector('.ink-path')
+const inkTip = ink.querySelector('.ink-tip')
+const SVG = 'http://www.w3.org/2000/svg'
+let points = []
+let dots = []
+let pathLength = 0
+let ticking = false
+
+function curveThrough(pts) {
+  if (pts.length < 2) return ''
+  let d = `M ${pts[0].x} ${pts[0].y}`
+  for (let i = 0; i < pts.length - 1; i += 1) {
+    const p0 = pts[i - 1] || pts[i]
+    const p1 = pts[i]
+    const p2 = pts[i + 1]
+    const p3 = pts[i + 2] || p2
+    const c1x = p1.x + (p2.x - p0.x) / 6
+    const c1y = p1.y + (p2.y - p0.y) / 6
+    const c2x = p2.x - (p3.x - p1.x) / 6
+    const c2y = p2.y - (p3.y - p1.y) / 6
+    d += ` C ${c1x} ${c1y} ${c2x} ${c2y} ${p2.x} ${p2.y}`
+  }
+  return d
+}
+
+function buildInk() {
+  const sheetBox = sheet.getBoundingClientRect()
+  const top = sheetBox.top + window.scrollY
+  const left = sheetBox.left + window.scrollX
+  const wrap = document.querySelector('.wrap')
+  const gutterX = wrap.getBoundingClientRect().left + window.scrollX - left + 14
+  const wide = window.innerWidth > 620
+  const amp = wide ? 16 : 4
+
+  const nodes = [...document.querySelectorAll('[data-ink]')]
+    .map((element) => {
+      const box = element.getBoundingClientRect()
+      return { y: box.top + window.scrollY - top + (wide ? 22 : 18), element }
+    })
+    .sort((a, b) => a.y - b.y)
+
+  // entradas na mesma linha da grade compartilham um só ponto na margem
+  points = []
+  nodes.forEach((node) => {
+    const last = points[points.length - 1]
+    if (last && node.y - last.y < 60) return
+    const i = points.length
+    points.push({ x: gutterX + amp * Math.sin(i * 1.9), y: node.y })
+  })
+  points.unshift({ x: gutterX, y: 6 })
+
+  ink.setAttribute('width', sheetBox.width)
+  ink.setAttribute('height', sheetBox.height)
+  inkPath.setAttribute('d', curveThrough(points))
+  pathLength = inkPath.getTotalLength()
+  inkPath.style.strokeDasharray = `${pathLength}`
+
+  ink.querySelectorAll('.ink-dot').forEach((dot) => dot.remove())
+  dots = points.slice(1).map((point) => {
+    const dot = document.createElementNS(SVG, 'circle')
+    dot.setAttribute('class', 'ink-dot')
+    dot.setAttribute('cx', point.x)
+    dot.setAttribute('cy', point.y)
+    dot.setAttribute('r', 6)
+    ink.insertBefore(dot, inkTip)
+    return { dot, y: point.y }
+  })
+  updateInk()
+}
+
+function pointAtY(targetY) {
+  // a curva desce sempre: busca binária pelo comprimento até a altura alvo
+  let lo = 0
+  let hi = pathLength
+  for (let i = 0; i < 24; i += 1) {
+    const mid = (lo + hi) / 2
+    if (inkPath.getPointAtLength(mid).y < targetY) lo = mid
+    else hi = mid
+  }
+  return lo
+}
+
+function updateInk() {
+  ticking = false
+  if (!pathLength) return
+  const sheetTop = sheet.getBoundingClientRect().top + window.scrollY
+  // perto do fim da página a caneta desce até o rodapé, para a linha fechar no contato
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight
+  const remaining = Math.max(0, maxScroll - window.scrollY)
+  const closing = 1 - Math.min(1, remaining / (window.innerHeight * 0.6))
+  // no topo a tinta já chega aos primeiros projetos; depois acompanha a rolagem
+  const opening = Math.max(0, 1 - window.scrollY / 400)
+  const headY =
+    window.scrollY +
+    window.innerHeight * (0.62 + 0.4 * closing + 0.3 * opening) -
+    sheetTop
+  const drawn = reduceMotion.matches
+    ? pathLength
+    : Math.min(pathLength, pointAtY(headY))
+  inkPath.style.strokeDashoffset = `${pathLength - drawn}`
+  if (remaining < 4) {
+    tabs.forEach((tab) => {
+      if (tab.getAttribute('href') === '#contact') {
+        tab.setAttribute('aria-current', 'true')
+      } else {
+        tab.removeAttribute('aria-current')
+      }
+    })
+  }
+  if (reduceMotion.matches || drawn >= pathLength - 1) {
+    inkTip.setAttribute('r', 0)
+  } else {
+    const tip = inkPath.getPointAtLength(drawn)
+    inkTip.setAttribute('cx', tip.x)
+    inkTip.setAttribute('cy', tip.y)
+    inkTip.setAttribute('r', 5)
+  }
+  dots.forEach(({ dot, y }) => {
+    dot.classList.toggle('on', reduceMotion.matches || y <= headY)
+  })
+}
+
+function requestUpdate() {
+  if (ticking) return
+  ticking = true
+  requestAnimationFrame(updateInk)
+}
+
+window.addEventListener('scroll', requestUpdate, { passive: true })
+window.addEventListener('resize', () => requestAnimationFrame(buildInk))
+reduceMotion.addEventListener('change', buildInk)
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(buildInk)
+}
+window.addEventListener('load', buildInk)
 
 let savedLanguage = 'pt'
 try {

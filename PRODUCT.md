@@ -1,0 +1,62 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Stack
+
+Static HTML, CSS and JavaScript published on GitHub Pages through a GitHub Actions workflow (`npm run prepare-assets` copies Bootstrap into `src/`). Bootstrap is currently used but the user is indifferent to keeping it: delegated, choose what serves the design.
+
+## Users
+
+Anyone who lands on the site, from a recruiter or teacher to a layperson with no technical background. The site should be attractive and understandable to all of them without assuming technical vocabulary. Visits are short and scan-first; most arrive from a link, a search, or a project README.
+
+## Product Purpose
+
+Personal portfolio of Davi Furtado, a second-year student in a technical high-school program in Information Technology (Curso Técnico em Informática Integrado ao Ensino Médio). It presents who he is, the technologies and tools he has studied, and 12 projects he built, with links to GitHub and the live sites. Success is a visitor who understands quickly who Davi is, finds at least one project worth opening, and knows how to reach him.
+
+## Positioning
+
+A student portfolio that proves skill through real, running projects (each with a repository and, where it exists, a live site), not through claims of experience.
+
+## Operating Context
+
+- Single page, anchored sections: home, about, technologies, projects, contact.
+- Bilingual: Portuguese (default) and English, switched in the page through `data-pt` / `data-en` attributes and `js/script.js`.
+- Each project card links to its GitHub repository and, when published, to its GitHub Pages site (PyleTree docs, PDFit, Faltômetro, Wiki Romântica).
+- Deployed from `main` by `.github/workflows/deploy-pages.yml`; sitemap, robots.txt and Google verification file live at the site root.
+
+## Capabilities and Constraints
+
+- Must stay static and deployable to GitHub Pages without a framework build step.
+- Must keep the PT/EN language switch working.
+- Keep `google8971b883790d4f62.html`, `sitemap.xml` and `robots.txt` at the root.
+- Section anchors (`#home`, `#about`, `#skills`, `#projects`, `#contact`) and the `#main` skip target should keep working for existing links.
+- Project facts (names, descriptions, links, technologies) are real; do not invent new projects, employers, awards or metrics.
+
+## Brand Commitments
+
+- Name: Davi Furtado.
+- Keep the portrait `assets/me.jpg` and the personal identity (name, student status).
+- Keep PT/EN support.
+
+## Evidence on Hand
+
+- 12 projects with GitHub links, several with live sites. The user confirmed all projects stay.
+- Published article (expanded abstract, 2026-05-06, pp. 141-146), co-authored by Davi Reis Furtado at Simpósio Brasileiro de Computação na Educação Básica (SBC-EB): "Explorando o Movimento em Plano Inclinado por Meio da Robótica Educacional e do Pensamento Computacional" (EN: "Exploring Motion on an Inclined Plane Through Educational Robotics and Computational Thinking"). It describes an interdisciplinary activity of Educational Robotics, Programming and Physics with first-year students of the technical IT program. DOI 10.5753/sbceb.2026.19529, https://sol.sbc.org.br/index.php/sbceb/article/view/44403. Show it as a real credential, with the title, venue and link.
+- Technology icons in `assets/icons/`, flags in `assets/flags/`, one self-hosted font (`assets/JetBrainsMonoNL-Bold.ttf`).
+- No testimonials, clients, employment history or metrics exist; do not fabricate them.
+
+## Product Principles
+
+- Clear to a layperson in the first screen: who Davi is and what he builds.
+- Projects are the proof: easy to scan, each one openable in one click.
+- Honest about stage: a student building skills through projects, stated plainly.
+- Fast, light, accessible and readable on a phone, in both languages.
+
+## Accessibility & Inclusion
+
+Readable by non-technical visitors; keyboard-operable, visible focus, sufficient contrast, reduced-motion respected, and both languages treated as first-class (text length differs between PT and EN).
