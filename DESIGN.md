@@ -200,7 +200,7 @@ Entrada sem caixa: linha de tinta de 2px no topo, título manuscrito, descriçã
 
 ### Printed Page (artigo)
 
-Folha branca presa por um clipe cinza, levemente girada (-0.8°), com carimbo "Publicado" e um gráfico de movimento em plano inclinado em linhas de tinta.
+Folha presa por um clipe cinza, reta e na largura da coluna, com o texto à esquerda e o gráfico à direita (empilhados até 960px), com carimbo "Publicado" e um gráfico de movimento em plano inclinado em linhas de tinta.
 
 ### Tech Tile
 

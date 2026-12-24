@@ -173,22 +173,35 @@ function buildInk() {
   const wide = window.innerWidth > 620
   const amp = wide ? 16 : 4
 
+  // o balanço depende só da altura: a linha fica suave com qualquer espaçamento
+  const inkX = (y) => gutterX + amp * Math.sin(y / 260)
+
+  // cada ponto fica no centro da primeira linha do título
   const nodes = [...document.querySelectorAll('[data-ink]')]
     .map((element) => {
-      const box = element.getBoundingClientRect()
-      return { y: box.top + window.scrollY - top + (wide ? 22 : 18), element }
+      const title = element.querySelector('h3') || element
+      const lineHeight = parseFloat(getComputedStyle(title).lineHeight)
+      const box = title.getBoundingClientRect()
+      return { y: box.top + window.scrollY - top + lineHeight / 2 }
     })
     .sort((a, b) => a.y - b.y)
 
   // entradas na mesma linha da grade compartilham um só ponto na margem
-  points = []
-  nodes.forEach((node) => {
-    const last = points[points.length - 1]
-    if (last && node.y - last.y < 60) return
-    const i = points.length
-    points.push({ x: gutterX + amp * Math.sin(i * 1.9), y: node.y })
+  const marks = []
+  nodes.forEach(({ y }) => {
+    const last = marks[marks.length - 1]
+    if (last && y - last.y < 60) return
+    marks.push({ x: inkX(y), y })
   })
-  points.unshift({ x: gutterX, y: 6 })
+
+  // a linha passa por amostras regulares da mesma curva e termina no último ponto
+  const start = 6
+  const end = marks[marks.length - 1].y
+  const steps = Math.ceil((end - start) / 80)
+  points = Array.from({ length: steps + 1 }, (_, i) => {
+    const y = start + ((end - start) * i) / steps
+    return { x: inkX(y), y }
+  })
 
   ink.setAttribute('width', sheetBox.width)
   ink.setAttribute('height', sheetBox.height)
@@ -197,7 +210,7 @@ function buildInk() {
   inkPath.style.strokeDasharray = `${pathLength}`
 
   ink.querySelectorAll('.ink-dot').forEach((dot) => dot.remove())
-  dots = points.slice(1).map((point) => {
+  dots = marks.map((point) => {
     const dot = document.createElementNS(SVG, 'circle')
     dot.setAttribute('class', 'ink-dot')
     dot.setAttribute('cx', point.x)
