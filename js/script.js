@@ -47,6 +47,28 @@ langButtons.forEach((button) => {
   button.addEventListener('click', () => setLanguage(button.dataset.language))
 })
 
+// tema: escuro por padrão, claro por escolha do visitante
+const themeButton = document.getElementById('themeButton')
+const themeColor = document.querySelector('meta[name="theme-color"]')
+
+function setTheme(light) {
+  if (light) document.documentElement.dataset.theme = 'light'
+  else delete document.documentElement.dataset.theme
+  themeButton.setAttribute('aria-pressed', String(light))
+  themeColor.content = light ? '#fbfcff' : '#10162f'
+}
+
+themeButton.addEventListener('click', () => {
+  const light = document.documentElement.dataset.theme !== 'light'
+  setTheme(light)
+  try {
+    localStorage.setItem('portfolio-theme', light ? 'light' : 'dark')
+  } catch {
+    /* armazenamento indisponível */
+  }
+})
+setTheme(document.documentElement.dataset.theme === 'light')
+
 // menu das abas em telas pequenas
 const menuButton = document.getElementById('menuButton')
 const tabList = document.getElementById('tabList')
