@@ -128,6 +128,13 @@ Paleta restrita e de material de papelaria: papel azulado, tinta, vermelho de pr
 
 **The Real Status Rule.** Vermelho em carimbo só afirma fatos verificáveis do projeto (no ar, código, publicado). Identidade e descrição são texto comum.
 
+### Dark theme (default)
+
+A folha escura é o padrão; a clara (paleta acima) é escolhida pelo botão no topo e fica salva no navegador. A identidade é a mesma: quadrícula, três canetas, fita e clipe. Os papéis das cores não mudam, só os valores, definidos em `:root` (escuro) e `:root[data-theme='light']` em `css/style.css`.
+
+- **Papel** #10162f, **Quadrículas** #182040 e #26315c, **Texto** #e8ecfb, **Grafite** #a9b4d8.
+- **Tinta** #a3b8ff (texto sobre tinta cheia: #10162f), **Caneta de Professor** #ff8590, **Marca-texto** #57480c.
+
 ## Typography
 
 **Display Font:** Kalam Bold (com Segoe Print, Bradley Hand, cursive)
@@ -211,7 +218,7 @@ Folha branca presa por um clipe cinza, levemente girada (-0.8°), com carimbo "P
 
 ### Don't:
 
-- **Don't** voltar ao visual escuro de template de desenvolvedor com grade de cards iguais.
+- **Don't** voltar ao visual de template de desenvolvedor com grade de cards iguais.
 - **Don't** usar emoji ou glifos como ícones.
 - **Don't** colocar sombra em cartões ou botões; só em objetos colados.
 - **Don't** usar easing com repique; a entrada dos carimbos usa ease-out exponencial.
