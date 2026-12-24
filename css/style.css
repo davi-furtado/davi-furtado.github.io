@@ -829,6 +829,41 @@ h3 {
   animation: draw 1.6s var(--ease) 0.3s forwards;
 }
 
+/* ---------- conquistas ---------- */
+
+.awards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
+  margin-bottom: 18px;
+}
+
+.awards h3 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.awards ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.awards li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule-major);
+  font-weight: 500;
+}
+
+.awards .when {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
 /* ---------- sobre e tecnologias ---------- */
 
 .about-text {
@@ -995,6 +1030,7 @@ h3 {
   .tech {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .awards,
   .todo {
     grid-template-columns: 1fr;
     gap: 28px;

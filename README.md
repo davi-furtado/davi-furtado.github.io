@@ -11,6 +11,7 @@ O site apresenta:
 - projetos desenvolvidos;
 - contato e link para o GitHub;
 - artigo publicado no SBC-EB 2026;
+- conquistas em olimpíadas e robótica e minicursos ministrados;
 - suporte aos idiomas português e inglês;
 - layout responsivo.
 
