@@ -83,7 +83,6 @@
 html {
   overflow-x: clip;
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
   scrollbar-color: var(--ink) var(--paper);
 }
 
@@ -174,6 +173,18 @@ h3 {
   color: var(--ink);
   margin: 0;
   text-wrap: balance;
+}
+
+/* recuo do cabeçalho fixo nos destinos, não no html: lá, focar um botão do
+   próprio cabeçalho pelo teclado fazia a página rolar sozinha */
+main,
+section[id],
+#learning,
+.contact,
+.hero a,
+main a,
+.contact a {
+  scroll-margin-top: 84px;
 }
 
 /* ---------- folha e linha de tinta ---------- */
@@ -296,7 +307,6 @@ h3 {
 .lang {
   display: inline-flex;
   align-self: center;
-  margin-left: 10px;
   border: 2px solid var(--ink);
   border-radius: 999px;
   padding: 2px;
@@ -336,9 +346,11 @@ h3 {
   cursor: pointer;
 }
 
-.theme-btn:hover {
-  background: var(--ink);
-  color: var(--on-ink);
+@media (hover: hover) {
+  .theme-btn:hover {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
 }
 
 .theme-btn svg {
@@ -536,6 +548,7 @@ h3 {
 
 .portrait {
   position: relative;
+  container-type: inline-size;
   justify-self: center;
   margin: 0;
   width: min(300px, 100%);
@@ -584,7 +597,9 @@ h3 {
   font-weight: 700;
   /* a moldura da foto é branca nos dois temas */
   color: #1d3fbf;
-  font-size: 1.15rem;
+  /* encolhe com a foto para caber sempre em uma linha */
+  font-size: min(1.15rem, 6.6cqw);
+  white-space: nowrap;
   line-height: 1.2;
 }
 
@@ -605,6 +620,12 @@ h3 {
   padding-block: clamp(56px, 8vw, 104px);
 }
 
+/* compensa o respiro do marca-texto: o texto alinha com a coluna em toda linha */
+.sec-title,
+.contact h2 {
+  margin-left: -0.15em;
+}
+
 .sec-title {
   font-size: clamp(2rem, 4.4vw, 3.2rem);
   line-height: 1.1;
@@ -621,7 +642,8 @@ h3 {
   background-repeat: no-repeat;
   background-size: 100% 100%;
   padding: 0 0.15em;
-  margin-left: -0.15em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .js .hl {
@@ -644,6 +666,8 @@ h3 {
 
 .entry {
   grid-column: span 4;
+  display: flex;
+  flex-direction: column;
   position: relative;
   padding: 20px 0 0;
   border-top: 2px solid var(--ink);
@@ -701,7 +725,8 @@ h3 {
 
 .notes {
   list-style: none;
-  margin: 0 0 18px;
+  /* anotações e botões assentam na base: alinham entre entradas vizinhas */
+  margin: auto 0 18px;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
@@ -783,13 +808,28 @@ h3 {
 
 .print {
   position: relative;
-  max-width: 880px;
-  margin-left: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  column-gap: 48px;
+  align-items: center;
   background: var(--print);
   border: 1px solid var(--print-edge);
   padding: 44px clamp(22px, 4vw, 48px) 36px;
   box-shadow: 0 22px 36px -22px var(--lift);
-  transform: rotate(-0.8deg);
+}
+
+.print > * {
+  grid-column: 1;
+}
+
+.print .venue,
+.print h3 {
+  grid-column: 1 / -1;
+}
+
+.print .plot {
+  grid-column: 2;
+  grid-row: 3 / span 2;
 }
 
 .print::before {
@@ -835,11 +875,12 @@ h3 {
     opacity 0.18s linear;
 }
 
-.venue {
+.print .venue {
   font-family: var(--mono);
   font-size: 0.78rem;
   color: var(--muted);
   letter-spacing: 0.02em;
+  max-width: none;
   margin: 0 0 14px;
   padding-right: 150px;
 }
@@ -859,7 +900,8 @@ h3 {
   width: 100%;
   max-width: 420px;
   height: auto;
-  margin: 0 0 22px;
+  margin: 0;
+  justify-self: center;
   overflow: visible;
 }
 
@@ -951,6 +993,20 @@ h3 {
   gap: 44px 36px;
 }
 
+/* título e lista em trilhas compartilhadas: listas vizinhas começam juntas */
+.tech > div,
+.todo > div {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+
+.tech h3,
+.todo h3 {
+  align-self: end;
+}
+
 .tech h3 {
   font-size: 1.5rem;
   line-height: 1.2;
@@ -1003,7 +1059,8 @@ h3 {
 
 .sec-sub {
   font-size: clamp(1.6rem, 3vw, 2.2rem);
-  margin: 72px 0 28px;
+  margin-top: 72px;
+  margin-bottom: 28px;
 }
 
 .todo {
@@ -1102,8 +1159,7 @@ h3 {
   .tech {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .awards,
-  .todo {
+  .awards {
     grid-template-columns: 1fr;
     gap: 28px;
   }
@@ -1111,6 +1167,15 @@ h3 {
   .entry.w7,
   .entry.w5 {
     grid-column: span 6;
+  }
+  .print {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .print .plot {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+    margin-bottom: 22px;
   }
 }
 
@@ -1147,38 +1212,62 @@ h3 {
   .tab[aria-current='true'] {
     border-bottom-color: var(--ink);
   }
-  .lang {
-    margin-left: 0;
-  }
   .hero-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
-    position: relative;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 32px;
   }
-  .lead {
-    padding-top: 12px;
-  }
-  .portrait {
-    position: absolute;
-    top: 72px;
-    right: 6px;
-    width: 96px;
+  .portrait::before,
+  .portrait::after {
+    width: 68px;
+    height: 24px;
   }
 }
 
 @media (max-width: 620px) {
-  .portrait::before,
-  .portrait::after {
+  /* a foto ocupa a coluna ao lado da saudação, sem flutuar sobre o texto */
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) 96px;
+    /* a sobra de altura da foto fica abaixo da saudação, não no meio dela */
+    grid-template-rows: auto auto auto 1fr;
+    gap: 0 16px;
+    align-items: start;
+  }
+  .hero-grid > div {
+    display: contents;
+  }
+  .hero-grid h1,
+  .underline,
+  .lead,
+  .circled {
+    grid-column: 1 / -1;
+  }
+  .greeting,
+  .status {
+    grid-column: 1;
+  }
+  .greeting {
+    font-size: 1.45rem;
+  }
+  .circled {
+    justify-self: start;
+  }
+  .portrait {
+    grid-column: 2;
+    grid-row: 3 / span 2;
+    margin-bottom: 22px;
+  }
+  .portrait::before {
     width: 54px;
     height: 18px;
-    top: -8px;
+    top: -9px;
+    left: 21px;
+    transform: rotate(-4deg);
+  }
+  .portrait::after {
+    display: none;
   }
   .portrait figcaption {
     display: none;
-  }
-  /* deixa livre o canto da foto */
-  .status {
-    padding-right: 116px;
   }
   .portrait img {
     border-bottom-width: 10px;
@@ -1210,18 +1299,32 @@ h3 {
   .entry.w5 {
     grid-column: auto;
   }
-  .tech {
+  .tech,
+  .todo {
     grid-template-columns: 1fr;
   }
-  .print {
-    transform: none;
-  }
-  .venue {
-    padding-right: 0;
-    margin-top: 28px;
-  }
   .print .stamp {
-    top: 70px;
+    position: static;
+    justify-self: start;
+    margin-bottom: 18px;
+  }
+  .print .venue {
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 359px) {
+  .tabs-inner {
+    gap: 4px;
+  }
+  .brand {
+    font-size: 1rem;
+  }
+  .menu-btn {
+    padding: 0 6px;
+  }
+  .lang button {
+    min-width: 30px;
   }
 }
 
