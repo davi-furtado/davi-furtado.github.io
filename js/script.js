@@ -44,12 +44,25 @@ function setLanguage(value) {
 }
 
 langButtons.forEach((button) => {
-  button.addEventListener('click', () => setLanguage(button.dataset.language))
+  button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') === 'true') return
+    setLanguage(button.dataset.language)
+    // o texto trocado surge suave, em vez de piscar
+    if (!reduceMotion.matches) {
+      sheet.animate(
+        { opacity: [0.25, 1] },
+        { duration: 350, easing: 'ease-out' }
+      )
+    }
+  })
 })
 
 // tema: escuro por padrão, claro por escolha do visitante
 const themeButton = document.getElementById('themeButton')
 const themeColor = document.querySelector('meta[name="theme-color"]')
+
+// guarda a escolha na hora do toque: a troca visual pode chegar depois
+let lightTheme = document.documentElement.dataset.theme === 'light'
 
 function setTheme(light) {
   if (light) document.documentElement.dataset.theme = 'light'
@@ -58,34 +71,74 @@ function setTheme(light) {
   themeColor.content = light ? '#fbfcff' : '#10162f'
 }
 
+// a mudança se abre em círculo a partir do elemento, como tinta no papel;
+// sem suporte no navegador ou com movimento reduzido, troca na hora
+function spreadFrom(element, change) {
+  if (!document.startViewTransition || reduceMotion.matches) {
+    change()
+    return
+  }
+  const box = element.getBoundingClientRect()
+  const x = box.left + box.width / 2
+  const y = box.top + box.height / 2
+  const radius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y)
+  )
+  document
+    .startViewTransition(change)
+    .ready.then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0 at ${x}px ${y}px)`,
+            `circle(${radius}px at ${x}px ${y}px)`
+          ]
+        },
+        {
+          duration: 550,
+          easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+          pseudoElement: '::view-transition-new(root)'
+        }
+      )
+    })
+    .catch(() => {
+      /* transição interrompida por outro toque: o tema já mudou */
+    })
+}
+
 themeButton.addEventListener('click', () => {
-  const light = document.documentElement.dataset.theme !== 'light'
-  setTheme(light)
+  lightTheme = !lightTheme
+  const light = lightTheme
+  spreadFrom(themeButton, () => setTheme(light))
   try {
     localStorage.setItem('portfolio-theme', light ? 'light' : 'dark')
   } catch {
     /* armazenamento indisponível */
   }
 })
-setTheme(document.documentElement.dataset.theme === 'light')
+setTheme(lightTheme)
 
 // menu das abas em telas pequenas
 const menuButton = document.getElementById('menuButton')
 const tabList = document.getElementById('tabList')
-menuButton.addEventListener('click', () => {
-  const open = tabList.classList.toggle('open')
+function setMenu(open) {
+  tabList.classList.toggle('open', open)
   menuButton.setAttribute('aria-expanded', String(open))
+}
+menuButton.addEventListener('click', () => {
+  setMenu(!tabList.classList.contains('open'))
+})
+// a folha do menu cobre a página: tocar fora fecha
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('.tabs')) setMenu(false)
 })
 tabList.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    tabList.classList.remove('open')
-    menuButton.setAttribute('aria-expanded', 'false')
-  })
+  link.addEventListener('click', () => setMenu(false))
 })
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && tabList.classList.contains('open')) {
-    tabList.classList.remove('open')
-    menuButton.setAttribute('aria-expanded', 'false')
+    setMenu(false)
     menuButton.focus()
   }
 })
@@ -295,3 +348,7 @@ try {
   /* armazenamento indisponível */
 }
 setLanguage(savedLanguage)
+// duas pinturas depois, as transições do cabeçalho podem começar
+requestAnimationFrame(() =>
+  requestAnimationFrame(() => document.documentElement.classList.add('ready'))
+)
