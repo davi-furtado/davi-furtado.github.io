@@ -738,6 +738,7 @@ main a,
 }
 
 .entry {
+  container-type: inline-size;
   grid-column: span 4;
   display: flex;
   flex-direction: column;
@@ -764,7 +765,8 @@ main a,
   font-size: clamp(1.6rem, 2.4vw, 2.1rem);
   line-height: 1.15;
   margin: 0 0 12px;
-  padding-right: 96px;
+  /* em rem: cresce junto com o carimbo quando a letra é ampliada */
+  padding-right: 6rem;
 }
 
 .entry.w7 h3,
@@ -781,6 +783,20 @@ main a,
   position: absolute;
   top: 18px;
   right: 0;
+}
+
+/* pouco espaço para a letra (tela estreita ou texto ampliado):
+   o carimbo vai para a linha de cima do título */
+@container (max-width: 12.5em) {
+  .entry .stamp {
+    position: static;
+    align-self: flex-start;
+    margin-bottom: 20px;
+  }
+
+  .entry h3 {
+    padding-right: 0;
+  }
 }
 
 .js .entry .stamp {
@@ -856,6 +872,7 @@ main a,
 }
 
 .link {
+  overflow-wrap: anywhere;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -895,7 +912,6 @@ main a,
   grid-column: 1;
 }
 
-.print .venue,
 .print h3 {
   grid-column: 1 / -1;
 }
@@ -928,10 +944,13 @@ main a,
   border-radius: 4px;
 }
 
+/* o carimbo ocupa um lugar da grade: nunca fica por cima do texto */
 .print .stamp {
-  position: absolute;
-  top: 34px;
-  right: clamp(18px, 4vw, 44px);
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  align-self: center;
+  margin-bottom: 14px;
   font-size: 0.9rem;
 }
 
@@ -954,8 +973,8 @@ main a,
   color: var(--muted);
   letter-spacing: 0.02em;
   max-width: none;
+  align-self: center;
   margin: 0 0 14px;
-  padding-right: 150px;
 }
 
 .print h3 {
@@ -1244,6 +1263,12 @@ main a,
   .print {
     grid-template-columns: minmax(0, 1fr);
   }
+  .print .stamp {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+    margin-bottom: 18px;
+  }
   .print .plot {
     grid-column: 1;
     grid-row: auto;
@@ -1381,14 +1406,6 @@ main a,
   .tech,
   .todo {
     grid-template-columns: 1fr;
-  }
-  .print .stamp {
-    position: static;
-    justify-self: start;
-    margin-bottom: 18px;
-  }
-  .print .venue {
-    padding-right: 0;
   }
 }
 
