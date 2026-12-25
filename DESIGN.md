@@ -184,7 +184,7 @@ Cantos pequenos e honestos de papelaria: carimbos (4px), ícones em ladrilho esc
 - **Primary:** fundo Tinta Esferográfica, texto branco, padding 8px 18px, peso 700.
 - **Hover / Focus:** inverte para fundo Papel com texto azul (borda de 2px azul mantida); foco com contorno vermelho de 3px.
 - **Secondary:** link sublinhado em azul, peso 700, altura de toque de 44px.
-- **Chamada principal:** texto manuscrito vermelho dentro de um círculo vermelho traçado à mão, que "se desenha" na abertura.
+- **Chamada principal:** texto manuscrito vermelho dentro de um círculo vermelho traçado à mão, com respiro de 22px por 44px, que "se desenha" na abertura. Uma seta à mão balança três vezes e para. Ao apontar, focar ou tocar, a caneta dá uma segunda volta e a seta volta a balançar.
 
 ### Navigation
 
