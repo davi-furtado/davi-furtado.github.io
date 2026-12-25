@@ -188,7 +188,7 @@ Cantos pequenos e honestos de papelaria: carimbos (4px), ícones em ladrilho esc
 
 ### Navigation
 
-Abas de índice no topo da folha: inativas em Papel com borda fina e texto Grafite; a ativa em tinta cheia com texto branco (dois estados claros). O seletor PT/EN é um par de botões em cápsula com `aria-pressed`. No celular, as abas viram uma lista dentro do botão "Menu".
+Abas de índice no topo da folha: inativas em Papel com borda fina e texto Grafite; a ativa em tinta cheia com texto branco (dois estados claros). O seletor PT/EN é um par de botões em cápsula com `aria-pressed`. No celular, as abas viram uma lista dentro do botão "Menu", que desce por cima da página com os itens em sequência enquanto os dois traços do ícone formam um X. A aba ativa se enche de tinta de baixo para cima, a cápsula do idioma desliza e o tema novo se espalha em círculo a partir do botão. Tudo dura até 0,65s e some com `prefers-reduced-motion`.
 
 ### Stamp
 
