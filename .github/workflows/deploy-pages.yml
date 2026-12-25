@@ -50,6 +50,14 @@ jobs:
           test -f _site/src/js/bootstrap.bundle.min.js
           find _site/src -type f -print
 
+      # O navegador guarda CSS e JS por alguns minutos. Sem a versão no endereço,
+      # ele pode juntar o HTML novo com o CSS antigo e quebrar o layout.
+      - name: Version CSS and JS URLs
+        run: |
+          sed -i -E "s#(href|src)=\"((src/)?(css|js)/[^\"?]+)\"#\1=\"\2?v=${GITHUB_SHA::8}\"#g" _site/index.html
+          grep -F "css/style.css?v=${GITHUB_SHA::8}" _site/index.html
+          grep -F "js/script.js?v=${GITHUB_SHA::8}" _site/index.html
+
       - name: Remove dependencies from artifact
         run: rm -rf node_modules
 
