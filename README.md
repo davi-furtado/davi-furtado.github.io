@@ -36,6 +36,10 @@ python -m http.server
 
 Depois, acesse `http://localhost:8000`.
 
+## Publicação
+
+O merge na `main` publica o site no GitHub Pages. A publicação acrescenta a versão do commit aos endereços de CSS e JS (`?v=...`), para o navegador não misturar arquivos novos com antigos guardados.
+
 ## Estrutura
 
 ```text
