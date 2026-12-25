@@ -921,6 +921,16 @@ main a,
   border-top: 2px solid var(--red);
 }
 
+/* idioma do projeto: linha própria, sem o traço das tecnologias */
+.notes .tongue {
+  flex-basis: 100%;
+  color: var(--ink);
+}
+
+.notes .tongue::before {
+  content: none;
+}
+
 .links {
   display: flex;
   flex-wrap: wrap;
