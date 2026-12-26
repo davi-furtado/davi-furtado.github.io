@@ -157,7 +157,7 @@ A folha escura é o padrão; a clara (paleta acima) é escolhida pelo botão no 
 
 ## Layout
 
-Uma folha única com uma coluna de conteúdo de até 1180px e uma margem esquerda de 56px (30px no celular) onde corre a linha de tinta. As seções ficam sobre a quadrícula sem caixas. Os projetos usam uma grade de 12 colunas com larguras variadas (7/5, 5/7 e depois blocos de 4) separados por 56px; em telas até 960px passam a 2 colunas e até 620px a 1. O espaço vertical entre seções é clamp(56px, 8vw, 104px), sempre maior acima do título que abaixo. A abertura é compacta (até 520px) para que o primeiro projeto já apareça na primeira tela; no celular a foto fica ao lado da saudação.
+Uma folha única com uma coluna de conteúdo de até 1180px e uma margem esquerda de 56px (30px no celular) onde corre a linha de tinta. As seções ficam sobre a quadrícula sem caixas. Os projetos usam uma grade de 12 colunas separados por 56px: os seis primeiros vão de dois em dois, com foto ou notebook da mesma altura, e os demais de três em três; em telas até 960px passam a 2 colunas e até 620px a 1. O espaço vertical entre seções é clamp(44px, 6vw, 72px), sempre maior acima do título que abaixo. A abertura é compacta (até 520px) para que o primeiro projeto já apareça na primeira tela; no celular a foto fica ao lado da saudação.
 
 ## Elevation & Depth
 
@@ -170,7 +170,7 @@ Plano por padrão: a hierarquia vem do traço (linhas de tinta de 2px) e não de
 
 ### Named Rules
 
-**The Taped-Only Rule.** Só o que está fisicamente colado ou preso na folha projeta sombra. Cartões e botões não flutuam.
+**The Taped-Only Rule.** Só o que está fisicamente colado, preso ou apoiado na folha (os notebooks) projeta sombra. Cartões e botões não flutuam.
 
 ## Shapes
 
@@ -200,11 +200,23 @@ Entrada sem caixa: linha de tinta de 2px no topo, título manuscrito, descriçã
 
 ### Snapshot (sobre mim, Algoritmo Físico, robótica e minicursos)
 
-Foto em moldura branca presa por uma fita, girada -1,4°, com a legenda manuscrita dentro da moldura (dispensada em "Sobre mim"). No Algoritmo Físico, entre o título e a descrição, na largura dos notebooks. Em "Sobre mim", ao lado do texto no computador e abaixo dele até 940px; em "Robótica" e "Minicursos", abaixo da lista.
+Foto em moldura branca presa por uma fita, girada -1,4°, com a legenda manuscrita dentro da moldura (dispensada em "Sobre mim"). No Algoritmo Físico, entre o título e a descrição, com a altura do notebook vizinho. Em "Sobre mim", ao lado do texto no computador e abaixo dele até 940px. Em "Minicursos", ao lado da lista (abaixo dela até 620px); em "Robótica", abaixo do texto.
 
 ### Laptop (projetos no ar)
 
-Notebook desenhado em linha de tinta de 2px, com a tela real do projeto (`assets/previews/`, 960 × 600). Só entra em projetos no ar, entre o título e a descrição, com até 430px de largura, e leva ao site. A tampa abre conforme a página rola e já vem aberta com `prefers-reduced-motion` ou sem JavaScript. As imagens são capturas: refaça quando o site do projeto mudar.
+Notebook desenhado em linha de tinta de 2px e visto de frente e um pouco de cima, na largura da coluna. São duas peças em 3D no CSS: a base (`.deck`), com teclado, trackpad e espessura, e a tampa (`.lid`), que gira na dobradiça. Fechada, ela deita sobre a base e mostra a capa com o "D"; aberta, fica paralela à página, para a tela sair nítida. As teclas têm metade da força da tinta, porque quem deve chamar a atenção é a tela.
+
+Só entra em projetos no ar, entre o título e a descrição. A tampa abre e a tela acende conforme a página rola (`--open`, de 0 a 1), e já vem aberta com `prefers-reduced-motion` ou sem JavaScript. Tocar nele leva ao site, mas quem usa teclado ou leitor de tela passa direto para o botão, que faz o mesmo.
+
+As telas (`assets/previews/`, 960 × 600) são capturas de uma janela de 720 × 450, para o texto continuar legível no tamanho do desenho. Mostram o projeto em uso quando isso explica mais que a tela inicial (o resultado do Faltômetro, uma página da Wiki). Refaça quando o site do projeto mudar.
+
+### Images
+
+Fotos e prévias em JPEG XL, com cópia em JPG ou WebP para navegadores sem suporte, sempre dentro de `<picture>`. Todo texto alternativo tem versão em português e em inglês (`data-alt-pt`, `data-alt-en`).
+
+### Print
+
+Ao imprimir ou salvar em PDF, a folha fica branca com tinta escura, em qualquer tema, e vira um documento compacto: uma foto só, textos e links. Notebooks, robô em 3D, carimbos e logos ficam de fora.
 
 ### Icons and share image
 

@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static HTML, CSS and JavaScript (three.js for the 3D robot) published on GitHub Pages through a GitHub Actions workflow (`npm run prepare-assets` copies Bootstrap and bundles the used parts of three.js into `src/`). Bootstrap is currently used but the user is indifferent to keeping it: delegated, choose what serves the design.
+Static HTML, CSS and JavaScript (three.js for the 3D robot) published on GitHub Pages through a GitHub Actions workflow (`npm run prepare-assets` bundles the used parts of three.js into `src/`). Bootstrap was removed on 2026-12-26: the user was indifferent to it and the page used none of its components.
 
 ## Users
 
@@ -49,7 +49,9 @@ A student portfolio that proves skill through real, running projects (each with 
 - 12 projects with GitHub links, several with live sites. The user confirmed all projects stay.
 - Published full paper (2026-10-14, pp. 190-196), co-authored by Davi Reis Furtado in the proceedings of the 23rd Latinoware (Latin.Science track): "Integração entre Algoritmos Físicos Manipuláveis e Programação Digital por meio de Visão Computacional". The English title on the site is our translation, not an official one. The article page shows no DOI of its own. https://sol.sbc.org.br/index.php/latinoware/article/view/48559.
 - Published article (expanded abstract, 2026-05-06, pp. 141-146), co-authored by Davi Reis Furtado at Simpósio Brasileiro de Computação na Educação Básica (SBC-EB): "Explorando o Movimento em Plano Inclinado por Meio da Robótica Educacional e do Pensamento Computacional" (EN: "Exploring Motion on an Inclined Plane Through Educational Robotics and Computational Thinking"). It describes an interdisciplinary activity of Educational Robotics, Programming and Physics with first-year students of the technical IT program. DOI 10.5753/sbceb.2026.19529, https://sol.sbc.org.br/index.php/sbceb/article/view/44403. Show it as a real credential, with the title, venue and link.
-- Technology icons in `assets/icons/`, flags in `assets/flags/`, one self-hosted font (`assets/JetBrainsMonoNL-Bold.woff2`).
+- PyleTree started from RP Tree, by Leodanis Pozo Ramos (Real Python), credited in its README and license: keep that credit. Wiki Romântica was made by three students, listed in its README.
+- Technology icons in `assets/icons/`, flags in `assets/flags/`, self-hosted fonts reduced to Latin characters (`assets/fonts/`, `assets/JetBrainsMonoNL-Bold.woff2`).
+- Photos and previews are JPEG XL (asked for by the user, 2026-12-26), each with a JPG or WebP copy for browsers that cannot open it.
 - Olympiad results, stated by the user (2026-12-24): OBA silver medals (2024, 2025) and bronze (2026); OBMEP honorable mentions (2025, 2026) and regional bronze medals for Rio de Janeiro (2025, 2026). There is no OBAFOG medal.
 - Algoritmo Físico presentations in 2026, stated by the user: XIV Mostra do Conhecimento (IFF Bom Jesus), XVIII Mostra de Extensão UENF UFF IFF e X UFRRJ, and 10º CONINF at IFF Itaperuna (#3357, "Facilitando o Aprendizado de Lógica de Programação com Blocos Físicos", 2026-12-02, https://eventos.iff.edu.br/coninf2026). Davi presented it there; the photo is `assets/coninf-2026.jpg`.
 - Stated by the user (2026-12-26): third year, Catholic, visually impaired, English at B2 level, focus on full-stack development; all asked for on the site.

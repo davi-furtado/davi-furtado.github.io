@@ -35,7 +35,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 - From the itasha vinyl wrap: controls have exactly two clear states, active in full ink and inactive faded.
 - From the tensegrity column: annotations with leader lines pinned to real values (technology, link) on each project.
 
-## Unresolved decisions
+## Resolved decisions
 
-- Fonts: handwriting face and hyperlegible body face must be self-hosted; downloading them needs the user's permission.
-- Whether to keep Bootstrap or replace it with project CSS (user is indifferent; plan is project CSS plus a small JS for the menu).
+- Fonts: Kalam and Atkinson Hyperlegible Next are self-hosted in `assets/fonts/`, reduced to Latin characters.
+- Bootstrap was replaced with project CSS on 2026-12-26.
