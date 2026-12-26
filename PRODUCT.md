@@ -33,7 +33,8 @@ A student portfolio that proves skill through real, running projects (each with 
 
 - Must stay static and deployable to GitHub Pages without a framework build step.
 - Must keep the PT/EN language switch working.
-- Keep `google8971b883790d4f62.html`, `sitemap.xml` and `robots.txt` at the root.
+- Keep `google8971b883790d4f62.html`, `sitemap.xml`, `robots.txt`, `favicon.ico`, `favicon.svg`, `apple-touch-icon.png` and `site.webmanifest` at the root.
+- Search engines and link previews read the Portuguese page only; English is switched in the browser and has no URL of its own. Keep the title, description, Open Graph tags, JSON-LD and `js/script.js` titles in step.
 - Section anchors (`#home`, `#achievements`, `#about`, `#skills`, `#projects`, `#contact`) and the `#main` skip target should keep working for existing links.
 - Project facts (names, descriptions, links, technologies) are real; do not invent new projects, employers, awards or metrics.
 
@@ -48,7 +49,7 @@ A student portfolio that proves skill through real, running projects (each with 
 - 12 projects with GitHub links, several with live sites. The user confirmed all projects stay.
 - Published full paper (2026-10-14, pp. 190-196), co-authored by Davi Reis Furtado in the proceedings of the 23rd Latinoware (Latin.Science track): "Integração entre Algoritmos Físicos Manipuláveis e Programação Digital por meio de Visão Computacional". The English title on the site is our translation, not an official one. The article page shows no DOI of its own. https://sol.sbc.org.br/index.php/latinoware/article/view/48559.
 - Published article (expanded abstract, 2026-05-06, pp. 141-146), co-authored by Davi Reis Furtado at Simpósio Brasileiro de Computação na Educação Básica (SBC-EB): "Explorando o Movimento em Plano Inclinado por Meio da Robótica Educacional e do Pensamento Computacional" (EN: "Exploring Motion on an Inclined Plane Through Educational Robotics and Computational Thinking"). It describes an interdisciplinary activity of Educational Robotics, Programming and Physics with first-year students of the technical IT program. DOI 10.5753/sbceb.2026.19529, https://sol.sbc.org.br/index.php/sbceb/article/view/44403. Show it as a real credential, with the title, venue and link.
-- Technology icons in `assets/icons/`, flags in `assets/flags/`, one self-hosted font (`assets/JetBrainsMonoNL-Bold.ttf`).
+- Technology icons in `assets/icons/`, flags in `assets/flags/`, one self-hosted font (`assets/JetBrainsMonoNL-Bold.woff2`).
 - Olympiad results, stated by the user (2026-12-24): OBA silver medals (2024, 2025) and bronze (2026); OBMEP honorable mentions (2025, 2026) and regional bronze medals for Rio de Janeiro (2025, 2026). There is no OBAFOG medal.
 - Algoritmo Físico presentations in 2026, stated by the user: XIV Mostra do Conhecimento (IFF Bom Jesus), XVIII Mostra de Extensão UENF UFF IFF e X UFRRJ, and 10º CONINF at IFF Itaperuna (#3357, "Facilitando o Aprendizado de Lógica de Programação com Blocos Físicos", 2026-12-02, https://eventos.iff.edu.br/coninf2026). Davi presented it there; the photo is `assets/coninf-2026.jpg`.
 - Stated by the user (2026-12-26): third year, Catholic, visually impaired, English at B2 level, focus on full-stack development; all asked for on the site.

@@ -196,7 +196,7 @@ Carimbo vermelho em mono maiúscula, caixa de 2px, 4px de raio, girado -5°. Ent
 
 ### Project Entry
 
-Entrada sem caixa: linha de tinta de 2px no topo, título manuscrito, descrição, idioma do projeto em tinta numa linha própria, anotações de tecnologia com traço vermelho de 18px como linha de chamada e botões. No hover sobe 4px.
+Entrada sem caixa: linha de tinta de 2px no topo, título manuscrito, descrição, idioma do projeto numa linha própria com a bandeira do país, logos das tecnologias em ladrilhos escuros de 34px (o que não tem logo, como REST, fica em texto com um traço vermelho de 18px) e botões. No hover sobe 4px.
 
 ### Snapshot (sobre mim, Algoritmo Físico, robótica e minicursos)
 
@@ -204,11 +204,15 @@ Foto em moldura branca presa por uma fita, girada -1,4°, com a legenda manuscri
 
 ### Laptop (projetos no ar)
 
-Notebook desenhado em linha de tinta de 2px, com a tela real do projeto (`assets/previews/`, 960 × 600). Só entra em projetos no ar, entre o título e a descrição, com até 430px de largura, e leva ao site. As imagens são capturas: refaça quando o site do projeto mudar.
+Notebook desenhado em linha de tinta de 2px, com a tela real do projeto (`assets/previews/`, 960 × 600). Só entra em projetos no ar, entre o título e a descrição, com até 430px de largura, e leva ao site. A tampa abre conforme a página rola e já vem aberta com `prefers-reduced-motion` ou sem JavaScript. As imagens são capturas: refaça quando o site do projeto mudar.
+
+### Icons and share image
+
+O ícone é o "D" de Kalam em tinta com o sublinhado vermelho, sobre a folha escura; em 16 e 32px fica só a letra. No iOS e no Android entra a quadrícula. A imagem de compartilhamento (`assets/og.jpg`, 1200 × 630) repete a abertura do site: nome, sublinhado, foto colada e linha de tinta.
 
 ### 3D Robot (robótica)
 
-Modelo do robô da equipe MOTORHEAD sobre a arena, sem fundo, direto na folha. Fica parado até o visitante tocar em "Ligar o robô"; arrastar ou usar as setas gira a vista. É desenhado só enquanto se move e está visível, e a biblioteca 3D só é baixada perto da seção. Sem WebGL, fica apenas a foto.
+Modelo do robô da equipe MOTORHEAD sobre a arena, sem fundo, direto na folha. Começa parado no centro e anda sozinho. Arrastar ou usar as setas gira a vista e faz o robô frear; ele volta a andar 4 segundos depois da última interação. O botão "Parar o robô" para até ser ligado de novo. Com `prefers-reduced-motion`, só anda se o visitante ligar. É desenhado só enquanto se move e está visível, e a biblioteca 3D só é baixada perto da seção. Sem WebGL, fica apenas a foto.
 
 ### Printed Page (artigos)
 

@@ -36,7 +36,9 @@ function setLanguage(value) {
     )
   })
   document.title =
-    value === 'pt' ? 'Davi Furtado | Portfólio' : 'Davi Furtado | Portfolio'
+    value === 'pt'
+      ? 'Davi Furtado | Portfólio de desenvolvimento full stack'
+      : 'Davi Furtado | Full-stack development portfolio'
   try {
     localStorage.setItem('portfolio-language', value)
   } catch {
@@ -292,6 +294,7 @@ function pointAtY(targetY) {
 
 function updateInk() {
   ticking = false
+  openLaptops()
   if (!pathLength) return
   const sheetTop = sheet.getBoundingClientRect().top + window.scrollY
   // perto do fim da página a caneta desce até o rodapé, para a linha fechar no contato
@@ -327,6 +330,22 @@ function updateInk() {
   }
   dots.forEach(({ dot, y }) => {
     dot.classList.toggle('on', reduceMotion.matches || y <= headY)
+  })
+}
+
+/* ---------- notebooks ---------- */
+
+// a tampa acompanha a rolagem: começa a abrir quando o notebook entra na tela
+const laptops = [...document.querySelectorAll('.laptop')]
+
+function openLaptops() {
+  const height = window.innerHeight
+  laptops.forEach((laptop) => {
+    // a base não gira, então serve de referência
+    const { bottom } = laptop.getBoundingClientRect()
+    const way = (height * 1.02 - bottom) / (height * 0.3)
+    const open = reduceMotion.matches ? 1 : Math.min(1, Math.max(0, way))
+    laptop.style.setProperty('--open', open.toFixed(3))
   })
 }
 
