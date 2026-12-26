@@ -1168,6 +1168,13 @@ main a,
   color: var(--muted);
 }
 
+.awards .more {
+  display: table;
+  margin-top: 4px;
+  padding-block: 6px;
+  font-size: 0.95rem;
+}
+
 .awards .snapshot {
   width: min(340px, 100%);
   margin: 36px 0 14px;
