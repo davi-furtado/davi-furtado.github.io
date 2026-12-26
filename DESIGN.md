@@ -208,7 +208,7 @@ Notebook desenhado em linha de tinta de 2px e visto de frente e um pouco de cima
 
 Só entra em projetos no ar, entre o título e a descrição. A tampa abre e a tela acende conforme a página rola (`--open`, de 0 a 1), e já vem aberta com `prefers-reduced-motion` ou sem JavaScript. Tocar nele leva ao site, mas quem usa teclado ou leitor de tela passa direto para o botão, que faz o mesmo.
 
-As telas (`assets/previews/`, 960 × 600) são capturas de uma janela de 720 × 450, para o texto continuar legível no tamanho do desenho. Mostram o projeto em uso quando isso explica mais que a tela inicial (o resultado do Faltômetro, uma página da Wiki). Refaça quando o site do projeto mudar.
+As telas (`assets/previews/`, 960 × 558) são capturas do projeto no ar. A tampa segue a proporção da imagem, então nada é cortado; por isso a captura termina num espaço vazio, sem partir texto nem bloco ao meio. Mostram o projeto em uso quando isso explica mais que a tela inicial (o resultado do Faltômetro, uma página da Wiki). Refaça quando o site do projeto mudar.
 
 ### Images
 
