@@ -236,9 +236,13 @@ async function start() {
 
   /* ---------- controles ---------- */
 
+  // da altura da arena até quase por cima dela
+  const LOWEST = 0.12
+  const HIGHEST = 1.35
+
   function turnView(yaw, pitch) {
     view.yaw += yaw
-    view.pitch = Math.min(1.35, Math.max(0.12, view.pitch + pitch))
+    view.pitch = Math.min(HIGHEST, Math.max(LOWEST, view.pitch + pitch))
     request()
   }
 
@@ -263,6 +267,30 @@ async function start() {
     if (last) release(0)
     last = null
   })
+  // no celular, o dedo na vertical move a câmera enquanto ela tem para onde ir;
+  // no limite, o gesto seguinte rola a página, para ninguém ficar preso aqui
+  let finger = null
+  stage.addEventListener(
+    'touchstart',
+    ({ touches }) => {
+      finger = touches.length === 1 ? { y: touches[0].clientY } : null
+    },
+    { passive: true }
+  )
+  stage.addEventListener(
+    'touchmove',
+    (event) => {
+      if (!finger || event.touches.length > 1) return
+      const down = event.touches[0].clientY - finger.y
+      // decide no primeiro movimento: depois o navegador já escolheu
+      finger.camera ??= !(
+        (down > 0 && view.pitch >= HIGHEST) ||
+        (down < 0 && view.pitch <= LOWEST)
+      )
+      if (finger.camera && event.cancelable) event.preventDefault()
+    },
+    { passive: false }
+  )
   stage.addEventListener('keydown', (event) => {
     const turn = {
       ArrowLeft: [-0.2, 0],

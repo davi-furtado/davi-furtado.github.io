@@ -1420,7 +1420,7 @@ main a,
   aspect-ratio: 1.6;
   border-radius: 10px;
   cursor: grab;
-  /* arrastar para os lados gira o robô; para cima e para baixo rola a página */
+  /* arrastar gira a câmera; no limite de altura, rola a página (js/robot.js) */
   touch-action: pan-y pinch-zoom;
   user-select: none;
   -webkit-user-select: none;
