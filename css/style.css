@@ -1298,6 +1298,12 @@ html:not(.js) :is(.robot-text, .robot-stage),
   display: none;
 }
 
+/* no projeto, a foto tem a mesma largura dos notebooks */
+.entry .snapshot {
+  width: min(430px, 100%);
+  margin: 14px 0 28px;
+}
+
 /* ---------- sobre e tecnologias ---------- */
 
 .about-grid {
@@ -1315,6 +1321,11 @@ html:not(.js) :is(.robot-text, .robot-stage),
   background: #fff;
   box-shadow: 0 18px 30px -16px var(--lift);
   transform: rotate(-1.4deg);
+}
+
+.about-grid .tall {
+  justify-self: center;
+  width: min(360px, 100%);
 }
 
 .snapshot::before {
@@ -1570,8 +1581,8 @@ html:not(.js) :is(.robot-text, .robot-stage),
   .about-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .snapshot {
-    width: min(560px, 100%);
+  .about-grid .tall {
+    justify-self: start;
   }
   .menu-btn {
     display: inline-flex;
