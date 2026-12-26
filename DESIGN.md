@@ -214,6 +214,10 @@ As telas (`assets/previews/`, 960 × 600) são capturas de uma janela de 720 × 
 
 Fotos e prévias em JPEG XL, com cópia em JPG ou WebP para navegadores sem suporte, sempre dentro de `<picture>`. Todo texto alternativo tem versão em português e em inglês (`data-alt-pt`, `data-alt-en`).
 
+### High contrast
+
+No modo de alto contraste do sistema (`forced-colors`), as cores são as que a pessoa escolheu. Os logos mantêm o ladrilho escuro, porque vários são brancos, e a aba e o idioma ativos usam a cor de seleção do sistema.
+
 ### Print
 
 Ao imprimir ou salvar em PDF, a folha fica branca com tinta escura, em qualquer tema, e vira um documento compacto: uma foto só, textos e links. Notebooks, robô em 3D, carimbos e logos ficam de fora.

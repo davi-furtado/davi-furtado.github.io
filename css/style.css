@@ -1808,7 +1808,7 @@ html:not(.js) .robot-stage,
 
 /* no tablet os links do PyleTree ocupam duas linhas: o cartão ao lado
    reserva a mesma altura, para os botões continuarem alinhados */
-@media (min-width: 38.8125em) and (max-width: 51.875em) {
+@media screen and (min-width: 38.8125em) and (max-width: 51.875em) {
   .entry.wide:nth-child(-n + 2) .links {
     align-content: flex-start;
     min-height: 99px;
@@ -1945,6 +1945,32 @@ html:not(.js) .robot-stage,
   }
   .lang button {
     min-width: 30px;
+  }
+}
+
+/* alto contraste do sistema: logos claros mantêm o ladrilho escuro, e a aba e
+   o idioma ativos continuam marcados */
+@media (forced-colors: active) {
+  .notes .logo img,
+  .tech li img,
+  .gh img {
+    forced-color-adjust: none;
+  }
+
+  .tab[aria-current='true'],
+  .lang button[aria-pressed='true'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .lang::before {
+    display: none;
+  }
+
+  .deck::before {
+    forced-color-adjust: none;
+    background: CanvasText;
   }
 }
 
@@ -2214,7 +2240,8 @@ html:not(.js) .robot-stage,
   }
 
   h2,
-  h3 {
+  h3,
+  .sec-note {
     break-after: avoid;
   }
 }
