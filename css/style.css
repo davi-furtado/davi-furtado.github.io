@@ -1212,7 +1212,7 @@ main a,
 
 .awards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 36px;
   margin-bottom: 18px;
 }
@@ -1255,39 +1255,25 @@ main a,
   margin: 36px 0 14px;
 }
 
-/* robô em 3D: texto e foto à esquerda, arena à direita */
+/* robótica ocupa a linha inteira: texto, o robô em 3D ao lado e as fotos */
 .robot {
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  grid-template-rows: auto 1fr;
-  gap: 28px 48px;
-  margin-block: 44px 34px;
-}
-
-.robot h3 {
-  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
-  line-height: 1.15;
-  margin-bottom: 10px;
-}
-
-.robot p {
-  margin: 0;
-  max-width: 62ch;
-}
-
-.robot .snapshot {
-  align-self: start;
-  width: min(300px, 100%);
-  margin-top: 12px;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: 8px 36px;
 }
 
 .robot-stage {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
+  margin: 0;
+  text-align: center;
+}
+
+.robot-stage figcaption {
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--muted);
 }
 
 .stage {
@@ -1313,13 +1299,18 @@ main a,
   height: 100%;
 }
 
-.power:disabled {
-  opacity: 0.55;
+.robot-photos {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0 56px;
 }
 
-/* sem JavaScript ou sem 3D no navegador fica só a foto */
-html:not(.js) :is(.robot-text, .robot-stage),
-.no-3d :is(.robot-text, .robot-stage) {
+/* sem JavaScript ou sem 3D no navegador ficam o texto e as fotos */
+html:not(.js) .robot-stage,
+.no-3d .robot-stage {
   display: none;
 }
 
@@ -1579,11 +1570,6 @@ html:not(.js) :is(.robot-text, .robot-stage),
   }
   .robot {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-  }
-  .robot-stage {
-    grid-column: 1;
-    grid-row: auto;
   }
   .print {
     grid-template-columns: minmax(0, 1fr);

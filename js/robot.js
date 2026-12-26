@@ -4,7 +4,6 @@
 const box = document.querySelector('.robot')
 const stage = box?.querySelector('.stage')
 const canvas = stage?.querySelector('canvas')
-const power = box?.querySelector('.power')
 
 // raio da arena, com a borda
 const EDGE = 27.4
@@ -150,15 +149,15 @@ async function start() {
 
   /* ---------- liga e desliga ---------- */
 
-  // anda sozinho, menos para quem pede menos movimento no aparelho
-  let on = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  // anda sozinho por padrão; fica parado para quem pede menos movimento
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)')
   let seen = false
   let held = false
   let speed = 0
   let timer = 0
   const REST = 4000
   const EASE = 0.35
-  const moving = () => on && seen && !held
+  const moving = () => !still.matches && seen && !held
 
   // o visitante mexeu: o robô freia e espera
   function hold() {
@@ -192,7 +191,6 @@ async function start() {
     advance(seconds * speed)
     placeCamera()
     renderer.render(scene, camera)
-    if (speed === goal) label()
     if (visible && (goal || speed)) request()
     else before = 0
   }
@@ -222,24 +220,6 @@ async function start() {
   ).observe(stage)
 
   /* ---------- controles ---------- */
-
-  function label() {
-    const active = moving()
-    power.dataset.pt = active ? 'Parar o robô' : 'Ligar o robô'
-    power.dataset.en = active ? 'Stop the robot' : 'Start the robot'
-    power.textContent = document.documentElement.lang.startsWith('pt')
-      ? power.dataset.pt
-      : power.dataset.en
-  }
-
-  power.addEventListener('click', () => {
-    on = !moving()
-    seen = true
-    held = false
-    clearTimeout(timer)
-    label()
-    request()
-  })
 
   function turnView(yaw, pitch) {
     view.yaw += yaw
@@ -282,7 +262,6 @@ async function start() {
     turnView(...turn)
   })
 
-  power.disabled = false
   request()
 }
 
