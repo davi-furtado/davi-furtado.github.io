@@ -14,7 +14,7 @@ O site apresenta:
 - conquistas em olimpíadas e robótica e minicursos ministrados;
 - modo escuro por padrão, com opção de modo claro;
 - suporte aos idiomas português e inglês;
-- prévias em notebook dos projetos que estão no ar;
+- prévias em notebook dos projetos, com o site ou o README;
 - modelo 3D do robô da equipe MOTORHEAD;
 - layout responsivo, com versão compacta para impressão ou PDF.
 

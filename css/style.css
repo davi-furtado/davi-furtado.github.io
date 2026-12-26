@@ -856,8 +856,48 @@ main a,
   grid-column: span 6;
 }
 
-.entry.soon {
+/* projeto principal: notebook e foto lado a lado, textos embaixo */
+.entry.full {
   grid-column: 1 / -1;
+}
+
+@media screen and (min-width: 38.8125em) {
+  .entry.full {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 36px;
+    align-items: start;
+  }
+
+  .entry.full h3 {
+    grid-column: 1 / -1;
+  }
+
+  .entry.full p {
+    grid-row: 3 / span 2;
+  }
+
+  .entry.full .notes {
+    margin-top: 4px;
+  }
+
+  .entry.full .links {
+    grid-column: 2;
+  }
+}
+
+/* em três colunas os títulos longos ocupam duas linhas: os curtos reservam o
+   mesmo espaço, para os notebooks da fileira ficarem alinhados */
+@media screen and (min-width: 60.0625em) {
+  .entry:not(.full, .wide, .soon) h3 {
+    min-height: 2.3em;
+  }
+}
+
+/* completa a última linha */
+.entry.soon {
+  grid-column: span 8;
 }
 
 .entry:hover,
@@ -873,6 +913,7 @@ main a,
   padding-right: 6rem;
 }
 
+.entry.full h3,
 .entry.wide h3 {
   font-size: clamp(1.9rem, 3vw, 2.6rem);
 }
@@ -1410,8 +1451,7 @@ html:not(.js) .robot-stage,
   margin: 14px 0 28px;
 }
 
-/* em duas colunas largas, a foto tem a altura do notebook ao lado: os textos
-   das duas entradas começam na mesma linha */
+/* em duas colunas largas, a foto tem a altura do notebook ao lado */
 @media (min-width: 62.5em) {
   .entry .snapshot {
     display: flex;
@@ -1668,7 +1708,8 @@ html:not(.js) .robot-stage,
     grid-template-columns: 1fr;
     gap: 28px;
   }
-  .entry {
+  .entry,
+  .entry.soon {
     grid-column: span 6;
   }
   .robot {
@@ -1810,7 +1851,7 @@ html:not(.js) .robot-stage,
 /* no tablet os links do PyleTree ocupam duas linhas: o cartão ao lado
    reserva a mesma altura, para os botões continuarem alinhados */
 @media screen and (min-width: 38.8125em) and (max-width: 51.875em) {
-  .entry.wide:nth-child(-n + 2) .links {
+  .entry.wide:nth-child(-n + 3) .links {
     align-content: flex-start;
     min-height: 99px;
   }
@@ -1921,7 +1962,8 @@ html:not(.js) .robot-stage,
     gap: 44px 0;
   }
   .entry,
-  .entry.wide {
+  .entry.wide,
+  .entry.soon {
     grid-column: auto;
   }
   .tech,
@@ -2120,6 +2162,7 @@ html:not(.js) .robot-stage,
   }
 
   h3,
+  .entry.full h3,
   .entry.wide h3,
   .print h3 {
     font-size: 1.25rem !important;
@@ -2134,7 +2177,8 @@ html:not(.js) .robot-stage,
   }
 
   .entry,
-  .entry.wide {
+  .entry.wide,
+  .entry.soon {
     grid-column: auto;
     container-type: normal;
     padding-top: 6px;
