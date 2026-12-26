@@ -917,6 +917,15 @@ main a,
   border: 2px solid var(--ink);
   border-bottom: 0;
   border-radius: 12px 12px 0 0;
+  /* a tampa gira na dobradiça: 0 fechada, 1 aberta (js/script.js) */
+  transform-origin: 50% 100%;
+  transform: perspective(1300px) rotateX(calc((var(--open, 1) - 1) * 88deg));
+  transition: transform 0.18s ease-out;
+}
+
+/* quem chega pelo teclado encontra a tampa aberta */
+.laptop:focus-visible {
+  --open: 1 !important;
 }
 
 .laptop::before,
@@ -952,7 +961,7 @@ main a,
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 22px;
+  gap: 10px;
   font-family: var(--mono);
   font-size: 0.8rem;
   color: var(--muted);
@@ -977,8 +986,24 @@ main a,
   color: var(--ink);
 }
 
-.notes .tongue::before {
+.notes .tongue::before,
+.notes .logo::before {
   content: none;
+}
+
+.notes .tongue img {
+  width: 24px;
+  height: 24px;
+}
+
+/* logos das tecnologias, no mesmo ladrilho escuro da lista de tecnologias */
+.notes .logo img {
+  width: 34px;
+  height: 34px;
+  padding: 5px;
+  object-fit: contain;
+  background: var(--tile);
+  border-radius: 8px;
 }
 
 .links {
