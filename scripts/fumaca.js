@@ -1,0 +1,81 @@
+// Teste de fumaça: abre o site num navegador de verdade e confere o básico.
+// Uso: node scripts/fumaca.js [pasta]   (no GitHub, usa o Chrome já instalado)
+import { createReadStream, existsSync, statSync } from 'node:fs'
+import { createServer } from 'node:http'
+import { extname, join, normalize } from 'node:path'
+import { chromium } from 'playwright-core'
+
+const root = process.argv[2] || '.'
+const types = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css',
+  '.js': 'text/javascript',
+  '.svg': 'image/svg+xml',
+  '.jxl': 'image/jxl',
+  '.woff2': 'font/woff2',
+  '.webmanifest': 'application/manifest+json'
+}
+const server = createServer((request, response) => {
+  const path = normalize(new URL(request.url, 'http://x').pathname)
+  const file = join(root, path === '/' ? 'index.html' : path)
+  if (!existsSync(file) || !statSync(file).isFile()) {
+    response.writeHead(404).end()
+    return
+  }
+  response.setHeader('Content-Type', types[extname(file)] || '')
+  createReadStream(file).pipe(response)
+})
+await new Promise((resolve) => server.listen(0, resolve))
+const address = `http://localhost:${server.address().port}/`
+
+const problems = []
+const browser = await chromium.launch({
+  channel: process.env.CI ? 'chrome' : undefined,
+  executablePath: process.env.CHROME_PATH,
+  args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader']
+})
+for (const width of [320, 390, 768, 1280, 1920]) {
+  const page = await browser.newPage({ viewport: { width, height: 900 } })
+  const expect = (ok, what) => {
+    if (!ok) problems.push(`${width} px: ${what}`)
+  }
+  page.on('pageerror', (error) => expect(false, `erro de JS: ${error.message}`))
+  page.on('response', (answer) =>
+    expect(answer.status() < 400, `não carregou: ${answer.url()}`)
+  )
+  await page.goto(address, { waitUntil: 'load' })
+  for (const language of ['en', 'pt']) {
+    await page.click(`[data-language=${language}]`)
+    const sideways = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth
+    )
+    expect(sideways <= 0, `rolagem para o lado em ${language}`)
+    const lang = await page.getAttribute('html', 'lang')
+    expect(lang.startsWith(language), `idioma ${lang} em vez de ${language}`)
+  }
+  await page.click('#themeButton')
+  await page.waitForTimeout(800)
+  const theme = await page.getAttribute('html', 'data-theme')
+  expect(theme === 'light', 'o botão de tema não mudou o tema')
+  await page.locator('.stage').scrollIntoViewIfNeeded()
+  // 300 é a largura de um canvas em que ninguém desenhou
+  await page.waitForFunction(
+    () => document.querySelector('.stage canvas').width !== 300,
+    null,
+    { timeout: 20000 }
+  )
+  expect(await page.locator('.stage').isVisible(), 'o robô não apareceu')
+  await page.evaluate(() => window.scrollTo({ top: 1e6, behavior: 'instant' }))
+  await page.waitForTimeout(500)
+  const tab = await page.getAttribute('.tab[aria-current]', 'href')
+  expect(tab === '#contact', `no fim da página a aba marcada é ${tab}`)
+  await page.close()
+}
+await browser.close()
+server.close()
+
+if (problems.length) {
+  console.error(problems.join('\n'))
+  process.exit(1)
+}
+console.log('teste de fumaça: tudo certo')

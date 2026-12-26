@@ -49,14 +49,33 @@ Por fim, acesse `http://localhost:8000`.
 As fotos e as prévias ficam em **JPEG XL** (`.jxl`), com uma cópia em JPG ou WebP ao lado para os navegadores que ainda não abrem o formato. O elemento `<picture>` escolhe qual usar. Para acrescentar uma imagem, gere o `.jxl` com o `cjxl`, do [libjxl](https://github.com/libjxl/libjxl), e guarde os dois arquivos com o mesmo nome:
 
 ```bash
-cjxl foto.jpg foto.jxl
+cjxl foto.jpg foto.jxl --lossless_jpeg=0 -d 1.9
 ```
+
+O `-d` controla a perda: 1.9 para fotos e 3 para as capturas de tela.
 
 A imagem de compartilhamento (`assets/og.jpg`) e os ícones continuam em JPG e PNG, porque as redes sociais e os sistemas não leem JPEG XL.
 
+## Como acrescentar um projeto
+
+1. Em `index.html`, copie um `<article class="entry">` da seção `#projects` e troque os textos. Cada texto aparece em português no conteúdo e em `data-pt`, e em inglês em `data-en`.
+2. Escolha o carimbo: "No ar" para projeto com site, "Código" para os demais.
+3. Guarde em `assets/previews/` a tela do notebook, com 960 × 558, em `.jxl` e `.webp`: o site do projeto ou, se for só código, o README no GitHub.
+4. Rode as verificações abaixo.
+
+## Verificações
+
+```bash
+npm run check                # formatação
+node scripts/verificar.js    # arquivos citados, âncoras e traduções
+node scripts/fumaca.js       # abre o site no Chrome em cinco larguras
+```
+
+O teste no navegador usa o Chrome indicado em `CHROME_PATH`.
+
 ## Publicação
 
-O merge na `main` publica o site no GitHub Pages. A publicação acrescenta a versão do commit aos endereços de CSS e JS (`?v=...`), para o navegador não misturar arquivos novos com antigos guardados.
+Todo pull request passa pelas verificações. O merge na `main` roda tudo de novo e, se nada falhar, publica o site no GitHub Pages. Vai para o ar só o que a página usa; documentos e scripts ficam de fora. A publicação acrescenta a versão do commit aos endereços de CSS e JS (`?v=...`), para o navegador não misturar arquivos novos com antigos guardados.
 
 ## Estrutura
 
@@ -64,7 +83,11 @@ O merge na `main` publica o site no GitHub Pages. A publicação acrescenta a ve
 ./
 ├── assets/     # Imagens, ícones, bandeiras, fontes e modelo 3D
 ├── css/        # Folhas de estilo
-├── js/         # Scripts de interação e troca de idioma
+├── js/         # Interação, troca de idioma e robô em 3D
+├── scripts/    # Preparação do three.js e verificações
+├── .github/    # Verificação, publicação e atualização das dependências
+├── DESIGN.md   # Regras de design
+├── PRODUCT.md  # Público, conteúdo e fatos confirmados
 ├── index.html
 ├── LICENSE
 └── README.md
