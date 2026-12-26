@@ -62,7 +62,7 @@ O merge na `main` publica o site no GitHub Pages. A publicação acrescenta a ve
 
 ```text
 ./
-├── assets/     # Imagens, ícones, bandeiras e fontes
+├── assets/     # Imagens, ícones, bandeiras, fontes e modelo 3D
 ├── css/        # Folhas de estilo
 ├── js/         # Scripts de interação e troca de idioma
 ├── index.html
@@ -73,3 +73,7 @@ O merge na `main` publica o site no GitHub Pages. A publicação acrescenta a ve
 ## Licença
 
 Este projeto está disponível sob a licença _MIT_. Consulte o arquivo [LICENSE](LICENSE) para mais detalhes.
+
+O modelo do robô (`assets/robo.glb`) é uma exceção: foi montado com peças da [LDraw.org Parts Library](https://library.ldraw.org/), dos autores da LDraw, sob a licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). As peças foram modificadas: simplificadas, recoloridas e sem as partes que não aparecem. Os cabos e o adesivo foram modelados à parte.
+
+LDraw é uma marca do espólio de James Jessiman. LEGO e MINDSTORMS são marcas do LEGO Group, que não patrocina nem endossa este site.

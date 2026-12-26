@@ -228,7 +228,7 @@ O ícone é o "D" de Kalam em tinta com o sublinhado vermelho, sobre a folha esc
 
 ### 3D Robot (robótica)
 
-Faz parte do bloco "Robótica", que ocupa a largura toda: o texto do campeonato à esquerda, o robô da MOTORHEAD na arena à direita (sem fundo, direto na folha) e as fotos embaixo; até 960px, um abaixo do outro. Não tem botão: começa parado no centro e anda sozinho quando aparece na tela. Arrastar ou usar as setas gira a vista e faz o robô frear; ele volta a andar 4 segundos depois da última interação. Com `prefers-reduced-motion`, fica parado. A biblioteca 3D só é baixada perto da seção. Sem WebGL, ficam o texto e as fotos.
+Faz parte do bloco "Robótica", que ocupa a largura toda: o texto do campeonato à esquerda, o robô da MOTORHEAD na arena à direita (sem fundo, direto na folha) e as fotos embaixo; até 960px, um abaixo do outro. Não tem botão: começa parado no centro e anda sozinho quando aparece na tela. Arrastar ou usar as setas gira a vista e faz o robô frear; ele volta a andar 4 segundos depois da última interação. Com `prefers-reduced-motion`, fica parado. O modelo (`assets/robo.glb`, cerca de 500 KB) é montado com peças da biblioteca LDraw, sob CC BY 4.0: o crédito na legenda e no README não pode sair. A biblioteca 3D e o modelo só são baixados perto da seção. Sem WebGL, ficam o texto e as fotos.
 
 ### Printed Page (artigos)
 
