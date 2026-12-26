@@ -198,9 +198,9 @@ Carimbo vermelho em mono maiúscula, caixa de 2px, 4px de raio, girado -5°. Ent
 
 Entrada sem caixa: linha de tinta de 2px no topo, título manuscrito, descrição, idioma do projeto em tinta numa linha própria, anotações de tecnologia com traço vermelho de 18px como linha de chamada e botões. No hover sobe 4px.
 
-### Snapshot (sobre mim e robótica)
+### Snapshot (sobre mim, robótica e minicursos)
 
-Foto em moldura branca presa por uma fita, girada -1,4°, com a legenda manuscrita dentro da moldura. Em "Sobre mim", ao lado do texto no computador e abaixo dele até 940px; em "Robótica", abaixo da lista.
+Foto em moldura branca presa por uma fita, girada -1,4°, com a legenda manuscrita dentro da moldura. Em "Sobre mim", ao lado do texto no computador e abaixo dele até 940px; em "Robótica" e "Minicursos", abaixo da lista.
 
 ### Printed Page (artigos)
 
