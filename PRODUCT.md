@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static HTML, CSS and JavaScript published on GitHub Pages through a GitHub Actions workflow (`npm run prepare-assets` copies Bootstrap into `src/`). Bootstrap is currently used but the user is indifferent to keeping it: delegated, choose what serves the design.
+Static HTML, CSS and JavaScript (three.js for the 3D robot) published on GitHub Pages through a GitHub Actions workflow (`npm run prepare-assets` copies Bootstrap and bundles the used parts of three.js into `src/`). Bootstrap is currently used but the user is indifferent to keeping it: delegated, choose what serves the design.
 
 ## Users
 
@@ -53,8 +53,8 @@ A student portfolio that proves skill through real, running projects (each with 
 - Algoritmo Físico presentations in 2026, stated by the user: XIV Mostra do Conhecimento (IFF Bom Jesus), XVIII Mostra de Extensão UENF UFF IFF e X UFRRJ, and 10º CONINF at IFF Itaperuna (#3357, "Facilitando o Aprendizado de Lógica de Programação com Blocos Físicos", 2026-12-02, https://eventos.iff.edu.br/coninf2026). Davi presented it there; the photo is `assets/coninf-2026.jpg`.
 - Stated by the user (2026-12-26): third year, Catholic, focus on full-stack development; all asked for on the site.
 - Mentobótica (stated by the user, 2026-12-26): he was a student in this IFF Bom Jesus project, which combines LEGO robotics, physics and programming and runs the robot sumo championships; the SBC-EB article was co-authored with its scholarship holders, Computer Engineering students. IFF news story: https://portal1.iff.edu.br/nossos-campi/bom-jesus-do-itabapoana/noticias/mentobotica-encerra-atividades-de-2026-com-campeonato-de-robos
-- Mini-courses taught with Gabriel Dias at IFF Bom Jesus: Pandas (XIII Mostra do Conhecimento, 2025; photo `assets/pandas-2025.jpg`) and FastAPI (XIV Mostra do Conhecimento, 2026).
-- Robot sumo (IV Campeonato de Sumô de Robôs, XIII Mostra do Conhecimento, 2025), team MOTORHEAD, LEGO MINDSTORMS robot (stated by the user; photo `assets/sumo-2025.jpg`, theirs is the nearest one): winning team in the controlled category, runner-up in the autonomous one. First place in admissions (2025). Source: https://portal1.iff.edu.br/nossos-campi/bom-jesus-do-itabapoana/noticias/estudante-que-conheceu-o-iff-durante-a-mostra-do-conhecimento-ingressa-na-instituicao-e-ministra-minicurso-pela-primeira-vez
+- Mini-courses taught with Gabriel de Almeida Dias at IFF Bom Jesus: Pandas (XIII Mostra do Conhecimento, 2025; photo `assets/pandas-2025.jpg`) and FastAPI (XIV Mostra do Conhecimento, 2026).
+- Robot sumo (IV Campeonato de Sumô de Robôs, XIII Mostra do Conhecimento, 2025), team MOTORHEAD, LEGO MINDSTORMS robot (stated by the user; photo `assets/sumo-2025.jpg`, theirs is the nearest one; `assets/motorhead-2025.jpg` shows Davi holding it). `js/robot.js` is a simplified 3D model measured from the user's photos; only their robot is modelled, not the opponent (the user's choice): winning team in the controlled category, runner-up in the autonomous one. First place in admissions (2025). Source: https://portal1.iff.edu.br/nossos-campi/bom-jesus-do-itabapoana/noticias/estudante-que-conheceu-o-iff-durante-a-mostra-do-conhecimento-ingressa-na-instituicao-e-ministra-minicurso-pela-primeira-vez
 - No testimonials, clients, employment history or metrics exist; do not fabricate them.
 
 ## Product Principles

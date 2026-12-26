@@ -13,6 +13,9 @@ function setLanguage(value) {
   translatable.forEach((element) => {
     element.textContent = element.dataset[value]
   })
+  document.querySelectorAll('[data-alt-pt]').forEach((image) => {
+    image.alt = value === 'pt' ? image.dataset.altPt : image.dataset.altEn
+  })
 
   // links externos: aviso para leitores de tela
   document.querySelectorAll('a[target="_blank"]').forEach((link) => {
