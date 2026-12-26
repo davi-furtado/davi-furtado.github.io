@@ -1168,6 +1168,11 @@ main a,
   color: var(--muted);
 }
 
+.awards .snapshot {
+  width: min(340px, 100%);
+  margin: 36px 0 14px;
+}
+
 /* ---------- sobre e tecnologias ---------- */
 
 .about-grid {
