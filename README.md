@@ -10,7 +10,7 @@ O site apresenta:
 - tecnologias e ferramentas estudadas;
 - projetos desenvolvidos;
 - contato e link para o GitHub;
-- artigo publicado no SBC-EB 2026;
+- artigos publicados no Latinoware 2026 e no SBC-EB 2026;
 - conquistas em olimpíadas e robótica e minicursos ministrados;
 - modo escuro por padrão, com opção de modo claro;
 - suporte aos idiomas português e inglês;

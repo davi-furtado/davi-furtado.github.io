@@ -24,7 +24,7 @@ A student portfolio that proves skill through real, running projects (each with 
 
 ## Operating Context
 
-- Single page, anchored sections: home, projects, article, achievements, about, technologies, contact.
+- Single page, anchored sections: home, projects, articles, achievements, about, technologies, contact.
 - Bilingual: Portuguese (default) and English, switched in the page through `data-pt` / `data-en` attributes and `js/script.js`.
 - Each project card links to its GitHub repository and, when published, to its GitHub Pages site (PyleTree docs, PDFit, Faltômetro, Wiki Romântica).
 - Deployed from `main` by `.github/workflows/deploy-pages.yml`; sitemap, robots.txt and Google verification file live at the site root.
@@ -46,6 +46,7 @@ A student portfolio that proves skill through real, running projects (each with 
 ## Evidence on Hand
 
 - 12 projects with GitHub links, several with live sites. The user confirmed all projects stay.
+- Published full paper (2026-10-14, pp. 190-196), co-authored by Davi Reis Furtado in the proceedings of the 23rd Latinoware (Latin.Science track): "Integração entre Algoritmos Físicos Manipuláveis e Programação Digital por meio de Visão Computacional". The English title on the site is our translation, not an official one. The article page shows no DOI of its own. https://sol.sbc.org.br/index.php/latinoware/article/view/48559.
 - Published article (expanded abstract, 2026-05-06, pp. 141-146), co-authored by Davi Reis Furtado at Simpósio Brasileiro de Computação na Educação Básica (SBC-EB): "Explorando o Movimento em Plano Inclinado por Meio da Robótica Educacional e do Pensamento Computacional" (EN: "Exploring Motion on an Inclined Plane Through Educational Robotics and Computational Thinking"). It describes an interdisciplinary activity of Educational Robotics, Programming and Physics with first-year students of the technical IT program. DOI 10.5753/sbceb.2026.19529, https://sol.sbc.org.br/index.php/sbceb/article/view/44403. Show it as a real credential, with the title, venue and link.
 - Technology icons in `assets/icons/`, flags in `assets/flags/`, one self-hosted font (`assets/JetBrainsMonoNL-Bold.ttf`).
 - Olympiad results, stated by the user (2026-12-24): OBA silver medals (2024, 2025) and bronze (2026); OBMEP honorable mentions (2025, 2026) and regional bronze medals for Rio de Janeiro (2025, 2026). There is no OBAFOG medal.

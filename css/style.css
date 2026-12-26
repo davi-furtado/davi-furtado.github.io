@@ -1001,6 +1001,11 @@ main a,
   box-shadow: 0 22px 36px -22px var(--lift);
 }
 
+/* espaço para o clipe da folha seguinte */
+.print + .print {
+  margin-top: 64px;
+}
+
 .print > * {
   grid-column: 1;
 }
