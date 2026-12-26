@@ -1,16 +1,8 @@
-import { cp, mkdir } from 'node:fs/promises'
+import { mkdir } from 'node:fs/promises'
 import { build } from 'esbuild'
 
-await mkdir('src/css', { recursive: true })
+// junta em src/js/three.js só as partes do three.js usadas pelo robô
 await mkdir('src/js', { recursive: true })
-await cp(
-  'node_modules/bootstrap/dist/css/bootstrap.min.css',
-  'src/css/bootstrap.min.css'
-)
-await cp(
-  'node_modules/bootstrap/dist/js/bootstrap.bundle.min.js',
-  'src/js/bootstrap.bundle.min.js'
-)
 await build({
   entryPoints: ['scripts/three.js'],
   outfile: 'src/js/three.js',

@@ -46,8 +46,7 @@ jobs:
             ./ _site/
           mkdir -p _site/src
           cp -R src/. _site/src/
-          test -f _site/src/css/bootstrap.min.css
-          test -f _site/src/js/bootstrap.bundle.min.js
+          test -f _site/src/js/three.js
           find _site/src -type f -print
 
       # O navegador guarda CSS e JS por alguns minutos. Sem a versão no endereço,

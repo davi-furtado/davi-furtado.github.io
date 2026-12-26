@@ -16,19 +16,18 @@ O site apresenta:
 - suporte aos idiomas português e inglês;
 - prévias em notebook dos projetos que estão no ar;
 - modelo 3D do robô da equipe MOTORHEAD;
-- layout responsivo.
+- layout responsivo, com versão compacta para impressão ou PDF.
 
 ## Tecnologias usadas
 
 - HTML5
 - CSS3
 - JavaScript
-- Bootstrap
-- three.js
+- three.js, só no robô em 3D
 
 ## Como executar
 
-Com o Node.js instalado, baixe as dependências. O comando também prepara o Bootstrap e o three.js na pasta `src/`:
+Com o Node.js instalado, baixe as dependências. O comando também prepara o three.js na pasta `src/`:
 
 ```bash
 npm install
@@ -44,6 +43,16 @@ python -m http.server
 > Caso você use o **VS Code**, é possível rodar o site localmente com a extensão **Live Server**
 
 Por fim, acesse `http://localhost:8000`.
+
+## Imagens
+
+As fotos e as prévias ficam em **JPEG XL** (`.jxl`), com uma cópia em JPG ou WebP ao lado para os navegadores que ainda não abrem o formato. O elemento `<picture>` escolhe qual usar. Para acrescentar uma imagem, gere o `.jxl` com o `cjxl`, do [libjxl](https://github.com/libjxl/libjxl), e guarde os dois arquivos com o mesmo nome:
+
+```bash
+cjxl foto.jpg foto.jxl
+```
+
+A imagem de compartilhamento (`assets/og.jpg`) e os ícones continuam em JPG e PNG, porque as redes sociais e os sistemas não leem JPEG XL.
 
 ## Publicação
 

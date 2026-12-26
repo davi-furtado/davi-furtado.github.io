@@ -16,9 +16,15 @@ function setLanguage(value) {
   document.querySelectorAll('[data-alt-pt]').forEach((image) => {
     image.alt = value === 'pt' ? image.dataset.altPt : image.dataset.altEn
   })
+  document.querySelectorAll('[data-label-pt]').forEach((element) => {
+    const { labelPt, labelEn } = element.dataset
+    element.setAttribute('aria-label', value === 'pt' ? labelPt : labelEn)
+  })
 
-  // links externos: aviso para leitores de tela
-  document.querySelectorAll('a[target="_blank"]').forEach((link) => {
+  // links externos: aviso para leitores de tela. Os notebooks ficam de fora,
+  // porque o botão logo abaixo leva ao mesmo endereço
+  const external = 'a[target="_blank"]:not([aria-hidden])'
+  document.querySelectorAll(external).forEach((link) => {
     let hint = link.querySelector('.visually-hidden')
     if (!hint) {
       hint = document.createElement('span')
@@ -184,12 +190,13 @@ document
   .querySelectorAll('.entry, .print, .sec-title, .contact h2')
   .forEach((element) => stampObserver.observe(element))
 
-// botões descritos pelo nome do projeto
-document.querySelectorAll('.entry').forEach((entry, index) => {
+// o nome do botão inclui o projeto: "Ver código, PDFit"
+document.querySelectorAll('.entry:not(.soon)').forEach((entry, index) => {
   const title = entry.querySelector('h3')
-  title.id = `project-title-${index}`
-  entry.querySelectorAll('a').forEach((link) => {
-    link.setAttribute('aria-describedby', title.id)
+  title.id = `project-${index}`
+  entry.querySelectorAll('.links a').forEach((link, order) => {
+    link.id = `${title.id}-link-${order}`
+    link.setAttribute('aria-labelledby', `${link.id} ${title.id}`)
   })
 })
 
@@ -228,8 +235,9 @@ function buildInk() {
   const left = sheetBox.left + window.scrollX
   const wrap = document.querySelector('.wrap')
   const gutterX = wrap.getBoundingClientRect().left + window.scrollX - left + 14
-  const wide = window.innerWidth > 620
-  const amp = wide ? 16 : 4
+  // mesma largura em que o CSS estreita a margem da folha
+  const narrow = window.matchMedia('(max-width: 38.75em)').matches
+  const amp = narrow ? 4 : 16
 
   // o balanço depende só da altura: a linha fica suave com qualquer espaçamento
   const inkX = (y) => gutterX + amp * Math.sin(y / 260)

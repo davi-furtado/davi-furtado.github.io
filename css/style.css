@@ -81,6 +81,9 @@
 }
 
 html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
   overflow-x: clip;
   scroll-behavior: smooth;
   scrollbar-color: var(--ink) var(--paper);
@@ -117,6 +120,19 @@ body {
 img {
   display: block;
   max-width: 100%;
+}
+
+svg {
+  vertical-align: middle;
+}
+
+/* só escolhe o formato da imagem; quem ocupa espaço é o img */
+picture {
+  display: contents;
+}
+
+button {
+  font: inherit;
 }
 
 a {
@@ -172,6 +188,7 @@ h3 {
   font-weight: 700;
   color: var(--ink);
   margin: 0;
+  line-height: 1.2;
   text-wrap: balance;
 }
 
@@ -249,8 +266,11 @@ main a,
   width: min(1180px, 100% - 40px);
   margin-inline: auto;
   display: flex;
+  /* com a letra ampliada, os botões descem em vez de sair da tela */
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: flex-end;
-  gap: 24px;
+  gap: 0 24px;
   min-height: 62px;
 }
 
@@ -561,11 +581,6 @@ main a,
   margin: 0 0 22px;
 }
 
-.hero .stamp {
-  font-size: 0.82rem;
-  margin: 0 0 26px 6px;
-}
-
 .lead {
   font-size: clamp(1.1rem, 1.6vw, 1.3rem);
   font-weight: 500;
@@ -773,7 +788,7 @@ main a,
 /* ---------- seções ---------- */
 
 .sec {
-  padding-block: clamp(56px, 8vw, 104px);
+  padding-block: clamp(44px, 6vw, 72px);
 }
 
 /* compensa o respiro do marca-texto: o texto alinha com a coluna em toda linha */
@@ -786,6 +801,12 @@ main a,
   font-size: clamp(2rem, 4.4vw, 3.2rem);
   line-height: 1.1;
   margin-bottom: 40px;
+}
+
+/* frase de apoio logo abaixo do título da seção */
+.sec-note {
+  margin: -20px 0 32px;
+  max-width: 62ch;
 }
 
 .hl {
@@ -831,12 +852,8 @@ main a,
   transition: transform 0.35s var(--ease);
 }
 
-.entry.w7 {
-  grid-column: span 7;
-}
-
-.entry.w5 {
-  grid-column: span 5;
+.entry.wide {
+  grid-column: span 6;
 }
 
 .entry.soon {
@@ -856,8 +873,7 @@ main a,
   padding-right: 6rem;
 }
 
-.entry.w7 h3,
-.entry.w5 h3 {
+.entry.wide h3 {
   font-size: clamp(1.9rem, 3vw, 2.6rem);
 }
 
@@ -899,59 +915,116 @@ main a,
     opacity 0.18s linear;
 }
 
-/* notebook desenhado à caneta, com a tela real do projeto */
+/* notebook desenhado à caneta, com a tela real do projeto. A cena é vista de
+   cima e de frente: a tampa aberta fica paralela à página, para a tela sair
+   nítida, e a base avança na direção de quem olha */
 .laptop {
+  --tilt: 80deg;
   display: block;
   position: relative;
-  width: min(430px, 100%);
-  margin: 4px 0 26px;
-  padding: 0 7% 15px;
+  width: 100%;
+  aspect-ratio: 1 / 0.72;
+  margin: 0 0 26px;
+  perspective: 1500px;
+  perspective: 300cqw;
+  perspective-origin: 50% 40%;
 }
 
-.laptop img {
-  display: block;
-  width: 100%;
-  height: auto;
-  padding: 7px 7px 9px;
-  background: var(--tile);
+.deck,
+.lid {
+  position: absolute;
+  left: 8.75%;
+  width: 82.5%;
+  aspect-ratio: 1 / 0.65;
   border: 2px solid var(--ink);
-  border-bottom: 0;
-  border-radius: 12px 12px 0 0;
-  /* a tampa gira na dobradiça: 0 fechada, 1 aberta (js/script.js) */
+  transform-style: preserve-3d;
+}
+
+.deck {
+  top: 74.5%;
+  background: var(--print);
+  border-radius: 0 0 5% 5% / 0 0 8% 8%;
+  transform-origin: 50% 0;
+  transform: rotateX(var(--tilt));
+}
+
+.deck::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  /* discreto: quem deve chamar a atenção é a tela */
+  opacity: 0.5;
+  -webkit-mask: url('../assets/keyboard.svg') center / 100% 100% no-repeat;
+  mask: url('../assets/keyboard.svg') center / 100% 100% no-repeat;
+}
+
+/* espessura da base, com o encaixe para abrir a tampa */
+.deck::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: -2px;
+  right: -2px;
+  height: 10px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 50% 0 / 13% 4px no-repeat,
+    var(--print);
+  border: 2px solid var(--ink);
+  border-radius: 2px 2px 12px 12px;
+  box-shadow: 0 18px 26px -12px var(--lift);
+  transform-origin: 50% 0;
+  transform: rotateX(calc(var(--tilt) * -1));
+}
+
+.lid {
+  bottom: 25.5%;
+  padding: 2.4% 1.7% 2.6%;
+  background:
+    radial-gradient(circle, var(--ink) 0 1.5px, transparent 2px) 50% 0 / 100%
+      4.4% no-repeat,
+    var(--tile);
+  border-radius: 14px 14px 3px 3px;
+  /* gira na dobradiça: 0 deitada sobre a base, 1 aberta (js/script.js) */
   transform-origin: 50% 100%;
-  transform: perspective(1300px) rotateX(calc((var(--open, 1) - 1) * 88deg));
+  transform: rotateX(calc((var(--open, 1) - 1) * (180deg - var(--tilt))));
   transition: transform 0.18s ease-out;
 }
 
-/* quem chega pelo teclado encontra a tampa aberta */
-.laptop:focus-visible {
-  --open: 1 !important;
+.lid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  border-radius: 5px;
 }
 
-.laptop::before,
-.laptop::after {
+/* a tela acende enquanto a tampa sobe */
+.lid::before {
   content: '';
   position: absolute;
-  bottom: 0;
+  inset: 0;
+  background: var(--tile);
+  border-radius: inherit;
+  opacity: calc(1.5 - var(--open, 1) * 1.5);
+}
+
+/* capa, vista enquanto a tampa está fechada */
+.lid::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: url('../favicon.svg') center / 17% no-repeat var(--print);
   border: 2px solid var(--ink);
-}
-
-.laptop::before {
-  left: 0;
-  right: 0;
-  height: 15px;
-  background: var(--print);
   border-radius: 3px 3px 14px 14px;
+  backface-visibility: hidden;
+  transform: rotateX(180deg) translateZ(1px);
 }
 
-/* o encaixe para abrir a tampa */
-.laptop::after {
-  bottom: 9px;
-  left: 42%;
-  right: 42%;
-  height: 6px;
-  border-top: 0;
-  border-radius: 0 0 6px 6px;
+@media (hover: hover) {
+  .laptop[href]:hover {
+    --open: 1.05 !important;
+  }
 }
 
 .notes {
@@ -1188,11 +1261,6 @@ main a,
   fill: var(--red);
 }
 
-.plot .tick {
-  stroke: var(--muted);
-  stroke-width: 1.5;
-}
-
 .plot text {
   font-family: var(--mono);
   font-size: 13px;
@@ -1212,7 +1280,7 @@ main a,
 
 .awards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 36px;
   margin-bottom: 18px;
 }
@@ -1255,39 +1323,43 @@ main a,
   margin: 36px 0 14px;
 }
 
-/* robô em 3D: texto e foto à esquerda, arena à direita */
-.robot {
+/* a foto fica ao lado da lista, para as duas colunas terminarem juntas */
+.courses {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  grid-template-rows: auto 1fr;
-  gap: 28px 48px;
-  margin-block: 44px 34px;
+  grid-template-columns: minmax(0, 1fr) 196px;
+  align-content: start;
+  column-gap: 36px;
 }
 
-.robot h3 {
-  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
-  line-height: 1.15;
-  margin-bottom: 10px;
+.courses h3 {
+  grid-column: 1 / -1;
 }
 
-.robot p {
-  margin: 0;
-  max-width: 62ch;
-}
-
-.robot .snapshot {
+.courses .snapshot {
   align-self: start;
-  width: min(300px, 100%);
-  margin-top: 12px;
+  width: 100%;
+  margin: 12px 0 0;
+}
+
+/* robótica ocupa a linha inteira: texto, o robô em 3D ao lado e as fotos */
+.robot {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: 8px 36px;
 }
 
 .robot-stage {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
+  margin: 0;
+  text-align: center;
+}
+
+.robot-stage figcaption {
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--muted);
 }
 
 .stage {
@@ -1313,20 +1385,45 @@ main a,
   height: 100%;
 }
 
-.power:disabled {
-  opacity: 0.55;
+.robot-photos {
+  --gap: clamp(18px, 5vw, 56px);
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0 var(--gap);
 }
 
-/* sem JavaScript ou sem 3D no navegador fica só a foto */
-html:not(.js) :is(.robot-text, .robot-stage),
-.no-3d :is(.robot-text, .robot-stage) {
+.robot-photos .snapshot {
+  flex: 0 1 min(340px, 50% - var(--gap) / 2 - 1px);
+}
+
+/* sem JavaScript ou sem 3D no navegador ficam o texto e as fotos */
+html:not(.js) .robot-stage,
+.no-3d .robot-stage {
   display: none;
 }
 
-/* no projeto, a foto tem a mesma largura dos notebooks */
 .entry .snapshot {
-  width: min(430px, 100%);
   margin: 14px 0 28px;
+}
+
+/* em duas colunas largas, a foto tem a altura do notebook ao lado: os textos
+   das duas entradas começam na mesma linha */
+@media (min-width: 62.5em) {
+  .entry .snapshot {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 1 / 0.7;
+    margin: 6px 0 28px;
+  }
+
+  .entry .snapshot img {
+    flex: 1;
+    min-height: 0;
+    object-fit: cover;
+  }
 }
 
 /* ---------- sobre e tecnologias ---------- */
@@ -1335,7 +1432,7 @@ html:not(.js) :is(.robot-text, .robot-stage),
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 32px 56px;
-  align-items: center;
+  align-items: start;
 }
 
 /* foto colada: moldura branca nos dois temas, legenda dentro dela */
@@ -1348,9 +1445,11 @@ html:not(.js) :is(.robot-text, .robot-stage),
   transform: rotate(-1.4deg);
 }
 
+/* a foto sobe até a altura do título, que deixa a direita livre */
 .about-grid .tall {
   justify-self: center;
-  width: min(360px, 100%);
+  width: min(340px, 100%);
+  margin-top: -78px;
 }
 
 .snapshot::before {
@@ -1383,10 +1482,16 @@ html:not(.js) :is(.robot-text, .robot-stage),
 }
 
 .about-text {
-  font-size: clamp(1.15rem, 1.9vw, 1.45rem);
-  font-weight: 500;
-  max-width: 46ch;
-  margin: 0;
+  font-size: clamp(1.12rem, 1.6vw, 1.3rem);
+  max-width: 50ch;
+}
+
+.about-text p {
+  margin: 0 0 18px;
+}
+
+.about-text p:last-child {
+  margin-bottom: 0;
 }
 
 .tech {
@@ -1467,7 +1572,7 @@ html:not(.js) :is(.robot-text, .robot-stage),
 
 .todo {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
   gap: 36px;
 }
 
@@ -1506,7 +1611,8 @@ html:not(.js) :is(.robot-text, .robot-stage),
 }
 
 .mail {
-  display: inline-block;
+  display: block;
+  width: fit-content;
   font-family: var(--hand);
   font-weight: 700;
   font-size: clamp(1.5rem, 4vw, 2.6rem);
@@ -1529,7 +1635,8 @@ html:not(.js) :is(.robot-text, .robot-stage),
 }
 
 .gh {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
   align-items: center;
   gap: 12px;
   min-height: 48px;
@@ -1538,33 +1645,21 @@ html:not(.js) :is(.robot-text, .robot-stage),
   font-size: 1.1rem;
 }
 
-.foot {
-  margin-top: 56px;
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  color: var(--muted);
-}
+/* ---------- telas pequenas ----------
+   larguras em em: quem aumenta a letra no navegador recebe o arranjo de
+   tela menor, em vez de texto espremido */
 
-/* ---------- telas pequenas ---------- */
-
-@media (max-width: 1000px) {
+@media (max-width: 68.75em) {
   .tab {
     padding: 9px 11px 8px;
     font-size: 0.9rem;
   }
   .tabs-inner {
-    gap: 12px;
+    gap: 0 12px;
   }
 }
 
-@media (max-width: 1060px) {
-  .entry.w7,
-  .entry.w5 {
-    grid-column: span 6;
-  }
-}
-
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   .tech {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1572,18 +1667,11 @@ html:not(.js) :is(.robot-text, .robot-stage),
     grid-template-columns: 1fr;
     gap: 28px;
   }
-  .entry,
-  .entry.w7,
-  .entry.w5 {
+  .entry {
     grid-column: span 6;
   }
   .robot {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-  }
-  .robot-stage {
-    grid-column: 1;
-    grid-row: auto;
   }
   .print {
     grid-template-columns: minmax(0, 1fr);
@@ -1602,13 +1690,7 @@ html:not(.js) :is(.robot-text, .robot-stage),
   }
 }
 
-@media (max-width: 940px) {
-  .about-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .about-grid .tall {
-    justify-self: start;
-  }
+@media (max-width: 58.75em) {
   .menu-btn {
     display: inline-flex;
     align-items: center;
@@ -1702,14 +1784,14 @@ html:not(.js) :is(.robot-text, .robot-stage),
 }
 
 /* celular deitado: o menu cabe em duas colunas */
-@media (max-width: 940px) and (max-height: 480px) {
+@media (max-width: 58.75em) and (max-height: 480px) {
   .tab-list {
     grid-template-columns: 1fr 1fr;
   }
 }
 
 /* sem espaço para o rótulo ao lado do ícone; o nome continua para leitores de tela */
-@media (max-width: 384px) {
+@media (max-width: 24em) {
   .menu-label {
     position: absolute;
     width: 1px;
@@ -1724,7 +1806,49 @@ html:not(.js) :is(.robot-text, .robot-stage),
   }
 }
 
-@media (max-width: 620px) {
+/* no tablet os links do PyleTree ocupam duas linhas: o cartão ao lado
+   reserva a mesma altura, para os botões continuarem alinhados */
+@media screen and (min-width: 38.8125em) and (max-width: 51.875em) {
+  .entry.wide:nth-child(-n + 2) .links {
+    align-content: flex-start;
+    min-height: 99px;
+  }
+}
+
+@media (max-width: 43.75em) {
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-grid .tall {
+    justify-self: start;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 38.75em) {
+  .courses {
+    display: block;
+  }
+  .courses .snapshot {
+    width: min(260px, 100%);
+    margin: 36px 0 14px;
+  }
+  .robot-photos figcaption {
+    font-size: 1rem;
+  }
+  /* nomes curtos: duas colunas encurtam a rolagem */
+  .tech ul,
+  .todo ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+  .todo ul {
+    grid-template-columns: minmax(50%, max-content) minmax(0, 1fr);
+  }
+  .todo li {
+    gap: 9px;
+  }
   /* a foto ocupa a coluna ao lado da saudação, sem flutuar sobre o texto */
   .hero-grid {
     grid-template-columns: minmax(0, 1fr) 96px;
@@ -1796,8 +1920,7 @@ html:not(.js) :is(.robot-text, .robot-stage),
     gap: 44px 0;
   }
   .entry,
-  .entry.w7,
-  .entry.w5 {
+  .entry.wide {
     grid-column: auto;
   }
   .tech,
@@ -1806,7 +1929,7 @@ html:not(.js) :is(.robot-text, .robot-stage),
   }
 }
 
-@media (max-width: 359px) {
+@media (max-width: 22.4375em) {
   .circled {
     padding-inline: 31px 20px;
     font-size: 1.05rem;
@@ -1822,6 +1945,32 @@ html:not(.js) :is(.robot-text, .robot-stage),
   }
   .lang button {
     min-width: 30px;
+  }
+}
+
+/* alto contraste do sistema: logos claros mantêm o ladrilho escuro, e a aba e
+   o idioma ativos continuam marcados */
+@media (forced-colors: active) {
+  .notes .logo img,
+  .tech li img,
+  .gh img {
+    forced-color-adjust: none;
+  }
+
+  .tab[aria-current='true'],
+  .lang button[aria-pressed='true'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .lang::before {
+    display: none;
+  }
+
+  .deck::before {
+    forced-color-adjust: none;
+    background: CanvasText;
   }
 }
 
@@ -1853,4 +2002,246 @@ html:not(.js) :is(.robot-text, .robot-stage),
 
 #projects {
   padding-top: clamp(16px, 3vw, 40px);
+}
+
+/* ---------- impressão ---------- */
+
+/* o tema escuro sairia com letra clara no papel branco */
+@media print {
+  :root,
+  :root[data-theme='light'] {
+    --paper: #fff;
+    --rule-major: #c9daf4;
+    --ink: #1d3fbf;
+    --ink-deep: #142a85;
+    --on-ink: #fff;
+    --text: #141b3a;
+    --muted: #44507a;
+    --red: #c81e32;
+    --hi: transparent;
+    --print: #fff;
+    --print-edge: #cfdaf0;
+    --stamp-bg: #fff;
+    --gutter: 0px;
+    color-scheme: light;
+  }
+
+  /* compacto como um currículo: textos e links, uma foto só */
+  html {
+    font-size: 11.5px;
+  }
+
+  body {
+    background: none;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  .tabs,
+  .skip-link,
+  .ink,
+  .greeting,
+  .circled,
+  .laptop,
+  .snapshot,
+  .notes,
+  .stamp,
+  .plot,
+  .robot-stage,
+  .robot-photos,
+  .tech img,
+  .gh img,
+  .no-icon,
+  .soon,
+  .print::before,
+  .print::after {
+    display: none !important;
+  }
+
+  .js .write,
+  .js .portrait {
+    animation: none;
+  }
+
+  .wrap {
+    width: 100%;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) 96px;
+    align-items: center;
+  }
+
+  .portrait {
+    width: 96px;
+    margin: 0;
+    transform: none;
+  }
+
+  .portrait::before,
+  .portrait::after,
+  .portrait figcaption {
+    display: none;
+  }
+
+  .portrait img {
+    border: 0;
+    box-shadow: none;
+  }
+
+  .sec,
+  .hero,
+  .contact {
+    padding-block: 9px;
+  }
+
+  .hero {
+    min-height: 0;
+  }
+
+  #projects {
+    padding-top: 9px;
+  }
+
+  .sec-title,
+  .sec-sub,
+  .contact h2 {
+    font-size: 1.7rem;
+    margin: 0 0 8px;
+  }
+
+  .hl {
+    padding: 0;
+  }
+
+  .sec-note {
+    margin: 0 0 6px;
+  }
+
+  h3,
+  .entry.wide h3,
+  .print h3 {
+    font-size: 1.25rem !important;
+    margin: 0 0 3px !important;
+    padding: 0 !important;
+  }
+
+  .entries,
+  .awards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 26px;
+  }
+
+  .entry,
+  .entry.wide {
+    grid-column: auto;
+    container-type: normal;
+    padding-top: 6px;
+    border-top-width: 1px;
+  }
+
+  .entry p,
+  .print p,
+  .print .venue {
+    max-width: none;
+    margin: 0 0 3px;
+  }
+
+  .links {
+    gap: 0 14px;
+  }
+
+  .button,
+  .link,
+  .gh {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--ink);
+    font-size: 1rem;
+    text-decoration: underline;
+  }
+
+  .print {
+    display: block;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .print + .print {
+    margin-top: 10px;
+  }
+
+  .awards li {
+    padding: 4px 0;
+  }
+
+  .awards .when {
+    display: inline;
+    margin-left: 6px;
+  }
+
+  .courses,
+  .robot {
+    display: block;
+  }
+
+  .about-grid,
+  .tech {
+    display: block;
+  }
+
+  .about-text {
+    font-size: 1rem;
+    max-width: none;
+  }
+
+  .about-text p {
+    margin: 0 0 4px;
+  }
+
+  .tech > div,
+  .todo > div {
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .tech ul,
+  .todo ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
+  }
+
+  .tech li,
+  .todo li {
+    min-height: 0;
+    border: 0;
+  }
+
+  .todo li::before {
+    display: none;
+  }
+
+  .mail {
+    font-size: 1.4rem;
+  }
+
+  .entry,
+  .print,
+  .awards li,
+  .tech > div,
+  .todo > div,
+  .contact {
+    break-inside: avoid;
+  }
+
+  h2,
+  h3,
+  .sec-note {
+    break-after: avoid;
+  }
 }

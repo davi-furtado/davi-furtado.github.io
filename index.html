@@ -121,7 +121,6 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="src/css/bootstrap.min.css" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
@@ -134,7 +133,12 @@
     >
 
     <header class="tabs">
-      <nav class="tabs-inner" aria-label="Principal">
+      <nav
+        class="tabs-inner"
+        aria-label="Principal"
+        data-label-pt="Principal"
+        data-label-en="Main"
+      >
         <a class="brand" href="#home">Davi Furtado</a>
         <button
           class="menu-btn"
@@ -239,108 +243,112 @@
         <circle class="ink-tip" r="0" cx="0" cy="0" />
       </svg>
 
-      <header id="home" class="hero">
-        <div class="wrap">
-          <div class="hero-grid">
-            <div>
-              <h1 data-ink>
-                <span class="write">Davi Furtado</span>
-              </h1>
-              <svg
-                class="underline"
-                viewBox="0 0 440 18"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path
-                  pathLength="1"
-                  d="M4 11 C 70 3, 150 15, 230 8 S 380 4, 436 10"
-                />
-              </svg>
-              <p
-                class="greeting"
-                data-pt="Olá, eu sou o Davi!"
-                data-en="Hello, I&#x27;m Davi!"
-              >
-                Olá, eu sou o Davi!
-              </p>
-              <p
-                class="status"
-                data-pt="Estudante de Informática"
-                data-en="Information Technology student"
-              >
-                Estudante de Informática
-              </p>
-              <p
-                class="lead"
-                data-pt="Meu foco é desenvolvimento full stack, e também tenho interesse em Python. Estou construindo minhas habilidades por meio de projetos, estudos e experiências práticas."
-                data-en="My focus is full-stack development, and I am also interested in Python. I am building my skills through projects, study, and hands-on experience."
-              >
-                Meu foco é desenvolvimento full stack, e também tenho interesse
-                em Python. Estou construindo minhas habilidades por meio de
-                projetos, estudos e experiências práticas.
-              </p>
-              <a class="circled" href="#projects">
-                <svg
-                  class="ring"
-                  viewBox="0 0 300 70"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path
-                    vector-effect="non-scaling-stroke"
-                    d="M26 20 C 60 4, 200 2, 278 16 C 300 24, 296 52, 250 60 C 190 70, 70 68, 28 54 C 4 44, 10 22, 70 12"
-                  />
-                </svg>
-                <svg
-                  class="ring ring-again"
-                  viewBox="0 0 300 70"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path
-                    vector-effect="non-scaling-stroke"
-                    d="M44 9 C 120 0, 264 3, 288 24 C 304 46, 236 67, 158 68 C 70 70, 0 60, 7 35 C 12 17, 66 6, 136 5"
-                  />
-                </svg>
-                <span
-                  data-pt="Conheça meus projetos"
-                  data-en="Explore my projects"
-                  >Conheça meus projetos</span
-                >
-                <svg
-                  class="arrow"
-                  viewBox="0 0 18 24"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path
-                    d="M9 3 C 8 9, 10 14, 9 20 M3 14 C 5 16, 7 18, 9 21 C 11 18, 13 16, 15 13"
-                  />
-                </svg>
-              </a>
-            </div>
-            <figure class="portrait">
-              <img
-                src="assets/me.jpg"
-                alt="Davi sorrindo, sentado em uma mesa ao ar livre"
-                width="640"
-                height="640"
-              />
-              <figcaption
-                data-pt="Davi, 3º ano de Informática"
-                data-en="Davi, 3rd-year IT student"
-              >
-                Davi, 3º ano de Informática
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </header>
-
       <main id="main" tabindex="-1">
+        <section id="home" class="hero" aria-labelledby="name">
+          <div class="wrap">
+            <div class="hero-grid">
+              <div>
+                <h1 id="name" data-ink>
+                  <span class="write">Davi Furtado</span>
+                </h1>
+                <svg
+                  class="underline"
+                  viewBox="0 0 440 18"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    pathLength="1"
+                    d="M4 11 C 70 3, 150 15, 230 8 S 380 4, 436 10"
+                  />
+                </svg>
+                <p
+                  class="greeting"
+                  data-pt="Olá, eu sou o Davi!"
+                  data-en="Hello, I&#x27;m Davi!"
+                >
+                  Olá, eu sou o Davi!
+                </p>
+                <p
+                  class="status"
+                  data-pt="Estudante de Informática"
+                  data-en="Information Technology student"
+                >
+                  Estudante de Informática
+                </p>
+                <p
+                  class="lead"
+                  data-pt="Sou full stack e programo principalmente em Python e JavaScript. Aqui você vê o que venho construindo."
+                  data-en="I work full stack, mostly with Python and JavaScript. Here is what I have been building."
+                >
+                  Sou full stack e programo principalmente em Python e
+                  JavaScript. Aqui você vê o que venho construindo.
+                </p>
+                <a class="circled" href="#projects">
+                  <svg
+                    class="ring"
+                    viewBox="0 0 300 70"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      vector-effect="non-scaling-stroke"
+                      d="M26 20 C 60 4, 200 2, 278 16 C 300 24, 296 52, 250 60 C 190 70, 70 68, 28 54 C 4 44, 10 22, 70 12"
+                    />
+                  </svg>
+                  <svg
+                    class="ring ring-again"
+                    viewBox="0 0 300 70"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      vector-effect="non-scaling-stroke"
+                      d="M44 9 C 120 0, 264 3, 288 24 C 304 46, 236 67, 158 68 C 70 70, 0 60, 7 35 C 12 17, 66 6, 136 5"
+                    />
+                  </svg>
+                  <span
+                    data-pt="Conheça meus projetos"
+                    data-en="Explore my projects"
+                    >Conheça meus projetos</span
+                  >
+                  <svg
+                    class="arrow"
+                    viewBox="0 0 18 24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M9 3 C 8 9, 10 14, 9 20 M3 14 C 5 16, 7 18, 9 21 C 11 18, 13 16, 15 13"
+                    />
+                  </svg>
+                </a>
+              </div>
+              <figure class="portrait">
+                <picture
+                  ><source srcset="assets/me.jxl" type="image/jxl" />
+                  <img
+                    src="assets/me.jpg"
+                    fetchpriority="high"
+                    alt="Davi sorrindo, sentado em uma mesa ao ar livre"
+                    data-alt-pt="Davi sorrindo, sentado em uma mesa ao ar livre"
+                    data-alt-en="Davi smiling, sitting at an outdoor table"
+                    width="640"
+                    height="640"
+                /></picture>
+                <figcaption
+                  data-pt="Davi, 3º ano de Informática"
+                  data-en="Davi, 3rd-year IT student"
+                >
+                  Davi, 3º ano de Informática
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
         <section id="projects" class="sec">
           <div class="wrap">
             <h2 class="sec-title" data-ink>
@@ -349,7 +357,7 @@
               >
             </h2>
             <div class="entries">
-              <article class="entry w7" data-ink>
+              <article class="entry wide" data-ink>
                 <span class="stamp" data-pt="Código" data-en="Code"
                   >Código</span
                 >
@@ -357,13 +365,17 @@
                   Algoritmo Físico
                 </h3>
                 <figure class="snapshot">
-                  <img
-                    src="assets/coninf-2026.jpg"
-                    alt="Davi de pé ao lado do telão com o slide de objetivo do projeto"
-                    width="1200"
-                    height="663"
-                    loading="lazy"
-                  />
+                  <picture
+                    ><source srcset="assets/coninf-2026.jxl" type="image/jxl" />
+                    <img
+                      src="assets/coninf-2026.jpg"
+                      alt="Davi de pé ao lado do telão com o slide de objetivo do projeto"
+                      data-alt-pt="Davi de pé ao lado do telão com o slide de objetivo do projeto"
+                      data-alt-en="Davi standing next to the projector screen, which shows the slide with the goal of the project"
+                      width="1200"
+                      height="663"
+                      loading="lazy"
+                  /></picture>
                   <figcaption
                     data-pt="Apresentando o projeto no 10º CONINF, no IFF Itaperuna"
                     data-en="Presenting the project at the 10th CONINF, at IFF Itaperuna"
@@ -372,15 +384,16 @@
                   </figcaption>
                 </figure>
                 <p
-                  data-pt="Projeto educacional que reconhece blocos físicos com marcadores ArUco, reconstrói pseudocódigo, converte-o para Python e exibe a saída. Inclui uma API FastAPI e uma interface React/Vite. Apresentado em 2026 na XIV Mostra do Conhecimento do IFF Bom Jesus, na XVIII Mostra de Extensão UENF UFF IFF e X UFRRJ e no 10º CONINF, no IFF Itaperuna."
-                  data-en="An educational project that recognizes physical blocks with ArUco markers, reconstructs pseudocode, converts it to Python, and displays the output. It includes a FastAPI API and a React/Vite interface. Presented in 2026 at the 14th Mostra do Conhecimento (IFF Bom Jesus), the 18th UENF UFF IFF and 10th UFRRJ Extension Showcase, and the 10th CONINF (IFF Itaperuna)."
+                  data-pt="O aluno monta um algoritmo com blocos físicos e tira uma foto. O programa reconhece os marcadores ArUco das peças, escreve o pseudocódigo, converte para Python, roda e explica os erros. Tem API em FastAPI e interface em React. Apresentado em 2026 na XIV Mostra do Conhecimento do IFF Bom Jesus, na XVIII Mostra de Extensão UENF UFF IFF e X UFRRJ e no 10º CONINF, no IFF Itaperuna."
+                  data-en="Students build an algorithm with physical blocks and take a photo. The program recognizes the ArUco markers on the pieces, writes the pseudocode, converts it to Python, runs it, and explains the errors. It has a FastAPI API and a React interface. Presented in 2026 at the 14th Mostra do Conhecimento (IFF Bom Jesus), the 18th UENF UFF IFF and 10th UFRRJ Extension Showcase, and the 10th CONINF (IFF Itaperuna)."
                 >
-                  Projeto educacional que reconhece blocos físicos com
-                  marcadores ArUco, reconstrói pseudocódigo, converte-o para
-                  Python e exibe a saída. Inclui uma API FastAPI e uma interface
-                  React/Vite. Apresentado em 2026 na XIV Mostra do Conhecimento
-                  do IFF Bom Jesus, na XVIII Mostra de Extensão UENF UFF IFF e X
-                  UFRRJ e no 10º CONINF, no IFF Itaperuna.
+                  O aluno monta um algoritmo com blocos físicos e tira uma foto.
+                  O programa reconhece os marcadores ArUco das peças, escreve o
+                  pseudocódigo, converte para Python, roda e explica os erros.
+                  Tem API em FastAPI e interface em React. Apresentado em 2026
+                  na XIV Mostra do Conhecimento do IFF Bom Jesus, na XVIII
+                  Mostra de Extensão UENF UFF IFF e X UFRRJ e no 10º CONINF, no
+                  IFF Itaperuna.
                 </p>
                 <ul class="notes">
                   <li class="tongue">
@@ -426,6 +439,16 @@
                       loading="lazy"
                     />
                   </li>
+                  <li class="logo">
+                    <img
+                      src="assets/icons/javascript.svg"
+                      alt="JavaScript"
+                      title="JavaScript"
+                      width="32"
+                      height="32"
+                      loading="lazy"
+                    />
+                  </li>
                 </ul>
                 <div class="links">
                   <a
@@ -433,13 +456,13 @@
                     href="https://github.com/davi-furtado/algoritmo-fisico"
                     target="_blank"
                     rel="noopener"
-                    data-pt="Ver projeto"
-                    data-en="View project"
-                    >Ver projeto</a
+                    data-pt="Ver código"
+                    data-en="View code"
+                    >Ver código</a
                   >
                 </div>
               </article>
-              <article class="entry w5" data-ink>
+              <article class="entry wide" data-ink>
                 <span class="stamp" data-pt="No ar" data-en="Live">No ar</span>
                 <h3>PyleTree</h3>
                 <a
@@ -447,22 +470,32 @@
                   href="https://davi-furtado.github.io/pyletree/"
                   target="_blank"
                   rel="noopener"
-                  ><img
-                    src="assets/previews/pyletree.webp"
-                    alt="Página da documentação do PyleTree"
-                    data-alt-pt="Página da documentação do PyleTree"
-                    data-alt-en="PyleTree documentation page"
-                    width="960"
-                    height="600"
-                    loading="lazy"
-                /></a>
-                <p
-                  data-pt="Biblioteca e ferramenta de linha de comando em Python para gerar árvores de diretórios, com filtros, suporte a .gitignore, ordenação, tamanhos, saída JSON e API Python."
-                  data-en="A Python library and command-line tool for generating directory trees, with filters, .gitignore support, sorting, sizes, JSON output, and a Python API."
+                  tabindex="-1"
+                  aria-hidden="true"
                 >
-                  Biblioteca e ferramenta de linha de comando em Python para
-                  gerar árvores de diretórios, com filtros, suporte a
-                  .gitignore, ordenação, tamanhos, saída JSON e API Python.
+                  <span class="deck"></span>
+                  <span class="lid"
+                    ><picture
+                      ><source
+                        srcset="assets/previews/pyletree.jxl"
+                        type="image/jxl" />
+                      <img
+                        src="assets/previews/pyletree.webp"
+                        alt="Documentação do PyleTree, com o comando de instalação"
+                        data-alt-pt="Documentação do PyleTree, com o comando de instalação"
+                        data-alt-en="PyleTree documentation, with the install command"
+                        width="960"
+                        height="600"
+                        loading="lazy" /></picture></span
+                ></a>
+                <p
+                  data-pt="Ferramenta de linha de comando e biblioteca Python que desenha a árvore de pastas de um projeto, com filtros, suporte a .gitignore, ordenação, tamanhos e saída em JSON. Está no PyPI e partiu do RP Tree, de Leodanis Pozo Ramos."
+                  data-en="A command-line tool and Python library that draws a project's folder tree, with filters, .gitignore support, sorting, sizes, and JSON output. It is on PyPI and started from RP Tree, by Leodanis Pozo Ramos."
+                >
+                  Ferramenta de linha de comando e biblioteca Python que desenha
+                  a árvore de pastas de um projeto, com filtros, suporte a
+                  .gitignore, ordenação, tamanhos e saída em JSON. Está no PyPI
+                  e partiu do RP Tree, de Leodanis Pozo Ramos.
                 </p>
                 <ul class="notes">
                   <li class="tongue">
@@ -514,9 +547,9 @@
                     href="https://github.com/davi-furtado/pyletree"
                     target="_blank"
                     rel="noopener"
-                    data-pt="Ver projeto"
-                    data-en="View project"
-                    >Ver projeto</a
+                    data-pt="Ver código"
+                    data-en="View code"
+                    >Ver código</a
                   ><a
                     class="link"
                     href="https://pypi.org/project/pyletree/"
@@ -526,7 +559,7 @@
                   >
                 </div>
               </article>
-              <article class="entry w5" data-ink>
+              <article class="entry wide" data-ink>
                 <span class="stamp" data-pt="No ar" data-en="Live">No ar</span>
                 <h3>PDFit</h3>
                 <a
@@ -534,22 +567,32 @@
                   href="https://davi-furtado.github.io/PDFit/"
                   target="_blank"
                   rel="noopener"
-                  ><img
-                    src="assets/previews/pdfit.webp"
-                    alt="Tela inicial do PDFit"
-                    data-alt-pt="Tela inicial do PDFit"
-                    data-alt-en="PDFit home screen"
-                    width="960"
-                    height="600"
-                    loading="lazy"
-                /></a>
-                <p
-                  data-pt="Aplicação web para criar fichas de treino e avaliações físicas em PDF, com treinos personalizados, medidas e imagens processados diretamente no navegador."
-                  data-en="A web application for creating workout plans and physical assessments as PDFs, with customized workouts, measurements, and images processed directly in the browser."
+                  tabindex="-1"
+                  aria-hidden="true"
                 >
-                  Aplicação web para criar fichas de treino e avaliações físicas
-                  em PDF, com treinos personalizados, medidas e imagens
-                  processados diretamente no navegador.
+                  <span class="deck"></span>
+                  <span class="lid"
+                    ><picture
+                      ><source
+                        srcset="assets/previews/pdfit.jxl"
+                        type="image/jxl" />
+                      <img
+                        src="assets/previews/pdfit.webp"
+                        alt="Tela inicial do PDFit"
+                        data-alt-pt="Tela inicial do PDFit"
+                        data-alt-en="PDFit home screen"
+                        width="960"
+                        height="600"
+                        loading="lazy" /></picture></span
+                ></a>
+                <p
+                  data-pt="Para personal trainers: monta fichas de treino e avaliações físicas, com medidas e imagens, e gera o PDF no próprio navegador, sem enviar os dados do aluno a um servidor. Feito com Astro, JavaScript e Bootstrap."
+                  data-en="For personal trainers: builds workout plans and physical assessments, with measurements and images, and generates the PDF in the browser itself, without sending client data to a server. Built with Astro, JavaScript, and Bootstrap."
+                >
+                  Para personal trainers: monta fichas de treino e avaliações
+                  físicas, com medidas e imagens, e gera o PDF no próprio
+                  navegador, sem enviar os dados do aluno a um servidor. Feito
+                  com Astro, JavaScript e Bootstrap.
                 </p>
                 <ul class="notes">
                   <li class="tongue">
@@ -611,13 +654,13 @@
                     href="https://github.com/davi-furtado/PDFit"
                     target="_blank"
                     rel="noopener"
-                    data-pt="Ver projeto"
-                    data-en="View project"
-                    >Ver projeto</a
+                    data-pt="Ver código"
+                    data-en="View code"
+                    >Ver código</a
                   >
                 </div>
               </article>
-              <article class="entry w7" data-ink>
+              <article class="entry wide" data-ink>
                 <span class="stamp" data-pt="No ar" data-en="Live">No ar</span>
                 <h3 data-pt="Faltômetro" data-en="Attendance Calculator">
                   Faltômetro
@@ -627,22 +670,31 @@
                   href="https://davi-furtado.github.io/faltometro/"
                   target="_blank"
                   rel="noopener"
-                  ><img
-                    src="assets/previews/faltometro.webp"
-                    alt="Tela inicial do Faltômetro"
-                    data-alt-pt="Tela inicial do Faltômetro"
-                    data-alt-en="Faltômetro home screen"
-                    width="960"
-                    height="600"
-                    loading="lazy"
-                /></a>
-                <p
-                  data-pt="Calculadora web para analisar a frequência escolar a partir de faltas, aulas dadas e aulas totais, com limite de faltas personalizável."
-                  data-en="Web calculator for analyzing school attendance from absences, classes held, and total classes, with a customizable absence limit."
+                  tabindex="-1"
+                  aria-hidden="true"
                 >
-                  Calculadora web para analisar a frequência escolar a partir de
-                  faltas, aulas dadas e aulas totais, com limite de faltas
-                  personalizável.
+                  <span class="deck"></span>
+                  <span class="lid"
+                    ><picture
+                      ><source
+                        srcset="assets/previews/faltometro.jxl"
+                        type="image/jxl" />
+                      <img
+                        src="assets/previews/faltometro.webp"
+                        alt="Resultado no Faltômetro: dentro do limite, ainda pode faltar 12 aulas"
+                        data-alt-pt="Resultado no Faltômetro: dentro do limite, ainda pode faltar 12 aulas"
+                        data-alt-en="Faltômetro result: within the limit, 12 more classes can be missed"
+                        width="960"
+                        height="600"
+                        loading="lazy" /></picture></span
+                ></a>
+                <p
+                  data-pt="Calculadora web que mostra quantas aulas o aluno ainda pode perder, a partir das faltas, das aulas dadas e do total, com limite ajustável. Feita com JavaScript e Bootstrap."
+                  data-en="A web calculator that shows how many classes a student can still miss, based on absences, classes held, and total classes, with an adjustable limit. Built with JavaScript and Bootstrap."
+                >
+                  Calculadora web que mostra quantas aulas o aluno ainda pode
+                  perder, a partir das faltas, das aulas dadas e do total, com
+                  limite ajustável. Feita com JavaScript e Bootstrap.
                 </p>
                 <ul class="notes">
                   <li class="tongue">
@@ -713,13 +765,13 @@
                     href="https://github.com/davi-furtado/faltometro"
                     target="_blank"
                     rel="noopener"
-                    data-pt="Ver projeto"
-                    data-en="View project"
-                    >Ver projeto</a
+                    data-pt="Ver código"
+                    data-en="View code"
+                    >Ver código</a
                   >
                 </div>
               </article>
-              <article class="entry w7" data-ink>
+              <article class="entry wide" data-ink>
                 <span class="stamp" data-pt="No ar" data-en="Live">No ar</span>
                 <h3>Wiki Romântica</h3>
                 <a
@@ -727,22 +779,32 @@
                   href="https://davi-furtado.github.io/wiki-romantica/"
                   target="_blank"
                   rel="noopener"
-                  ><img
-                    src="assets/previews/wiki-romantica.webp"
-                    alt="Página inicial da Wiki Romântica"
-                    data-alt-pt="Página inicial da Wiki Romântica"
-                    data-alt-en="Wiki Romântica home page"
-                    width="960"
-                    height="600"
-                    loading="lazy"
-                /></a>
-                <p
-                  data-pt="Wiki educacional sobre as três gerações do Romantismo em verso no Brasil, criada como trabalho escolar com Astro, HTML, CSS e Bootstrap e publicada no GitHub Pages."
-                  data-en="An educational wiki about the three generations of Brazilian Romantic poetry, created as a school project with Astro, HTML, CSS, and Bootstrap and published on GitHub Pages."
+                  tabindex="-1"
+                  aria-hidden="true"
                 >
-                  Wiki educacional sobre as três gerações do Romantismo em verso
-                  no Brasil, criada como trabalho escolar com Astro, HTML, CSS e
-                  Bootstrap e publicada no GitHub Pages.
+                  <span class="deck"></span>
+                  <span class="lid"
+                    ><picture
+                      ><source
+                        srcset="assets/previews/wiki-romantica.jxl"
+                        type="image/jxl" />
+                      <img
+                        src="assets/previews/wiki-romantica.webp"
+                        alt="Página sobre Castro Alves na Wiki Romântica"
+                        data-alt-pt="Página sobre Castro Alves na Wiki Romântica"
+                        data-alt-en="Page about the poet Castro Alves on Wiki Romântica"
+                        width="960"
+                        height="600"
+                        loading="lazy" /></picture></span
+                ></a>
+                <p
+                  data-pt="Wiki sobre as três gerações do Romantismo em verso no Brasil. Trabalho escolar feito em trio, para as disciplinas de Desenvolvimento de Software e de Literatura, com Astro e Bootstrap."
+                  data-en="A wiki about the three generations of Brazilian Romantic poetry. A school project made by a team of three for the Software Development and Literature classes, with Astro and Bootstrap."
+                >
+                  Wiki sobre as três gerações do Romantismo em verso no Brasil.
+                  Trabalho escolar feito em trio, para as disciplinas de
+                  Desenvolvimento de Software e de Literatura, com Astro e
+                  Bootstrap.
                 </p>
                 <ul class="notes">
                   <li class="tongue">
@@ -813,35 +875,41 @@
                     href="https://github.com/davi-furtado/wiki-romantica"
                     target="_blank"
                     rel="noopener"
-                    data-pt="Ver projeto"
-                    data-en="View project"
-                    >Ver projeto</a
+                    data-pt="Ver código"
+                    data-en="View code"
+                    >Ver código</a
                   >
                 </div>
               </article>
-              <article class="entry w5" data-ink>
+              <article class="entry wide" data-ink>
                 <span class="stamp" data-pt="No ar" data-en="Live">No ar</span>
                 <h3 data-pt="Este portfólio" data-en="This portfolio">
                   Este portfólio
                 </h3>
                 <div class="laptop">
-                  <img
-                    src="assets/previews/portfolio.webp"
-                    alt="Primeira tela deste portfólio"
-                    data-alt-pt="Primeira tela deste portfólio"
-                    data-alt-en="First screen of this portfolio"
-                    width="960"
-                    height="600"
-                    loading="lazy"
-                  />
+                  <span class="deck"></span
+                  ><span class="lid"
+                    ><picture
+                      ><source
+                        srcset="assets/previews/portfolio.jxl"
+                        type="image/jxl" />
+                      <img
+                        src="assets/previews/portfolio.webp"
+                        alt="Primeira tela deste portfólio"
+                        data-alt-pt="Primeira tela deste portfólio"
+                        data-alt-en="First screen of this portfolio"
+                        width="960"
+                        height="600"
+                        loading="lazy" /></picture
+                  ></span>
                 </div>
                 <p
-                  data-pt="Site pessoal responsivo desenvolvido com HTML, CSS e Bootstrap, com modo escuro por padrão, suporte a português e inglês e apresentação dos meus projetos e tecnologias."
-                  data-en="Responsive personal website built with HTML, CSS, and Bootstrap, featuring dark mode by default, Portuguese and English support, and an overview of my projects and technologies."
+                  data-pt="Este site, em português e inglês, com modo claro e escuro. Feito com HTML, CSS e JavaScript, sem framework; o robô em 3D das conquistas usa three.js."
+                  data-en="This website, in Portuguese and English, with light and dark modes. Built with HTML, CSS, and JavaScript, no framework; the 3D robot under achievements uses three.js."
                 >
-                  Site pessoal responsivo desenvolvido com HTML, CSS e
-                  Bootstrap, com modo escuro por padrão, suporte a português e
-                  inglês e apresentação dos meus projetos e tecnologias.
+                  Este site, em português e inglês, com modo claro e escuro.
+                  Feito com HTML, CSS e JavaScript, sem framework; o robô em 3D
+                  das conquistas usa three.js.
                 </p>
                 <ul class="notes">
                   <li class="tongue">
@@ -885,9 +953,19 @@
                   </li>
                   <li class="logo">
                     <img
-                      src="assets/icons/bootstrap.svg"
-                      alt="Bootstrap"
-                      title="Bootstrap"
+                      src="assets/icons/javascript.svg"
+                      alt="JavaScript"
+                      title="JavaScript"
+                      width="32"
+                      height="32"
+                      loading="lazy"
+                    />
+                  </li>
+                  <li class="logo">
+                    <img
+                      src="assets/icons/threejs.svg"
+                      alt="three.js"
+                      title="three.js"
                       width="32"
                       height="32"
                       loading="lazy"
@@ -900,9 +978,9 @@
                     href="https://github.com/davi-furtado/davi-furtado.github.io"
                     target="_blank"
                     rel="noopener"
-                    data-pt="Ver projeto"
-                    data-en="View project"
-                    >Ver projeto</a
+                    data-pt="Ver código"
+                    data-en="View code"
+                    >Ver código</a
                   >
                 </div>
               </article>
@@ -912,13 +990,12 @@
                 >
                 <h3>LETRIMAX</h3>
                 <p
-                  data-pt="Jogo inspirado no Wordle: descubra uma palavra secreta de cinco letras em até seis tentativas, com indicações visuais para letras corretas e posições incorretas. Desenvolvido em Python."
-                  data-en="A Wordle-inspired game: discover a secret five-letter word in up to six attempts, with visual clues for correct letters and incorrect positions. Built with Python."
+                  data-pt="Jogo no estilo do Wordle, em Python: descubra a palavra de cinco letras em até seis tentativas, com pistas visuais para as letras certas e as fora de posição."
+                  data-en="A Wordle-style game in Python: guess the five-letter word in up to six attempts, with visual clues for the right letters and the misplaced ones."
                 >
-                  Jogo inspirado no Wordle: descubra uma palavra secreta de
-                  cinco letras em até seis tentativas, com indicações visuais
-                  para letras corretas e posições incorretas. Desenvolvido em
-                  Python.
+                  Jogo no estilo do Wordle, em Python: descubra a palavra de
+                  cinco letras em até seis tentativas, com pistas visuais para
+                  as letras certas e as fora de posição.
                 </p>
                 <ul class="notes">
                   <li class="tongue">
@@ -951,9 +1028,9 @@
                     href="https://github.com/davi-furtado/LETRIMAX"
                     target="_blank"
                     rel="noopener"
-                    data-pt="Ver projeto"
-                    data-en="View project"
-                    >Ver projeto</a
+                    data-pt="Ver código"
+                    data-en="View code"
+                    >Ver código</a
                   >
                 </div>
               </article>
@@ -963,15 +1040,13 @@
                 >
                 <h3>YouTube Downloader</h3>
                 <p
-                  data-pt="Aplicativo desktop em Python com interface gráfica e yt-dlp para baixar vídeos (MP4) ou áudios (M4A com capa) do YouTube, individuais ou em playlists, com links colados ou importados de arquivo, pastas organizadas, até três downloads simultâneos, cookies para conteúdo autenticado e executável único para Windows com FFmpeg."
-                  data-en="Python desktop app with a graphical interface built on yt-dlp for downloading YouTube videos (MP4) or audio (M4A with cover art), individually or as playlists, with pasted or file-imported links, organized folders, up to three concurrent downloads, cookie support for authenticated content, and a single Windows executable bundling FFmpeg."
+                  data-pt="Aplicativo desktop em Python que baixa vídeos (MP4) ou só o áudio (M4A, com capa) do YouTube, avulsos ou em playlists, até três ao mesmo tempo. Tem interface gráfica e um executável único para Windows."
+                  data-en="A Python desktop app that downloads YouTube videos (MP4) or just the audio (M4A, with cover art), one by one or as playlists, up to three at a time. It has a graphical interface and a single Windows executable."
                 >
-                  Aplicativo desktop em Python com interface gráfica e yt-dlp
-                  para baixar vídeos (MP4) ou áudios (M4A com capa) do YouTube,
-                  individuais ou em playlists, com links colados ou importados
-                  de arquivo, pastas organizadas, até três downloads
-                  simultâneos, cookies para conteúdo autenticado e executável
-                  único para Windows com FFmpeg.
+                  Aplicativo desktop em Python que baixa vídeos (MP4) ou só o
+                  áudio (M4A, com capa) do YouTube, avulsos ou em playlists, até
+                  três ao mesmo tempo. Tem interface gráfica e um executável
+                  único para Windows.
                 </p>
                 <ul class="notes">
                   <li class="tongue">
@@ -1005,9 +1080,9 @@
                     href="https://github.com/davi-furtado/youtube-downloader"
                     target="_blank"
                     rel="noopener"
-                    data-pt="Ver projeto"
-                    data-en="View project"
-                    >Ver projeto</a
+                    data-pt="Ver código"
+                    data-en="View code"
+                    >Ver código</a
                   >
                 </div>
               </article>
@@ -1017,12 +1092,12 @@
                 >
                 <h3>Bisca</h3>
                 <p
-                  data-pt="Jogo de cartas Bisca para terminal, desenvolvido em Python. Jogue contra o computador, acompanhe a pontuação e use o modo de depuração para ver as cartas e decisões do adversário."
-                  data-en="A terminal-based Bisca card game built with Python. Play against the computer, track the score, and use debug mode to see the opponent&#x27;s cards and decisions."
+                  data-pt="Jogo de cartas Bisca para terminal, em Python: jogue contra o computador, acompanhe a pontuação e use o modo de depuração para ver as cartas e as decisões do adversário."
+                  data-en="The Bisca card game for the terminal, in Python: play against the computer, track the score, and use debug mode to see the opponent's cards and decisions."
                 >
-                  Jogo de cartas Bisca para terminal, desenvolvido em Python.
-                  Jogue contra o computador, acompanhe a pontuação e use o modo
-                  de depuração para ver as cartas e decisões do adversário.
+                  Jogo de cartas Bisca para terminal, em Python: jogue contra o
+                  computador, acompanhe a pontuação e use o modo de depuração
+                  para ver as cartas e as decisões do adversário.
                 </p>
                 <ul class="notes">
                   <li class="tongue">
@@ -1056,9 +1131,9 @@
                     href="https://github.com/davi-furtado/bisca"
                     target="_blank"
                     rel="noopener"
-                    data-pt="Ver projeto"
-                    data-en="View project"
-                    >Ver projeto</a
+                    data-pt="Ver código"
+                    data-en="View code"
+                    >Ver código</a
                   >
                 </div>
               </article>
@@ -1068,12 +1143,13 @@
                 >
                 <h3>PPR Courses Downloader</h3>
                 <p
-                  data-pt="Ferramenta para baixar, organizar e pesquisar materiais dos cursos do Padre Paulo Ricardo, com scraper em Selenium, armazenamento local e busca full-text em um banco SQLite."
-                  data-en="Tool for downloading, organizing, and searching Padre Paulo Ricardo course materials, with a Selenium scraper, local storage, and full-text search using an SQLite database."
+                  data-pt="Ferramenta em Python que baixa e organiza o material dos cursos do Padre Paulo Ricardo e permite pesquisar por palavra em todas as aulas. Usa Selenium e SQLite e tem interface gráfica."
+                  data-en="A Python tool that downloads and organizes the material from Padre Paulo Ricardo courses and lets you search every lesson by keyword. It uses Selenium and SQLite and has a graphical interface."
                 >
-                  Ferramenta para baixar, organizar e pesquisar materiais dos
-                  cursos do Padre Paulo Ricardo, com scraper em Selenium,
-                  armazenamento local e busca full-text em um banco SQLite.
+                  Ferramenta em Python que baixa e organiza o material dos
+                  cursos do Padre Paulo Ricardo e permite pesquisar por palavra
+                  em todas as aulas. Usa Selenium e SQLite e tem interface
+                  gráfica.
                 </p>
                 <ul class="notes">
                   <li class="tongue">
@@ -1088,6 +1164,16 @@
                       data-en="Project in English"
                       >Projeto em inglês</span
                     >
+                  </li>
+                  <li class="logo">
+                    <img
+                      src="assets/icons/python.svg"
+                      alt="Python"
+                      title="Python"
+                      width="32"
+                      height="32"
+                      loading="lazy"
+                    />
                   </li>
                   <li class="logo">
                     <img
@@ -1116,9 +1202,9 @@
                     href="https://github.com/davi-furtado/ppr-courses-downloader"
                     target="_blank"
                     rel="noopener"
-                    data-pt="Ver projeto"
-                    data-en="View project"
-                    >Ver projeto</a
+                    data-pt="Ver código"
+                    data-en="View code"
+                    >Ver código</a
                   >
                 </div>
               </article>
@@ -1180,9 +1266,9 @@
                     href="https://github.com/davi-furtado/minicurso-pandas"
                     target="_blank"
                     rel="noopener"
-                    data-pt="Ver projeto"
-                    data-en="View project"
-                    >Ver projeto</a
+                    data-pt="Ver código"
+                    data-en="View code"
+                    >Ver código</a
                   >
                 </div>
               </article>
@@ -1197,13 +1283,13 @@
                   Minicurso de FastAPI
                 </h3>
                 <p
-                  data-pt="Material prático de introdução a APIs REST, HTTP, JSON e FastAPI, com a construção de uma API de tarefas. Ministrado na XIV Mostra do Conhecimento do IFF Bom Jesus com Gabriel de Almeida Dias."
-                  data-en="Hands-on introductory material about REST APIs, HTTP, JSON, and FastAPI, building a task API. Taught at the 14th Mostra do Conhecimento (IFF Bom Jesus) with Gabriel de Almeida Dias."
+                  data-pt="Material prático de introdução a APIs REST, HTTP, JSON e FastAPI, com a construção de uma API de tarefas em Python. Ministrado na XIV Mostra do Conhecimento do IFF Bom Jesus com Gabriel de Almeida Dias."
+                  data-en="Hands-on introductory material about REST APIs, HTTP, JSON, and FastAPI, building a task API in Python. Taught at the 14th Mostra do Conhecimento (IFF Bom Jesus) with Gabriel de Almeida Dias."
                 >
                   Material prático de introdução a APIs REST, HTTP, JSON e
-                  FastAPI, com a construção de uma API de tarefas. Ministrado na
-                  XIV Mostra do Conhecimento do IFF Bom Jesus com Gabriel de
-                  Almeida Dias.
+                  FastAPI, com a construção de uma API de tarefas em Python.
+                  Ministrado na XIV Mostra do Conhecimento do IFF Bom Jesus com
+                  Gabriel de Almeida Dias.
                 </p>
                 <ul class="notes">
                   <li class="tongue">
@@ -1218,6 +1304,16 @@
                       data-en="Project in Portuguese"
                       >Projeto em português</span
                     >
+                  </li>
+                  <li class="logo">
+                    <img
+                      src="assets/icons/python.svg"
+                      alt="Python"
+                      title="Python"
+                      width="32"
+                      height="32"
+                      loading="lazy"
+                    />
                   </li>
                   <li class="logo">
                     <img
@@ -1247,9 +1343,9 @@
                     href="https://github.com/davi-furtado/minicurso-fastapi"
                     target="_blank"
                     rel="noopener"
-                    data-pt="Ver projeto"
-                    data-en="View project"
-                    >Ver projeto</a
+                    data-pt="Ver código"
+                    data-en="View code"
+                    >Ver código</a
                   >
                 </div>
               </article>
@@ -1262,12 +1358,23 @@
                   Algo novo vem por aí...
                 </h3>
                 <p
-                  data-pt="Estou trabalhando em novas ideias e projetos. Em breve, mais novidades estarão disponíveis por aqui."
-                  data-en="I am working on new ideas and projects. More updates will be available here soon."
+                  data-pt="Estou trabalhando em novas ideias e projetos. Dá para acompanhar pelo meu GitHub."
+                  data-en="I am working on new ideas and projects. You can follow along on my GitHub."
                 >
-                  Estou trabalhando em novas ideias e projetos. Em breve, mais
-                  novidades estarão disponíveis por aqui.
+                  Estou trabalhando em novas ideias e projetos. Dá para
+                  acompanhar pelo meu GitHub.
                 </p>
+                <div class="links">
+                  <a
+                    class="link"
+                    href="https://github.com/davi-furtado"
+                    target="_blank"
+                    rel="noopener"
+                    data-pt="Ver meu GitHub"
+                    data-en="View my GitHub"
+                    >Ver meu GitHub</a
+                  >
+                </div>
               </article>
             </div>
           </div>
@@ -1302,14 +1409,15 @@
                 Digital por meio de Visão Computacional
               </h3>
               <p
-                data-pt="Arquitetura educacional que liga blocos físicos à programação digital: um aplicativo de visão computacional reconhece os blocos e gera o pseudocódigo e o código em Python. Avaliada em um estudo exploratório com 11 estudantes do Ensino Fundamental. Trabalho apresentado no Latin.Science, durante o 23º Latinoware."
-                data-en="An educational architecture that links physical blocks to digital programming: a computer vision app recognizes the blocks and generates pseudocode and Python code. Evaluated in an exploratory study with 11 elementary and middle school students. Presented at Latin.Science, during the 23rd Latinoware."
+                data-pt="Arquitetura educacional que liga blocos físicos à programação digital: um aplicativo de visão computacional reconhece os blocos e gera o pseudocódigo e o código em Python. Avaliada em um estudo exploratório com 11 estudantes do Ensino Fundamental. Trabalho apresentado no Latin.Science, durante o 23º Latinoware. Sou um dos seis autores, todos do IFF."
+                data-en="An educational architecture that links physical blocks to digital programming: a computer vision app recognizes the blocks and generates pseudocode and Python code. Evaluated in an exploratory study with 11 elementary and middle school students. Presented at Latin.Science, during the 23rd Latinoware. I am one of its six authors, all from IFF."
               >
                 Arquitetura educacional que liga blocos físicos à programação
                 digital: um aplicativo de visão computacional reconhece os
                 blocos e gera o pseudocódigo e o código em Python. Avaliada em
                 um estudo exploratório com 11 estudantes do Ensino Fundamental.
                 Trabalho apresentado no Latin.Science, durante o 23º Latinoware.
+                Sou um dos seis autores, todos do IFF.
               </p>
               <svg
                 class="plot"
@@ -1448,9 +1556,10 @@
                 <ul>
                   <li>
                     <span
-                      data-pt="Medalha de prata na OBA"
+                      data-pt="Medalha de prata na OBA (Olimpíada Brasileira de Astronomia e Astronáutica)"
                       data-en="Silver medal, OBA (Brazilian Astronomy and Astronautics Olympiad)"
-                      >Medalha de prata na OBA</span
+                      >Medalha de prata na OBA (Olimpíada Brasileira de
+                      Astronomia e Astronáutica)</span
                     ><span
                       class="when"
                       data-pt="2024 e 2025"
@@ -1469,9 +1578,10 @@
                   </li>
                   <li>
                     <span
-                      data-pt="Medalha de bronze regional (RJ) na OBMEP"
+                      data-pt="Medalha de bronze regional (RJ) na OBMEP (Olimpíada Brasileira de Matemática das Escolas Públicas)"
                       data-en="Regional bronze medal (Rio de Janeiro), OBMEP (Brazilian Public Schools Mathematics Olympiad)"
-                      >Medalha de bronze regional (RJ) na OBMEP</span
+                      >Medalha de bronze regional (RJ) na OBMEP (Olimpíada
+                      Brasileira de Matemática das Escolas Públicas)</span
                     ><span
                       class="when"
                       data-pt="2025 e 2026"
@@ -1493,66 +1603,7 @@
                   </li>
                 </ul>
               </div>
-              <div>
-                <h3 data-pt="Robótica" data-en="Robotics">Robótica</h3>
-                <ul>
-                  <li>
-                    <span
-                      data-pt="Aluno do Mentobótica, projeto do IFF Bom Jesus que une robótica com LEGO, física e programação e promove os campeonatos de sumô de robôs"
-                      data-en="Student in Mentobótica, an IFF Bom Jesus project that combines LEGO robotics, physics, and programming and runs the robot sumo championships"
-                      >Aluno do Mentobótica, projeto do IFF Bom Jesus que une
-                      robótica com LEGO, física e programação e promove os
-                      campeonatos de sumô de robôs</span
-                    >
-                    <a
-                      class="link more"
-                      href="https://portal1.iff.edu.br/nossos-campi/bom-jesus-do-itabapoana/noticias/mentobotica-encerra-atividades-de-2026-com-campeonato-de-robos"
-                      target="_blank"
-                      rel="noopener"
-                      data-pt="Notícia do IFF sobre o projeto"
-                      data-en="IFF news story about the project (in Portuguese)"
-                      >Notícia do IFF sobre o projeto</a
-                    >
-                  </li>
-                  <li>
-                    <span
-                      data-pt="Campeão na modalidade controlada do IV Campeonato de Sumô de Robôs, na XIII Mostra do Conhecimento do IFF Bom Jesus, com a equipe MOTORHEAD"
-                      data-en="Winner, controlled category, 4th Robot Sumo Championship, at the 13th Mostra do Conhecimento (IFF Bom Jesus), with team MOTORHEAD"
-                      >Campeão na modalidade controlada do IV Campeonato de Sumô
-                      de Robôs, na XIII Mostra do Conhecimento do IFF Bom Jesus,
-                      com a equipe MOTORHEAD</span
-                    ><span class="when" data-pt="2025" data-en="2025"
-                      >2025</span
-                    >
-                  </li>
-                  <li>
-                    <span
-                      data-pt="Vice-campeão na modalidade autônoma, com a mesma equipe"
-                      data-en="Runner-up, autonomous category, with the same team"
-                      >Vice-campeão na modalidade autônoma, com a mesma
-                      equipe</span
-                    ><span class="when" data-pt="2025" data-en="2025"
-                      >2025</span
-                    >
-                  </li>
-                </ul>
-                <figure class="snapshot">
-                  <img
-                    src="assets/sumo-2025.jpg"
-                    alt="Dois robôs frente a frente na arena de sumô"
-                    width="898"
-                    height="720"
-                    loading="lazy"
-                  />
-                  <figcaption
-                    data-pt="Nosso robô LEGO MINDSTORMS é o mais perto da câmera"
-                    data-en="Our LEGO MINDSTORMS robot is the one closest to the camera"
-                  >
-                    Nosso robô LEGO MINDSTORMS é o mais perto da câmera
-                  </figcaption>
-                </figure>
-              </div>
-              <div>
+              <div class="courses">
                 <h3
                   data-pt="Minicursos ministrados"
                   data-en="Mini-courses taught"
@@ -1569,6 +1620,16 @@
                     ><span class="when" data-pt="2025" data-en="2025"
                       >2025</span
                     >
+                    <a
+                      class="link more"
+                      href="https://portal1.iff.edu.br/nossos-campi/bom-jesus-do-itabapoana/noticias/estudante-que-conheceu-o-iff-durante-a-mostra-do-conhecimento-ingressa-na-instituicao-e-ministra-minicurso-pela-primeira-vez"
+                      target="_blank"
+                      rel="noopener"
+                      data-pt="Notícia do IFF sobre o minicurso e minha entrada no instituto"
+                      data-en="IFF news story about the mini-course and my admission (in Portuguese)"
+                      >Notícia do IFF sobre o minicurso e minha entrada no
+                      instituto</a
+                    >
                   </li>
                   <li>
                     <span
@@ -1582,13 +1643,17 @@
                   </li>
                 </ul>
                 <figure class="snapshot">
-                  <img
-                    src="assets/pandas-2025.jpg"
-                    alt="Davi digitando em um notebook, com a camisa do IFF"
-                    width="372"
-                    height="447"
-                    loading="lazy"
-                  />
+                  <picture
+                    ><source srcset="assets/pandas-2025.jxl" type="image/jxl" />
+                    <img
+                      src="assets/pandas-2025.jpg"
+                      alt="Davi digitando em um notebook, com a camisa do IFF"
+                      data-alt-pt="Davi digitando em um notebook, com a camisa do IFF"
+                      data-alt-en="Davi typing on a laptop, wearing the IFF shirt"
+                      width="372"
+                      height="447"
+                      loading="lazy"
+                  /></picture>
                   <figcaption
                     data-pt="Ministrando o minicurso de Pandas, em 2025"
                     data-en="Teaching the Pandas mini-course in 2025"
@@ -1597,74 +1662,119 @@
                   </figcaption>
                 </figure>
               </div>
-            </div>
-            <div class="robot">
-              <div class="robot-text">
-                <h3 data-pt="Nosso robô em 3D" data-en="Our robot in 3D">
-                  Nosso robô em 3D
-                </h3>
-                <p
-                  data-pt="Modelo simplificado do robô da equipe MOTORHEAD, feito a partir de fotos. Ele anda sozinho pela arena. Arraste para girar: ele para um pouco e depois volta a andar."
-                  data-en="A simplified model of team MOTORHEAD&#x27;s robot, made from photos. It drives around the arena on its own. Drag to rotate it: it stops for a moment, then drives on."
-                >
-                  Modelo simplificado do robô da equipe MOTORHEAD, feito a
-                  partir de fotos. Ele anda sozinho pela arena. Arraste para
-                  girar: ele para um pouco e depois volta a andar.
-                </p>
-              </div>
-              <div class="robot-stage">
-                <div
-                  class="stage"
-                  tabindex="0"
-                  role="group"
-                  aria-labelledby="stageLabel"
-                >
-                  <span
-                    id="stageLabel"
-                    class="visually-hidden"
-                    data-pt="Modelo 3D do robô: use as setas do teclado para girar"
-                    data-en="3D model of the robot: use the arrow keys to rotate it"
-                    >Modelo 3D do robô: use as setas do teclado para girar</span
-                  >
-                  <canvas aria-hidden="true"></canvas>
+              <div class="robot">
+                <div class="robot-text">
+                  <h3 data-pt="Robótica" data-en="Robotics">Robótica</h3>
+                  <ul>
+                    <li>
+                      <span
+                        data-pt="Aluno do Mentobótica, projeto do IFF Bom Jesus que une robótica com LEGO, física e programação e promove os campeonatos de sumô de robôs"
+                        data-en="Student in Mentobótica, an IFF Bom Jesus project that combines LEGO robotics, physics, and programming and runs the robot sumo championships"
+                        >Aluno do Mentobótica, projeto do IFF Bom Jesus que une
+                        robótica com LEGO, física e programação e promove os
+                        campeonatos de sumô de robôs</span
+                      >
+                      <a
+                        class="link more"
+                        href="https://portal1.iff.edu.br/nossos-campi/bom-jesus-do-itabapoana/noticias/mentobotica-encerra-atividades-de-2026-com-campeonato-de-robos"
+                        target="_blank"
+                        rel="noopener"
+                        data-pt="Notícia do IFF sobre o projeto"
+                        data-en="IFF news story about the project (in Portuguese)"
+                        >Notícia do IFF sobre o projeto</a
+                      >
+                    </li>
+                    <li>
+                      <span
+                        data-pt="Campeão na modalidade controlada do IV Campeonato de Sumô de Robôs, na XIII Mostra do Conhecimento do IFF Bom Jesus, com a equipe MOTORHEAD"
+                        data-en="Winner, controlled category, 4th Robot Sumo Championship, at the 13th Mostra do Conhecimento (IFF Bom Jesus), with team MOTORHEAD"
+                        >Campeão na modalidade controlada do IV Campeonato de
+                        Sumô de Robôs, na XIII Mostra do Conhecimento do IFF Bom
+                        Jesus, com a equipe MOTORHEAD</span
+                      ><span class="when" data-pt="2025" data-en="2025"
+                        >2025</span
+                      >
+                    </li>
+                    <li>
+                      <span
+                        data-pt="Vice-campeão na modalidade autônoma, com a mesma equipe"
+                        data-en="Runner-up, autonomous category, with the same team"
+                        >Vice-campeão na modalidade autônoma, com a mesma
+                        equipe</span
+                      ><span class="when" data-pt="2025" data-en="2025"
+                        >2025</span
+                      >
+                    </li>
+                  </ul>
                 </div>
-                <button
-                  class="button power"
-                  type="button"
-                  disabled
-                  data-pt="Ligar o robô"
-                  data-en="Start the robot"
-                >
-                  Ligar o robô
-                </button>
+                <figure class="robot-stage">
+                  <div
+                    class="stage"
+                    tabindex="0"
+                    role="group"
+                    aria-labelledby="stageLabel"
+                  >
+                    <span
+                      id="stageLabel"
+                      class="visually-hidden"
+                      data-pt="Nosso robô em 3D andando pela arena: use as setas do teclado para girar"
+                      data-en="Our robot in 3D driving around the arena: use the arrow keys to rotate it"
+                      >Nosso robô em 3D andando pela arena</span
+                    >
+                    <canvas aria-hidden="true"></canvas>
+                  </div>
+                  <figcaption
+                    data-pt="Nosso robô em 3D: arraste para girar"
+                    data-en="Our robot in 3D: drag to rotate it"
+                  >
+                    Nosso robô em 3D: arraste para girar
+                  </figcaption>
+                </figure>
+                <div class="robot-photos">
+                  <figure class="snapshot">
+                    <picture
+                      ><source
+                        srcset="assets/robot-2025.jxl"
+                        type="image/jxl" />
+                      <img
+                        src="assets/robot-2025.jpg"
+                        alt="Robô de LEGO visto de frente, com rampa azul, abas brancas e sensor no alto"
+                        data-alt-pt="Robô de LEGO visto de frente, com rampa azul, abas brancas e sensor no alto"
+                        data-alt-en="LEGO robot seen from the front, with a teal ramp, white flaps and a sensor on top"
+                        width="900"
+                        height="882"
+                        loading="lazy"
+                    /></picture>
+                    <figcaption
+                      data-pt="Nosso robô LEGO MINDSTORMS"
+                      data-en="Our LEGO MINDSTORMS robot"
+                    >
+                      Nosso robô LEGO MINDSTORMS
+                    </figcaption>
+                  </figure>
+                  <figure class="snapshot">
+                    <picture
+                      ><source
+                        srcset="assets/motorhead-2025.jxl"
+                        type="image/jxl" />
+                      <img
+                        src="assets/motorhead-2025.jpg"
+                        alt="Davi sorrindo com o robô de LEGO na mão"
+                        data-alt-pt="Davi sorrindo com o robô de LEGO na mão"
+                        data-alt-en="Davi smiling with the LEGO robot in his hand"
+                        width="570"
+                        height="660"
+                        loading="lazy"
+                    /></picture>
+                    <figcaption
+                      data-pt="Eu com o robô da MOTORHEAD"
+                      data-en="Me with the MOTORHEAD robot"
+                    >
+                      Eu com o robô da MOTORHEAD
+                    </figcaption>
+                  </figure>
+                </div>
               </div>
-              <figure class="snapshot">
-                <img
-                  src="assets/motorhead-2025.jpg"
-                  alt="Davi sorrindo com o robô de LEGO na mão"
-                  width="570"
-                  height="660"
-                  loading="lazy"
-                />
-                <figcaption
-                  data-pt="Eu com o robô da MOTORHEAD"
-                  data-en="Me with the MOTORHEAD robot"
-                >
-                  Eu com o robô da MOTORHEAD
-                </figcaption>
-              </figure>
-            </div>
-            <div class="links">
-              <a
-                class="link"
-                href="https://portal1.iff.edu.br/nossos-campi/bom-jesus-do-itabapoana/noticias/estudante-que-conheceu-o-iff-durante-a-mostra-do-conhecimento-ingressa-na-instituicao-e-ministra-minicurso-pela-primeira-vez"
-                target="_blank"
-                rel="noopener"
-                data-pt="Ler a notícia do IFF sobre minha participação na Mostra de 2025"
-                data-en="Read the IFF news story about my part in the 2025 Mostra (in Portuguese)"
-                >Ler a notícia do IFF sobre minha participação na Mostra de
-                2025</a
-              >
             </div>
           </div>
         </section>
@@ -1677,25 +1787,43 @@
               >
             </h2>
             <div class="about-grid">
-              <p
-                class="about-text"
-                data-pt="Sou estudante do 3º ano do Curso Técnico em Informática Integrado ao Ensino Médio no IFF Bom Jesus, onde ingressei em 2025, aprovado em primeiro lugar. Meu foco é desenvolvimento full stack e tenho inglês nível B2. Sou católico e deficiente visual."
-                data-en="I am a third-year student in a technical high school program in Information Technology at IFF Bom Jesus, which I entered in 2025, ranked first in admissions. My focus is full-stack development, and I speak English at B2 level. I am Catholic and visually impaired."
-              >
-                Sou estudante do 3º ano do Curso Técnico em Informática
-                Integrado ao Ensino Médio no IFF Bom Jesus, onde ingressei em
-                2025, aprovado em primeiro lugar. Meu foco é desenvolvimento
-                full stack e tenho inglês nível B2. Sou católico e deficiente
-                visual.
-              </p>
+              <div class="about-text">
+                <p
+                  data-pt="Estou no 3º ano do Curso Técnico em Informática Integrado ao Ensino Médio do Instituto Federal Fluminense (IFF), campus Bom Jesus do Itabapoana, no estado do Rio. Entrei em 2025, em primeiro lugar na seleção."
+                  data-en="I am in the third year of a technical high school program in Information Technology at Instituto Federal Fluminense (IFF), a federal institute in Bom Jesus do Itabapoana, Rio de Janeiro state, Brazil. I joined in 2025, ranked first in admissions."
+                >
+                  Estou no 3º ano do Curso Técnico em Informática Integrado ao
+                  Ensino Médio do Instituto Federal Fluminense (IFF), campus Bom
+                  Jesus do Itabapoana, no estado do Rio. Entrei em 2025, em
+                  primeiro lugar na seleção.
+                </p>
+                <p
+                  data-pt="Meu foco é desenvolvimento full stack, com Python e JavaScript. Já dei dois minicursos e sou coautor de dois artigos."
+                  data-en="My focus is full-stack development with Python and JavaScript. I have taught two mini-courses and co-authored two published articles."
+                >
+                  Meu foco é desenvolvimento full stack, com Python e
+                  JavaScript. Já dei dois minicursos e sou coautor de dois
+                  artigos.
+                </p>
+                <p
+                  data-pt="Meu inglês é nível B2. Sou católico e deficiente visual."
+                  data-en="My English is at B2 level. I am Catholic and visually impaired."
+                >
+                  Meu inglês é nível B2. Sou católico e deficiente visual.
+                </p>
+              </div>
               <figure class="snapshot tall">
-                <img
-                  src="assets/davi-2026.jpg"
-                  alt="Davi de pé, sorrindo, em um pátio com guarda-chuvas coloridos no teto"
-                  width="800"
-                  height="1000"
-                  loading="lazy"
-                />
+                <picture
+                  ><source srcset="assets/davi-2026.jxl" type="image/jxl" />
+                  <img
+                    src="assets/davi-2026.jpg"
+                    alt="Davi de pé, sorrindo, em um pátio com guarda-chuvas coloridos no teto"
+                    data-alt-pt="Davi de pé, sorrindo, em um pátio com guarda-chuvas coloridos no teto"
+                    data-alt-en="Davi standing and smiling in a courtyard with colorful umbrellas overhead"
+                    width="800"
+                    height="1000"
+                    loading="lazy"
+                /></picture>
               </figure>
             </div>
           </div>
@@ -1711,6 +1839,14 @@
                 >Tecnologias e ferramentas</span
               >
             </h2>
+            <p
+              class="sec-note"
+              data-pt="Python e JavaScript são as que mais uso. As outras vieram de projetos e estudos."
+              data-en="Python and JavaScript are the ones I use the most. The others came from projects and study."
+            >
+              Python e JavaScript são as que mais uso. As outras vieram de
+              projetos e estudos.
+            </p>
             <div class="tech">
               <div>
                 <h3
@@ -1972,9 +2108,9 @@
               <h2 class="sec-title sec-sub" data-ink>
                 <span
                   class="hl"
-                  data-pt="Quero aprender futuramente"
-                  data-en="Future learning goals"
-                  >Quero aprender futuramente</span
+                  data-pt="O que quero aprender"
+                  data-en="What I want to learn next"
+                  >O que quero aprender</span
                 >
               </h2>
               <div class="todo">
@@ -2029,23 +2165,24 @@
               >Entre em contato</span
             >
           </h2>
+          <p
+            class="sec-note"
+            data-pt="Quer falar de um projeto, fazer um convite ou tirar uma dúvida? Me escreva."
+            data-en="Want to talk about a project, invite me to something, or ask a question? Write to me."
+          >
+            Quer falar de um projeto, fazer um convite ou tirar uma dúvida? Me
+            escreva.
+          </p>
           <a class="mail" href="mailto:davifurtado.r@gmail.com"
             >davifurtado.r@gmail.com</a
           >
-          <br />
           <a
             class="gh"
             href="https://github.com/davi-furtado"
             target="_blank"
             rel="noopener"
           >
-            <img
-              src="assets/icons/github.svg"
-              alt=""
-              width="36"
-              height="36"
-              aria-hidden="true"
-            />
+            <img src="assets/icons/github.svg" alt="" width="36" height="36" />
             <span>github.com/davi-furtado</span>
           </a>
         </div>
