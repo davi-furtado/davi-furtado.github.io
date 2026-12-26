@@ -65,6 +65,7 @@ async function start() {
 
   scene.add(buildArena(THREE))
   const { robot, wheels } = await loadRobot(THREE, search)
+  const assembly = prepareAssembly(THREE, robot)
   scene.add(robot)
 
   // as rampas têm tamanhos diferentes: o meio do corpo não é o eixo das rodas
@@ -162,9 +163,11 @@ async function start() {
   let held = false
   let speed = 0
   let timer = 0
-  const REST = 4000
+  const REST = 3000
   const EASE = 0.35
-  const moving = () => !still.matches && seen && !held
+  const moving = () => !still.matches && seen && !held && assembly.done()
+  // só na primeira vez que o robô aparece; sem animação, já vem montado
+  if (still.matches) assembly.finish()
 
   // o visitante mexeu: o robô freia e espera
   function hold() {
@@ -191,6 +194,8 @@ async function start() {
   function draw(now) {
     frame = 0
     const seconds = before ? Math.min(0.05, (now - before) / 1000) : 0
+    if (still.matches) assembly.finish()
+    else if (seen && before) assembly.advance((now - before) / 1000)
     before = now
     const goal = moving() ? 1 : 0
     const change = seconds / EASE
@@ -198,7 +203,8 @@ async function start() {
     advance(seconds * speed)
     placeCamera()
     renderer.render(scene, camera)
-    if (visible && (goal || speed)) request()
+    const building = seen && !assembly.done()
+    if (visible && (goal || speed || building)) request()
     else before = 0
   }
 
@@ -306,6 +312,8 @@ async function loadRobot(THREE, search) {
     part.receiveShadow = true
     // o modelo é só casca, sem o lado de dentro: a sombra sai da face de fora
     part.material.shadowSide = THREE.FrontSide
+    // e, solta no ar durante a montagem, a peça não pode parecer furada
+    part.material.side = THREE.DoubleSide
   })
   // girando para a esquerda, a roda do lado +Z (direita) anda mais
   const wheels = [
@@ -313,4 +321,104 @@ async function loadRobot(THREE, search) {
     { mesh: robot.getObjectByName('rodaE'), side: -1 }
   ]
   return { robot, wheels }
+}
+
+/* ---------- montagem ---------- */
+
+const BUILD = 2 // segundos até a última peça encaixar
+const FLIGHT = 0.5 // tempo de voo de cada peça
+
+// Cada vértice do modelo traz o número da sua peça, na ordem de montagem: corpo
+// de baixo para cima, cabos, adesivo e rodas. A placa de vídeo desloca as peças,
+// então o modelo continua com poucas chamadas de desenho.
+function prepareAssembly(THREE, robot) {
+  const clock = { value: 0 }
+  const meshes = []
+  robot.updateMatrixWorld(true)
+  robot.traverse((part) => part.isMesh && meshes.push(part))
+
+  // caixa de cada peça, para ela crescer a partir do próprio centro
+  const boxes = []
+  const point = new THREE.Vector3()
+  meshes.forEach(({ geometry, matrixWorld }) => {
+    const { position, _piece: piece } = geometry.attributes
+    for (let i = 0; i < position.count; i += 1) {
+      point.fromBufferAttribute(position, i).applyMatrix4(matrixWorld)
+      const box = (boxes[piece.getX(i)] ??= new THREE.Box3())
+      box.expandByPoint(point)
+    }
+  })
+  const centers = boxes.map((box) => box.getCenter(new THREE.Vector3()))
+  const inWheel = new Set()
+  meshes
+    .filter(({ parent, name }) => /^roda/.test(name || parent.name))
+    .forEach(({ geometry }) =>
+      geometry.attributes._piece.array.forEach((n) => inWheel.add(n))
+    )
+
+  // de onde a peça vem: do alto e de fora; as rodas, pelos lados
+  const paths = centers.map(({ x, z }, number) => {
+    if (inWheel.has(number)) return new THREE.Vector3(0, 0, Math.sign(z) * 12)
+    const far = Math.hypot(x, z) || 1
+    return new THREE.Vector3((x / far) * 6, 11, (z / far) * 6)
+  })
+  const last = centers.length - 1
+
+  meshes.forEach((mesh) => {
+    // o modelo é guardado em escala reduzida: leva as medidas para ela
+    const { elements } = mesh.matrixWorld
+    const scale = elements[0]
+    const origin = new THREE.Vector3(elements[12], elements[13], elements[14])
+    const uniforms = {
+      clock,
+      centers: {
+        value: centers.map((c) => c.clone().sub(origin).divideScalar(scale))
+      },
+      paths: { value: paths.map((p) => p.clone().divideScalar(scale)) }
+    }
+    const move = (material) => {
+      material.onBeforeCompile = (shader) => {
+        Object.assign(shader.uniforms, uniforms)
+        shader.vertexShader = shader.vertexShader
+          .replace(
+            '#include <common>',
+            `#include <common>
+            attribute float _piece;
+            uniform float clock;
+            uniform vec3 centers[${centers.length}];
+            uniform vec3 paths[${centers.length}];`
+          )
+          .replace(
+            '#include <begin_vertex>',
+            `#include <begin_vertex>
+            if (clock < ${BUILD.toFixed(1)}) {
+              int number = int(_piece + 0.5);
+              float start = _piece * ${((BUILD - FLIGHT) / last).toFixed(6)};
+              float way = clamp((clock - start) / ${FLIGHT.toFixed(2)}, 0.0, 1.0);
+              float left = pow(1.0 - way, 3.0);
+              float size = smoothstep(0.0, 0.35, way);
+              transformed = centers[number]
+                + (transformed - centers[number]) * size
+                + paths[number] * left;
+            }`
+          )
+      }
+      return material
+    }
+    mesh.material = move(mesh.material.clone())
+    mesh.customDepthMaterial = move(new THREE.MeshDepthMaterial())
+    // durante o voo a peça sai da caixa que o three.js usa para descartar
+    mesh.frustumCulled = false
+  })
+
+  return {
+    advance(seconds) {
+      // num aparelho lento a montagem não salta de uma vez
+      clock.value = Math.min(BUILD, clock.value + Math.min(seconds, 0.1))
+    },
+    finish() {
+      clock.value = BUILD
+    },
+    done: () => clock.value >= BUILD
+  }
 }
