@@ -5,5 +5,5 @@
   "semi": false,
   "trailingComma": "none",
   "arrowParens": "always",
-  "endOfLine": "crlf"
+  "endOfLine": "lf"
 }
