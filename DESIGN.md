@@ -157,7 +157,7 @@ A folha escura é o padrão; a clara (paleta acima) é escolhida pelo botão no 
 
 ## Layout
 
-Uma folha única com uma coluna de conteúdo de até 1180px e uma margem esquerda de 56px (30px no celular) onde corre a linha de tinta. As seções ficam sobre a quadrícula sem caixas. Os projetos usam uma grade de 12 colunas separados por 56px: os seis primeiros vão de dois em dois, com foto ou notebook da mesma altura, e os demais de três em três; em telas até 960px passam a 2 colunas e até 620px a 1. As quebras do CSS são escritas em `em` (960px = 60em), para quem aumenta a letra no navegador receber o arranjo de tela menor. O espaço vertical entre seções é clamp(44px, 6vw, 72px), sempre maior acima do título que abaixo. A abertura é compacta (até 520px) para que o primeiro projeto já apareça na primeira tela; no celular a foto fica ao lado da saudação.
+Uma folha única com uma coluna de conteúdo de até 1180px e uma margem esquerda de 56px (30px no celular) onde corre a linha de tinta. As seções ficam sobre a quadrícula sem caixas. Os projetos usam uma grade de 12 colunas separados por 56px: o Algoritmo Físico ocupa a linha inteira, os quatro seguintes vão de dois em dois e os demais de três em três; em telas até 960px passam a 2 colunas e até 620px a 1. As quebras do CSS são escritas em `em` (960px = 60em), para quem aumenta a letra no navegador receber o arranjo de tela menor. O espaço vertical entre seções é clamp(44px, 6vw, 72px), sempre maior acima do título que abaixo. A abertura é compacta (até 520px) para que o primeiro projeto já apareça na primeira tela; no celular a foto fica ao lado da saudação.
 
 ## Elevation & Depth
 
@@ -200,15 +200,15 @@ Entrada sem caixa: linha de tinta de 2px no topo, título manuscrito, descriçã
 
 ### Snapshot (sobre mim, Algoritmo Físico, robótica e minicursos)
 
-Foto em moldura branca presa por uma fita, girada -1,4°, com a legenda manuscrita dentro da moldura (dispensada em "Sobre mim"). No Algoritmo Físico, entre o título e a descrição, com a altura do notebook vizinho. Em "Sobre mim", ao lado do texto no computador e abaixo dele até 940px. Em "Minicursos", ao lado da lista (abaixo dela até 620px); em "Robótica", abaixo do texto.
+Foto em moldura branca presa por uma fita, girada -1,4°, com a legenda manuscrita dentro da moldura (dispensada em "Sobre mim"). O Algoritmo Físico, projeto principal, ocupa a largura toda, com a foto ao lado do notebook (abaixo dele até 620px). Em "Sobre mim", ao lado do texto no computador e abaixo dele até 940px. Em "Minicursos", ao lado da lista (abaixo dela até 620px); em "Robótica", abaixo do texto.
 
-### Laptop (projetos no ar)
+### Laptop (projetos)
 
 Notebook desenhado em linha de tinta de 2px e visto de frente e um pouco de cima, na largura da coluna. São duas peças em 3D no CSS: a base (`.deck`), com teclado, trackpad e espessura, e a tampa (`.lid`), que gira na dobradiça. Fechada, ela deita sobre a base e mostra a capa com o "D"; aberta, fica paralela à página, para a tela sair nítida. As teclas têm metade da força da tinta, porque quem deve chamar a atenção é a tela.
 
-Só entra em projetos no ar, entre o título e a descrição. A tampa abre e a tela acende conforme a página rola (`--open`, de 0 a 1), e já vem aberta com `prefers-reduced-motion` ou sem JavaScript. Tocar nele leva ao site, mas quem usa teclado ou leitor de tela passa direto para o botão, que faz o mesmo.
+Entra em todos os projetos, entre o título e a descrição. Projeto no ar mostra o site; projeto que é só código mostra o README na página do GitHub. A tampa abre e a tela acende conforme a página rola (`--open`, de 0 a 1), e já vem aberta com `prefers-reduced-motion` ou sem JavaScript. Tocar nele leva ao site ou ao README, mas quem usa teclado ou leitor de tela passa direto para o botão, que faz o mesmo.
 
-As telas (`assets/previews/`, 960 × 558) são capturas do projeto no ar. A tampa segue a proporção da imagem, então nada é cortado; por isso a captura termina num espaço vazio, sem partir texto nem bloco ao meio. Mostram o projeto em uso quando isso explica mais que a tela inicial (o resultado do Faltômetro, uma página da Wiki). Refaça quando o site do projeto mudar.
+As telas (`assets/previews/`, 960 × 558) são capturas do site ou do README no GitHub, em janela estreita (540 a 780px) para o texto ficar legível. A tampa segue a proporção da imagem, então nada é cortado; por isso a captura termina num espaço vazio, sem partir texto nem bloco ao meio. Mostram o projeto em uso quando isso explica mais que a tela inicial (o resultado do Faltômetro, uma página da Wiki). Refaça quando o site ou o README mudar.
 
 ### Images
 
