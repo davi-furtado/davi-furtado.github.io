@@ -10,10 +10,12 @@ O site apresenta:
 - tecnologias e ferramentas estudadas;
 - projetos desenvolvidos;
 - contato e link para o GitHub;
-- artigo publicado no SBC-EB 2026;
+- artigos publicados no Latinoware 2026 e no SBC-EB 2026;
 - conquistas em olimpíadas e robótica e minicursos ministrados;
 - modo escuro por padrão, com opção de modo claro;
 - suporte aos idiomas português e inglês;
+- prévias em notebook dos projetos que estão no ar;
+- modelo 3D do robô da equipe MOTORHEAD;
 - layout responsivo.
 
 ## Tecnologias usadas
@@ -22,10 +24,17 @@ O site apresenta:
 - CSS3
 - JavaScript
 - Bootstrap
+- three.js
 
 ## Como executar
 
-Como este é um site estático, não é necessário instalar dependências. O Bootstrap é mantido localmente em `css/bootstrap.min.css` e `js/bootstrap.bundle.min.js`. Abra o arquivo `index.html` no navegador ou inicie um servidor local na pasta do projeto:
+Com o Node.js instalado, baixe as dependências. O comando também prepara o Bootstrap e o three.js na pasta `src/`:
+
+```bash
+npm install
+```
+
+Depois, inicie um servidor local na pasta do projeto. O robô em 3D não abre com o arquivo aberto direto no navegador:
 
 ```bash
 python -m http.server
@@ -34,7 +43,7 @@ python -m http.server
 > [!TIP]
 > Caso você use o **VS Code**, é possível rodar o site localmente com a extensão **Live Server**
 
-Depois, acesse `http://localhost:8000`.
+Por fim, acesse `http://localhost:8000`.
 
 ## Publicação
 

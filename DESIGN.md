@@ -198,9 +198,21 @@ Carimbo vermelho em mono maiúscula, caixa de 2px, 4px de raio, girado -5°. Ent
 
 Entrada sem caixa: linha de tinta de 2px no topo, título manuscrito, descrição, idioma do projeto em tinta numa linha própria, anotações de tecnologia com traço vermelho de 18px como linha de chamada e botões. No hover sobe 4px.
 
-### Printed Page (artigo)
+### Snapshot (sobre mim, Algoritmo Físico, robótica e minicursos)
 
-Folha presa por um clipe cinza, reta e na largura da coluna, com o texto à esquerda e o gráfico à direita (empilhados até 960px), com carimbo "Publicado" e um gráfico de movimento em plano inclinado em linhas de tinta.
+Foto em moldura branca presa por uma fita, girada -1,4°, com a legenda manuscrita dentro da moldura (dispensada em "Sobre mim"). No Algoritmo Físico, entre o título e a descrição, na largura dos notebooks. Em "Sobre mim", ao lado do texto no computador e abaixo dele até 940px; em "Robótica" e "Minicursos", abaixo da lista.
+
+### Laptop (projetos no ar)
+
+Notebook desenhado em linha de tinta de 2px, com a tela real do projeto (`assets/previews/`, 960 × 600). Só entra em projetos no ar, entre o título e a descrição, com até 430px de largura, e leva ao site. As imagens são capturas: refaça quando o site do projeto mudar.
+
+### 3D Robot (robótica)
+
+Modelo do robô da equipe MOTORHEAD sobre a arena, sem fundo, direto na folha. Fica parado até o visitante tocar em "Ligar o robô"; arrastar ou usar as setas gira a vista. É desenhado só enquanto se move e está visível, e a biblioteca 3D só é baixada perto da seção. Sem WebGL, fica apenas a foto.
+
+### Printed Page (artigos)
+
+Folha presa por um clipe cinza, reta e na largura da coluna, com o texto à esquerda e o gráfico à direita (empilhados até 960px), com carimbo "Publicado" e um desenho em linhas de tinta sobre o tema: blocos com marcadores que viram linhas de código, ou o gráfico de movimento em plano inclinado. Uma folha por artigo, do mais recente para o mais antigo.
 
 ### Tech Tile
 
