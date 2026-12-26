@@ -198,6 +198,10 @@ Carimbo vermelho em mono maiúscula, caixa de 2px, 4px de raio, girado -5°. Ent
 
 Entrada sem caixa: linha de tinta de 2px no topo, título manuscrito, descrição, idioma do projeto em tinta numa linha própria, anotações de tecnologia com traço vermelho de 18px como linha de chamada e botões. No hover sobe 4px.
 
+### Snapshot (sobre mim)
+
+Foto em moldura branca presa por uma fita, girada -1,4°, com a legenda manuscrita dentro da moldura. Ao lado do texto no computador; abaixo dele até 940px.
+
 ### Printed Page (artigos)
 
 Folha presa por um clipe cinza, reta e na largura da coluna, com o texto à esquerda e o gráfico à direita (empilhados até 960px), com carimbo "Publicado" e um desenho em linhas de tinta sobre o tema: blocos com marcadores que viram linhas de código, ou o gráfico de movimento em plano inclinado. Uma folha por artigo, do mais recente para o mais antigo.

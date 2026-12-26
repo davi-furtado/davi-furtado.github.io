@@ -16,7 +16,7 @@ Anyone who lands on the site, from a recruiter or teacher to a layperson with no
 
 ## Product Purpose
 
-Personal portfolio of Davi Furtado, a second-year student in a technical high-school program in Information Technology (Curso Técnico em Informática Integrado ao Ensino Médio). It presents who he is, the technologies and tools he has studied, and 12 projects he built, with links to GitHub and the live sites. Success is a visitor who understands quickly who Davi is, finds at least one project worth opening, and knows how to reach him.
+Personal portfolio of Davi Furtado, a third-year student in a technical high-school program in Information Technology (Curso Técnico em Informática Integrado ao Ensino Médio). It presents who he is, the technologies and tools he has studied, and 12 projects he built, with links to GitHub and the live sites. Success is a visitor who understands quickly who Davi is, finds at least one project worth opening, and knows how to reach him.
 
 ## Positioning
 
@@ -50,6 +50,8 @@ A student portfolio that proves skill through real, running projects (each with 
 - Published article (expanded abstract, 2026-05-06, pp. 141-146), co-authored by Davi Reis Furtado at Simpósio Brasileiro de Computação na Educação Básica (SBC-EB): "Explorando o Movimento em Plano Inclinado por Meio da Robótica Educacional e do Pensamento Computacional" (EN: "Exploring Motion on an Inclined Plane Through Educational Robotics and Computational Thinking"). It describes an interdisciplinary activity of Educational Robotics, Programming and Physics with first-year students of the technical IT program. DOI 10.5753/sbceb.2026.19529, https://sol.sbc.org.br/index.php/sbceb/article/view/44403. Show it as a real credential, with the title, venue and link.
 - Technology icons in `assets/icons/`, flags in `assets/flags/`, one self-hosted font (`assets/JetBrainsMonoNL-Bold.ttf`).
 - Olympiad results, stated by the user (2026-12-24): OBA silver medals (2024, 2025) and bronze (2026); OBMEP honorable mentions (2025, 2026) and regional bronze medals for Rio de Janeiro (2025, 2026). There is no OBAFOG medal.
+- Algoritmo Físico presentations in 2026, stated by the user: XIV Mostra do Conhecimento (IFF Bom Jesus), XVIII Mostra de Extensão UENF UFF IFF e X UFRRJ, and 10º CONINF at IFF Itaperuna (#3357, "Facilitando o Aprendizado de Lógica de Programação com Blocos Físicos", 2026-12-02, https://eventos.iff.edu.br/coninf2026). Davi presented it there; the photo is `assets/coninf-2026.jpg`.
+- Stated by the user (2026-12-26): he is in the third year and is Catholic; he asked for both on the site.
 - Mini-courses taught with Gabriel Dias at IFF Bom Jesus: Pandas (XIII Mostra do Conhecimento, 2025) and FastAPI (XIV Mostra do Conhecimento, 2026).
 - Robot sumo (IV Campeonato de Sumô de Robôs, 2025): winning team in the controlled category, runner-up in the autonomous one. First place in admissions (2025). Source: https://portal1.iff.edu.br/nossos-campi/bom-jesus-do-itabapoana/noticias/estudante-que-conheceu-o-iff-durante-a-mostra-do-conhecimento-ingressa-na-instituicao-e-ministra-minicurso-pela-primeira-vez
 - No testimonials, clients, employment history or metrics exist; do not fabricate them.
