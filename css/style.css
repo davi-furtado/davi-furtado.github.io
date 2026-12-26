@@ -266,8 +266,11 @@ main a,
   width: min(1180px, 100% - 40px);
   margin-inline: auto;
   display: flex;
+  /* com a letra ampliada, os botões descem em vez de sair da tela */
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: flex-end;
-  gap: 24px;
+  gap: 0 24px;
   min-height: 62px;
 }
 
@@ -576,11 +579,6 @@ main a,
   font-weight: 700;
   color: var(--muted);
   margin: 0 0 22px;
-}
-
-.hero .stamp {
-  font-size: 0.82rem;
-  margin: 0 0 26px 6px;
 }
 
 .lead {
@@ -1263,11 +1261,6 @@ main a,
   fill: var(--red);
 }
 
-.plot .tick {
-  stroke: var(--muted);
-  stroke-width: 1.5;
-}
-
 .plot text {
   font-family: var(--mono);
   font-size: 13px;
@@ -1393,11 +1386,17 @@ main a,
 }
 
 .robot-photos {
+  --gap: clamp(18px, 5vw, 56px);
   grid-column: 1 / -1;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: flex-start;
-  gap: clamp(18px, 5vw, 56px);
+  gap: 0 var(--gap);
+}
+
+.robot-photos .snapshot {
+  flex: 0 1 min(340px, 50% - var(--gap) / 2 - 1px);
 }
 
 /* sem JavaScript ou sem 3D no navegador ficam o texto e as fotos */
@@ -1412,7 +1411,7 @@ html:not(.js) .robot-stage,
 
 /* em duas colunas largas, a foto tem a altura do notebook ao lado: os textos
    das duas entradas começam na mesma linha */
-@media (min-width: 1000px) {
+@media (min-width: 62.5em) {
   .entry .snapshot {
     display: flex;
     flex-direction: column;
@@ -1573,7 +1572,7 @@ html:not(.js) .robot-stage,
 
 .todo {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
   gap: 36px;
 }
 
@@ -1646,26 +1645,21 @@ html:not(.js) .robot-stage,
   font-size: 1.1rem;
 }
 
-.foot {
-  margin-top: 56px;
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  color: var(--muted);
-}
+/* ---------- telas pequenas ----------
+   larguras em em: quem aumenta a letra no navegador recebe o arranjo de
+   tela menor, em vez de texto espremido */
 
-/* ---------- telas pequenas ---------- */
-
-@media (max-width: 1000px) {
+@media (max-width: 68.75em) {
   .tab {
     padding: 9px 11px 8px;
     font-size: 0.9rem;
   }
   .tabs-inner {
-    gap: 12px;
+    gap: 0 12px;
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   .tech {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1696,7 +1690,7 @@ html:not(.js) .robot-stage,
   }
 }
 
-@media (max-width: 940px) {
+@media (max-width: 58.75em) {
   .menu-btn {
     display: inline-flex;
     align-items: center;
@@ -1790,14 +1784,14 @@ html:not(.js) .robot-stage,
 }
 
 /* celular deitado: o menu cabe em duas colunas */
-@media (max-width: 940px) and (max-height: 480px) {
+@media (max-width: 58.75em) and (max-height: 480px) {
   .tab-list {
     grid-template-columns: 1fr 1fr;
   }
 }
 
 /* sem espaço para o rótulo ao lado do ícone; o nome continua para leitores de tela */
-@media (max-width: 384px) {
+@media (max-width: 24em) {
   .menu-label {
     position: absolute;
     width: 1px;
@@ -1814,14 +1808,14 @@ html:not(.js) .robot-stage,
 
 /* no tablet os links do PyleTree ocupam duas linhas: o cartão ao lado
    reserva a mesma altura, para os botões continuarem alinhados */
-@media (min-width: 621px) and (max-width: 830px) {
+@media (min-width: 38.8125em) and (max-width: 51.875em) {
   .entry.wide:nth-child(-n + 2) .links {
     align-content: flex-start;
     min-height: 99px;
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .about-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1831,7 +1825,7 @@ html:not(.js) .robot-stage,
   }
 }
 
-@media (max-width: 620px) {
+@media (max-width: 38.75em) {
   .courses {
     display: block;
   }
@@ -1935,7 +1929,7 @@ html:not(.js) .robot-stage,
   }
 }
 
-@media (max-width: 359px) {
+@media (max-width: 22.4375em) {
   .circled {
     padding-inline: 31px 20px;
     font-size: 1.05rem;

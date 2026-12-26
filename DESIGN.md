@@ -157,7 +157,7 @@ A folha escura é o padrão; a clara (paleta acima) é escolhida pelo botão no 
 
 ## Layout
 
-Uma folha única com uma coluna de conteúdo de até 1180px e uma margem esquerda de 56px (30px no celular) onde corre a linha de tinta. As seções ficam sobre a quadrícula sem caixas. Os projetos usam uma grade de 12 colunas separados por 56px: os seis primeiros vão de dois em dois, com foto ou notebook da mesma altura, e os demais de três em três; em telas até 960px passam a 2 colunas e até 620px a 1. O espaço vertical entre seções é clamp(44px, 6vw, 72px), sempre maior acima do título que abaixo. A abertura é compacta (até 520px) para que o primeiro projeto já apareça na primeira tela; no celular a foto fica ao lado da saudação.
+Uma folha única com uma coluna de conteúdo de até 1180px e uma margem esquerda de 56px (30px no celular) onde corre a linha de tinta. As seções ficam sobre a quadrícula sem caixas. Os projetos usam uma grade de 12 colunas separados por 56px: os seis primeiros vão de dois em dois, com foto ou notebook da mesma altura, e os demais de três em três; em telas até 960px passam a 2 colunas e até 620px a 1. As quebras do CSS são escritas em `em` (960px = 60em), para quem aumenta a letra no navegador receber o arranjo de tela menor. O espaço vertical entre seções é clamp(44px, 6vw, 72px), sempre maior acima do título que abaixo. A abertura é compacta (até 520px) para que o primeiro projeto já apareça na primeira tela; no celular a foto fica ao lado da saudação.
 
 ## Elevation & Depth
 

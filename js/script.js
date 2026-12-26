@@ -235,8 +235,9 @@ function buildInk() {
   const left = sheetBox.left + window.scrollX
   const wrap = document.querySelector('.wrap')
   const gutterX = wrap.getBoundingClientRect().left + window.scrollX - left + 14
-  const wide = window.innerWidth > 620
-  const amp = wide ? 16 : 4
+  // mesma largura em que o CSS estreita a margem da folha
+  const narrow = window.matchMedia('(max-width: 38.75em)').matches
+  const amp = narrow ? 4 : 16
 
   // o balanço depende só da altura: a linha fica suave com qualquer espaçamento
   const inkX = (y) => gutterX + amp * Math.sin(y / 260)
