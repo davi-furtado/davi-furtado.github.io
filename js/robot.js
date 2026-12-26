@@ -6,6 +6,9 @@ const stage = box?.querySelector('.stage')
 const canvas = stage?.querySelector('canvas')
 const power = box?.querySelector('.power')
 
+// raio da arena, com a borda
+const EDGE = 27.4
+
 if (canvas) {
   // a biblioteca 3D só é baixada quando o robô está perto de aparecer
   const near = new IntersectionObserver(
@@ -46,10 +49,10 @@ async function start() {
   sun.shadow.bias = -0.0006
   sun.shadow.normalBias = 0.06
   Object.assign(sun.shadow.camera, {
-    left: -30,
-    right: 30,
-    top: 30,
-    bottom: -30,
+    left: -34,
+    right: 34,
+    top: 34,
+    bottom: -34,
     far: 110
   })
   scene.add(sun)
@@ -58,43 +61,62 @@ async function start() {
   const { robot, wheels } = buildRobot(THREE)
   scene.add(robot)
 
+  // as rampas têm tamanhos diferentes: o meio do corpo não é o eixo das rodas
+  const body = new THREE.Box3().setFromObject(robot)
+  const view = { yaw: 0.72, pitch: 0.6 }
+  // um pouco para o lado da câmera: a altura do robô o faz parecer mais atrás
+  const NUDGE = 6
+  const middle = -(body.min.x + body.max.x) / 2
+  const home = {
+    x: middle + NUDGE * Math.cos(view.yaw),
+    z: NUDGE * Math.sin(view.yaw),
+    angle: 0
+  }
+
   /* ---------- câmera ---------- */
 
   const camera = new THREE.PerspectiveCamera(26, 1, 1, 400)
-  const view = { yaw: 0.72, pitch: 0.42 }
-  const target = new THREE.Vector3(0, 2.6, 0)
 
   function placeCamera() {
-    const distance = 82 * Math.max(1, 1.6 / camera.aspect)
-    camera.position.set(
-      target.x + distance * Math.cos(view.pitch) * Math.cos(view.yaw),
-      target.y + distance * Math.sin(view.pitch),
-      target.z + distance * Math.cos(view.pitch) * Math.sin(view.yaw)
+    // distância em que a arena inteira cabe na altura e na largura do quadro
+    const radius = EDGE * 1.05
+    const slope = Math.tan((camera.fov * Math.PI) / 360)
+    const up = Math.sin(view.pitch)
+    const along = Math.cos(view.pitch)
+    const distance = Math.max(
+      radius * (up / slope + along),
+      radius * Math.hypot(1 / (slope * camera.aspect), along)
     )
-    camera.lookAt(target)
+    camera.position.set(
+      distance * along * Math.cos(view.yaw),
+      distance * up,
+      distance * along * Math.sin(view.yaw)
+    )
+    camera.lookAt(0, 0, 0)
   }
 
   /* ---------- percurso ---------- */
 
-  // cada passo: duração, distância e giro. Começa e termina no centro
+  // cada passo: duração, distância e giro. Começa e termina parado no centro
   const R = 7
   const HALF = Math.PI / 2
+  // a volta é em torno do meio da arena, então a ida e o retorno são maiores
+  const REACH = R + home.x - middle
   const route = [
-    { time: 1.1, move: -R, turn: 0 },
+    { time: 1, move: 0, turn: 0 },
+    { time: 1.7, move: -REACH, turn: 0 },
     { time: 1.7, move: 2 * R, turn: 0 },
     { time: 0.8, move: 0, turn: HALF },
     { time: 2.6, move: Math.PI * R, turn: Math.PI },
     { time: 0.8, move: 0, turn: HALF },
-    { time: 1.1, move: R, turn: 0 },
-    { time: 0.5, move: 0, turn: 0 }
+    { time: 1.7, move: REACH, turn: 0 }
   ]
   const TRACK = 7.6
   const WHEEL = 3.5
   const smooth = (x) => x * x * (3 - 2 * x)
-  const pose = { x: 0, z: 0, angle: 0 }
+  const pose = { ...home }
   let step = 0
   let progress = 0
-  let running = false
 
   function advance(seconds) {
     let left = seconds
@@ -105,9 +127,9 @@ async function start() {
       const share = smooth(next) - smooth(progress)
       const go = move * share
       const spin = turn * share
-      const middle = pose.angle + spin / 2
-      pose.x += go * Math.cos(middle)
-      pose.z -= go * Math.sin(middle)
+      const heading = pose.angle + spin / 2
+      pose.x += go * Math.cos(heading)
+      pose.z -= go * Math.sin(heading)
       pose.angle += spin
       // cada roda gira conforme o caminho que percorre no chão
       wheels.forEach(({ mesh, side }) => {
@@ -119,11 +141,39 @@ async function start() {
         progress = 0
         step = (step + 1) % route.length
         // volta exata ao ponto de partida: o erro de conta não se acumula
-        if (step === 0) Object.assign(pose, { x: 0, z: 0, angle: 0 })
+        if (step === 0) Object.assign(pose, home)
       }
     }
     robot.position.set(pose.x, 0, pose.z)
     robot.rotation.y = pose.angle
+  }
+
+  /* ---------- liga e desliga ---------- */
+
+  // anda sozinho, menos para quem pede menos movimento no aparelho
+  let on = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  let seen = false
+  let held = false
+  let speed = 0
+  let timer = 0
+  const REST = 4000
+  const EASE = 0.35
+  const moving = () => on && seen && !held
+
+  // o visitante mexeu: o robô freia e espera
+  function hold() {
+    clearTimeout(timer)
+    held = true
+    request()
+  }
+
+  // volta a andar depois de um tempo sem ninguém mexer
+  function release(wait = REST) {
+    clearTimeout(timer)
+    timer = setTimeout(() => {
+      held = false
+      request()
+    }, wait)
   }
 
   /* ---------- desenho sob demanda ---------- */
@@ -136,10 +186,14 @@ async function start() {
     frame = 0
     const seconds = before ? Math.min(0.05, (now - before) / 1000) : 0
     before = now
-    if (running) advance(seconds)
+    const goal = moving() ? 1 : 0
+    const change = seconds / EASE
+    speed += Math.min(change, Math.max(-change, goal - speed))
+    advance(seconds * speed)
     placeCamera()
     renderer.render(scene, camera)
-    if (visible && running) request()
+    if (speed === goal) label()
+    if (visible && (goal || speed)) request()
     else before = 0
   }
 
@@ -156,23 +210,33 @@ async function start() {
     request()
   }).observe(stage)
 
-  new IntersectionObserver((entries) => {
-    visible = entries[entries.length - 1].isIntersecting
-    if (visible) request()
-  }).observe(stage)
+  new IntersectionObserver(
+    (entries) => {
+      const { isIntersecting, intersectionRatio } = entries[entries.length - 1]
+      visible = isIntersecting
+      // só começa quando dá para ver o robô parado no centro
+      if (intersectionRatio >= 0.5) seen = true
+      if (visible) request()
+    },
+    { threshold: [0, 0.5] }
+  ).observe(stage)
 
   /* ---------- controles ---------- */
 
   function label() {
-    power.dataset.pt = running ? 'Parar o robô' : 'Ligar o robô'
-    power.dataset.en = running ? 'Stop the robot' : 'Start the robot'
+    const active = moving()
+    power.dataset.pt = active ? 'Parar o robô' : 'Ligar o robô'
+    power.dataset.en = active ? 'Stop the robot' : 'Start the robot'
     power.textContent = document.documentElement.lang.startsWith('pt')
       ? power.dataset.pt
       : power.dataset.en
   }
 
   power.addEventListener('click', () => {
-    running = !running
+    on = !moving()
+    seen = true
+    held = false
+    clearTimeout(timer)
     label()
     request()
   })
@@ -188,17 +252,22 @@ async function start() {
     if (event.button) return
     last = { x: event.clientX, y: event.clientY }
     stage.setPointerCapture(event.pointerId)
+    hold()
   })
   stage.addEventListener('pointermove', (event) => {
     if (!last) return
     turnView((event.clientX - last.x) * 0.01, (event.clientY - last.y) * 0.006)
     last = { x: event.clientX, y: event.clientY }
   })
-  ;['pointerup', 'pointercancel'].forEach((name) =>
-    stage.addEventListener(name, () => {
-      last = null
-    })
-  )
+  stage.addEventListener('pointerup', () => {
+    if (last) release()
+    last = null
+  })
+  stage.addEventListener('pointercancel', () => {
+    // no celular, o toque virou rolagem da página: não conta como interação
+    if (last) release(0)
+    last = null
+  })
   stage.addEventListener('keydown', (event) => {
     const turn = {
       ArrowLeft: [-0.2, 0],
@@ -208,6 +277,8 @@ async function start() {
     }[event.key]
     if (!turn) return
     event.preventDefault()
+    hold()
+    release()
     turnView(...turn)
   })
 
@@ -226,8 +297,8 @@ function buildArena(THREE) {
     mesh.receiveShadow = true
     arena.add(mesh)
   }
-  part(23.4, 1, -0.54, '#24272d')
-  part(22, 1, -0.5, '#a9b5b4')
+  part(EDGE, 1, -0.54, '#24272d')
+  part(EDGE - 1.4, 1, -0.5, '#a9b5b4')
   return arena
 }
 

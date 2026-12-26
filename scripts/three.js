@@ -1,5 +1,6 @@
 // Só as partes do three.js usadas em js/robot.js; o resto fica fora do arquivo final
 export {
+  Box3,
   CanvasTexture,
   CatmullRomCurve3,
   CylinderGeometry,

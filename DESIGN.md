@@ -212,7 +212,7 @@ O ícone é o "D" de Kalam em tinta com o sublinhado vermelho, sobre a folha esc
 
 ### 3D Robot (robótica)
 
-Modelo do robô da equipe MOTORHEAD sobre a arena, sem fundo, direto na folha. Fica parado até o visitante tocar em "Ligar o robô"; arrastar ou usar as setas gira a vista. É desenhado só enquanto se move e está visível, e a biblioteca 3D só é baixada perto da seção. Sem WebGL, fica apenas a foto.
+Modelo do robô da equipe MOTORHEAD sobre a arena, sem fundo, direto na folha. Começa parado no centro e anda sozinho. Arrastar ou usar as setas gira a vista e faz o robô frear; ele volta a andar 4 segundos depois da última interação. O botão "Parar o robô" para até ser ligado de novo. Com `prefers-reduced-motion`, só anda se o visitante ligar. É desenhado só enquanto se move e está visível, e a biblioteca 3D só é baixada perto da seção. Sem WebGL, fica apenas a foto.
 
 ### Printed Page (artigos)
 
