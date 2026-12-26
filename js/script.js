@@ -36,7 +36,9 @@ function setLanguage(value) {
     )
   })
   document.title =
-    value === 'pt' ? 'Davi Furtado | Portfólio' : 'Davi Furtado | Portfolio'
+    value === 'pt'
+      ? 'Davi Furtado | Portfólio de desenvolvimento full stack'
+      : 'Davi Furtado | Full-stack development portfolio'
   try {
     localStorage.setItem('portfolio-language', value)
   } catch {

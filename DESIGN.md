@@ -206,6 +206,10 @@ Foto em moldura branca presa por uma fita, girada -1,4°, com a legenda manuscri
 
 Notebook desenhado em linha de tinta de 2px, com a tela real do projeto (`assets/previews/`, 960 × 600). Só entra em projetos no ar, entre o título e a descrição, com até 430px de largura, e leva ao site. As imagens são capturas: refaça quando o site do projeto mudar.
 
+### Icons and share image
+
+O ícone é o "D" de Kalam em tinta com o sublinhado vermelho, sobre a folha escura; em 16 e 32px fica só a letra. No iOS e no Android entra a quadrícula. A imagem de compartilhamento (`assets/og.jpg`, 1200 × 630) repete a abertura do site: nome, sublinhado, foto colada e linha de tinta.
+
 ### 3D Robot (robótica)
 
 Modelo do robô da equipe MOTORHEAD sobre a arena, sem fundo, direto na folha. Fica parado até o visitante tocar em "Ligar o robô"; arrastar ou usar as setas gira a vista. É desenhado só enquanto se move e está visível, e a biblioteca 3D só é baixada perto da seção. Sem WebGL, fica apenas a foto.

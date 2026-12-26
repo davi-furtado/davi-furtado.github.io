@@ -1,0 +1,28 @@
+{
+  "name": "Davi Furtado | Portfólio",
+  "short_name": "Davi Furtado",
+  "description": "Portfólio de Davi Furtado, estudante de Informática no IFF Bom Jesus com foco em desenvolvimento full stack: projetos, artigos publicados e robótica.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#10162f",
+  "theme_color": "#10162f",
+  "icons": [
+    {
+      "src": "assets/icons/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/app-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
