@@ -10,6 +10,8 @@ const canvas = stage?.querySelector('canvas')
 const EDGE = 27.4
 
 if (canvas) {
+  // no HTML o palco nasce escondido: sem este arquivo, não sobra um espaço vazio
+  box.classList.remove('no-3d')
   // a biblioteca 3D só é baixada quando o robô está perto de aparecer
   const near = new IntersectionObserver(
     (entries) => {
@@ -27,16 +29,20 @@ if (canvas) {
 }
 
 async function start() {
+  // sem WebGL, nem vale baixar a biblioteca
+  const context = canvas.getContext('webgl2', { antialias: true, alpha: true })
+  if (!context) throw new Error('sem WebGL')
+
   // leva junto a versão deste arquivo, para o navegador não misturar cópias
   const { search } = new URL(import.meta.url)
   const THREE = await import(`../src/js/three.js${search}`)
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
+    context,
     antialias: true,
     alpha: true
   })
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
   renderer.shadowMap.enabled = true
 
   const scene = new THREE.Scene()
@@ -203,6 +209,8 @@ async function start() {
   new ResizeObserver(() => {
     const { clientWidth: width, clientHeight: height } = stage
     if (!width || !height) return
+    // aqui, e não só no começo: o zoom e a troca de monitor mudam a densidade
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     renderer.setSize(width, height, false)
     camera.aspect = width / height
     camera.updateProjectionMatrix()
@@ -262,6 +270,9 @@ async function start() {
     release()
     turnView(...turn)
   })
+
+  // o sistema pode tomar a placa de vídeo e devolver com o robô parado
+  canvas.addEventListener('webglcontextrestored', request)
 
   request()
 }
