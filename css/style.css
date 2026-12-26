@@ -166,7 +166,8 @@ a:hover {
 .skip-link {
   position: absolute;
   left: 12px;
-  top: -80px;
+  top: 0;
+  transform: translateY(-110%);
   z-index: 100;
   background: var(--ink);
   color: var(--on-ink);
@@ -178,6 +179,7 @@ a:hover {
 .skip-link:hover,
 .skip-link:focus {
   top: 12px;
+  transform: none;
   color: var(--on-ink);
 }
 
@@ -190,6 +192,7 @@ h3 {
   margin: 0;
   line-height: 1.2;
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 /* recuo do cabeçalho fixo nos destinos, não no html: lá, focar um botão do
@@ -201,7 +204,7 @@ section[id],
 .hero a,
 main a,
 .contact a {
-  scroll-margin-top: 84px;
+  scroll-margin-top: 5.25rem;
 }
 
 /* ---------- folha e linha de tinta ---------- */
@@ -509,6 +512,7 @@ main a,
 
 .write {
   display: inline-block;
+  max-width: 100%;
 }
 
 .js .write {
@@ -887,10 +891,16 @@ main a,
   }
 }
 
-/* em três colunas os títulos longos ocupam duas linhas: os curtos reservam o
-   mesmo espaço, para os notebooks da fileira ficarem alinhados */
-@media screen and (min-width: 60.0625em) {
+/* títulos longos ocupam duas linhas: os curtos reservam o mesmo espaço, para os
+   notebooks da fileira ficarem alinhados */
+@media screen and (min-width: 38.8125em) {
   .entry:not(.full, .wide, .soon) h3 {
+    min-height: 2.3em;
+  }
+}
+
+@media screen and (min-width: 38.8125em) and (max-width: 60em) {
+  .entry.wide h3 {
     min-height: 2.3em;
   }
 }
@@ -1411,7 +1421,7 @@ main a,
   border-radius: 10px;
   cursor: grab;
   /* arrastar para os lados gira o robô; para cima e para baixo rola a página */
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -1441,8 +1451,8 @@ main a,
   flex: 0 1 min(340px, 50% - var(--gap) / 2 - 1px);
 }
 
-/* sem JavaScript ou sem 3D no navegador ficam o texto e as fotos */
-html:not(.js) .robot-stage,
+/* sem JavaScript ou sem 3D no navegador ficam o texto e as fotos: a classe já
+   vem no HTML e js/robot.js a retira */
 .no-3d .robot-stage {
   display: none;
 }
@@ -1588,6 +1598,12 @@ html:not(.js) .robot-stage,
   border-radius: 8px;
 }
 
+.tech li span,
+.todo li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .tech li .no-icon {
   flex: none;
   display: grid;
@@ -1602,7 +1618,7 @@ html:not(.js) .robot-stage,
 }
 
 .tech li .no-icon::after {
-  content: 'CSV';
+  content: attr(data-tag);
 }
 
 .sec-sub {
@@ -1678,12 +1694,18 @@ html:not(.js) .robot-stage,
 .gh {
   display: flex;
   width: fit-content;
+  max-width: 100%;
   align-items: center;
   gap: 12px;
   min-height: 48px;
   margin-top: 26px;
   font-weight: 700;
   font-size: 1.1rem;
+}
+
+.gh span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 /* ---------- telas pequenas ----------
@@ -1991,6 +2013,54 @@ html:not(.js) .robot-stage,
   }
 }
 
+/* letra muito aumentada no celular: uma coluna, para o nome caber inteiro */
+@media (max-width: 19.9em) {
+  /* palavras longas dos títulos cabem sem partir ao meio */
+  h1 {
+    font-size: min(2.2rem, 18vw) !important;
+  }
+
+  h2 {
+    font-size: min(1.3rem, 11.5vw) !important;
+  }
+
+  h3 {
+    font-size: min(1.1rem, 9.5vw) !important;
+  }
+
+  .stamp {
+    letter-spacing: 0;
+    padding-inline: 5px;
+  }
+
+  .tech > div,
+  .todo > div,
+  .tech ul,
+  .todo ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* sem JavaScript os botões não fariam nada, e a lista de seções fica aberta */
+html:not(.js) :is(.menu-btn, .theme-btn, .lang) {
+  display: none;
+}
+
+@media (max-width: 58.75em) {
+  html:not(.js) .tabs {
+    position: static;
+  }
+  html:not(.js) .tab-list {
+    position: static;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+    padding: 0;
+    border: 0;
+    visibility: visible;
+    clip-path: none;
+  }
+}
+
 /* alto contraste do sistema: logos claros mantêm o ladrilho escuro, e a aba e
    o idioma ativos continuam marcados */
 @media (forced-colors: active) {
@@ -2170,7 +2240,17 @@ html:not(.js) .robot-stage,
     padding: 0 !important;
   }
 
-  .entries,
+  /* colunas, e não grade: a grade às vezes pulava inteira para a página 2 */
+  .entries {
+    display: block;
+    columns: 2;
+    column-gap: 26px;
+  }
+
+  .entry.full {
+    column-span: all;
+  }
+
   .awards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px 26px;
@@ -2181,6 +2261,7 @@ html:not(.js) .robot-stage,
   .entry.soon {
     grid-column: auto;
     container-type: normal;
+    margin-bottom: 12px;
     padding-top: 6px;
     border-top-width: 1px;
   }

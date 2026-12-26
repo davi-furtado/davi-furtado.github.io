@@ -84,6 +84,8 @@ function setTheme(light) {
 
 // a mudança se abre em círculo a partir do elemento, como tinta no papel;
 // sem suporte no navegador ou com movimento reduzido, troca na hora
+let spreading = null
+
 function spreadFrom(element, change) {
   if (!document.startViewTransition || reduceMotion.matches) {
     change()
@@ -96,9 +98,13 @@ function spreadFrom(element, change) {
     Math.max(x, window.innerWidth - x),
     Math.max(y, window.innerHeight - y)
   )
-  document
-    .startViewTransition(change)
-    .ready.then(() => {
+  const transition = document.startViewTransition(change)
+  spreading = transition
+  transition.finished.finally(() => {
+    if (spreading === transition) spreading = null
+  })
+  transition.ready
+    .then(() => {
       document.documentElement.animate(
         {
           clipPath: [
@@ -117,6 +123,19 @@ function spreadFrom(element, change) {
       /* transição interrompida por outro toque: o tema já mudou */
     })
 }
+
+// enquanto a tinta se espalha, o navegador entrega todo clique ao <html>:
+// encerra a animação e repassa o clique ao que está embaixo dele
+document.addEventListener('click', (event) => {
+  if (!spreading || event.target !== document.documentElement) return
+  const { clientX, clientY } = event
+  const { finished } = spreading
+  spreading.skipTransition()
+  finished.then(() => {
+    const target = document.elementFromPoint(clientX, clientY)
+    target?.closest('a, button')?.click()
+  })
+})
 
 themeButton.addEventListener('click', () => {
   lightTheme = !lightTheme
@@ -144,6 +163,11 @@ menuButton.addEventListener('click', () => {
 document.addEventListener('click', (event) => {
   if (!event.target.closest('.tabs')) setMenu(false)
 })
+// quem sai do cabeçalho com Tab não deixa a folha aberta sobre a página
+document.querySelector('.tabs').addEventListener('focusout', (event) => {
+  const next = event.relatedTarget
+  if (next && !event.currentTarget.contains(next)) setMenu(false)
+})
 tabList.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => setMenu(false))
 })
@@ -154,26 +178,28 @@ document.addEventListener('keydown', (event) => {
   }
 })
 
-// aba ativa conforme a seção visível
+// aba ativa: a última seção que já passou da linha de leitura; no fim da
+// página, sempre a última
 const tabs = [...document.querySelectorAll('.tab')]
-const sectionObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return
-      tabs.forEach((tab) => {
-        if (tab.getAttribute('href') === `#${entry.target.id}`) {
-          tab.setAttribute('aria-current', 'true')
-        } else {
-          tab.removeAttribute('aria-current')
-        }
-      })
-    })
-  },
-  { rootMargin: '-45% 0px -50% 0px' }
-)
-document
-  .querySelectorAll('main section[id], footer[id]')
-  .forEach((section) => sectionObserver.observe(section))
+const sections = [...document.querySelectorAll('main section[id], footer[id]')]
+let marked = null
+
+function sectionInView(remaining) {
+  if (remaining < 4) return sections.at(-1)
+  const line = window.innerHeight * 0.475
+  return sections.findLast(
+    (section) => section.getBoundingClientRect().top <= line
+  )
+}
+
+function markTab(section) {
+  if (section === marked) return
+  marked = section
+  tabs.forEach((tab) => {
+    if (tab.hash === `#${section?.id}`) tab.setAttribute('aria-current', 'true')
+    else tab.removeAttribute('aria-current')
+  })
+}
 
 // carimbos e marca-texto entram uma vez, quando a tinta chega
 const stampObserver = new IntersectionObserver(
@@ -191,14 +217,16 @@ document
   .forEach((element) => stampObserver.observe(element))
 
 // o nome do botão inclui o projeto: "Ver código, PDFit"
-document.querySelectorAll('.entry:not(.soon)').forEach((entry, index) => {
-  const title = entry.querySelector('h3')
-  title.id = `project-${index}`
-  entry.querySelectorAll('.links a').forEach((link, order) => {
-    link.id = `${title.id}-link-${order}`
-    link.setAttribute('aria-labelledby', `${link.id} ${title.id}`)
+document
+  .querySelectorAll('.entry:not(.soon), .print')
+  .forEach((entry, index) => {
+    const title = entry.querySelector('h3')
+    title.id = `project-${index}`
+    entry.querySelectorAll('.links a').forEach((link, order) => {
+      link.id = `${title.id}-link-${order}`
+      link.setAttribute('aria-labelledby', `${link.id} ${title.id}`)
+    })
   })
-})
 
 /* ---------- linha de tinta ---------- */
 
@@ -210,6 +238,8 @@ const SVG = 'http://www.w3.org/2000/svg'
 let points = []
 let dots = []
 let pathLength = 0
+// comprimento da linha até cada ponto de `points`
+let reach = []
 let ticking = false
 
 function curveThrough(pts) {
@@ -273,6 +303,11 @@ function buildInk() {
   ink.setAttribute('height', sheetBox.height)
   inkPath.setAttribute('d', curveThrough(points))
   pathLength = inkPath.getTotalLength()
+  reach = [0]
+  for (let i = 1; i < points.length; i += 1) {
+    const { x, y } = points[i - 1]
+    reach[i] = reach[i - 1] + Math.hypot(points[i].x - x, points[i].y - y)
+  }
   inkPath.style.strokeDasharray = `${pathLength}`
 
   ink.querySelectorAll('.ink-dot').forEach((dot) => dot.remove())
@@ -288,22 +323,25 @@ function buildInk() {
   updateInk()
 }
 
-function pointAtY(targetY) {
-  // a curva desce sempre: busca binária pelo comprimento até a altura alvo
-  let lo = 0
-  let hi = pathLength
-  for (let i = 0; i < 24; i += 1) {
-    const mid = (lo + hi) / 2
-    if (inkPath.getPointAtLength(mid).y < targetY) lo = mid
-    else hi = mid
+// onde a caneta está quando chega a uma altura. Os pontos são igualmente
+// espaçados: a conta é direta e não consulta o SVG a cada quadro
+function inkAt(targetY) {
+  const last = points.length - 1
+  const step = points[1].y - points[0].y
+  const at = Math.min(last, Math.max(0, (targetY - points[0].y) / step))
+  const i = Math.min(last - 1, Math.floor(at))
+  const mix = (from, to) => from + (to - from) * (at - i)
+  return {
+    length: (mix(reach[i], reach[i + 1]) / reach[last]) * pathLength,
+    x: mix(points[i].x, points[i + 1].x),
+    y: mix(points[i].y, points[i + 1].y)
   }
-  return lo
 }
 
 function updateInk() {
   ticking = false
-  openLaptops()
-  if (!pathLength) return
+  // primeiro todas as medidas, depois todas as mudanças
+  const bottoms = laptops.map((laptop) => laptop.getBoundingClientRect().bottom)
   const sheetTop = sheet.getBoundingClientRect().top + window.scrollY
   // perto do fim da página a caneta desce até o rodapé, para a linha fechar no contato
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight
@@ -315,23 +353,17 @@ function updateInk() {
     window.scrollY +
     window.innerHeight * (0.62 + 0.4 * closing + 0.3 * opening) -
     sheetTop
-  const drawn = reduceMotion.matches
-    ? pathLength
-    : Math.min(pathLength, pointAtY(headY))
+  const section = sectionInView(remaining)
+
+  openLaptops(bottoms)
+  markTab(section)
+  if (!pathLength) return
+  const tip = inkAt(headY)
+  const drawn = reduceMotion.matches ? pathLength : tip.length
   inkPath.style.strokeDashoffset = `${pathLength - drawn}`
-  if (remaining < 4) {
-    tabs.forEach((tab) => {
-      if (tab.getAttribute('href') === '#contact') {
-        tab.setAttribute('aria-current', 'true')
-      } else {
-        tab.removeAttribute('aria-current')
-      }
-    })
-  }
   if (reduceMotion.matches || drawn >= pathLength - 1) {
     inkTip.setAttribute('r', 0)
   } else {
-    const tip = inkPath.getPointAtLength(drawn)
     inkTip.setAttribute('cx', tip.x)
     inkTip.setAttribute('cy', tip.y)
     inkTip.setAttribute('r', 5)
@@ -346,12 +378,11 @@ function updateInk() {
 // a tampa acompanha a rolagem: começa a abrir quando o notebook entra na tela
 const laptops = [...document.querySelectorAll('.laptop')]
 
-function openLaptops() {
+function openLaptops(bottoms) {
   const height = window.innerHeight
-  laptops.forEach((laptop) => {
+  laptops.forEach((laptop, index) => {
     // a base não gira, então serve de referência
-    const { bottom } = laptop.getBoundingClientRect()
-    const way = (height * 1.02 - bottom) / (height * 0.3)
+    const way = (height * 1.02 - bottoms[index]) / (height * 0.3)
     const open = reduceMotion.matches ? 1 : Math.min(1, Math.max(0, way))
     laptop.style.setProperty('--open', open.toFixed(3))
   })
