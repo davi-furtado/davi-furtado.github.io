@@ -16,6 +16,7 @@ export {
   Raycaster,
   SRGBColorSpace,
   Scene,
+  ShaderMaterial,
   ShadowMaterial,
   Vector2,
   Vector3,

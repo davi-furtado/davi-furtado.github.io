@@ -39,6 +39,9 @@
   --print-edge: #34406f;
   --stamp-bg: rgba(16, 22, 47, 0.82);
   --tile: #060918;
+  --floor: #a9b6dc;
+  --floor-rule: #98a6d0;
+  --floor-major: #8191c1;
   --clip: #8590b5;
   --lift: rgba(0, 0, 0, 0.7);
   --tape: rgba(246, 226, 140, 0.72);
@@ -71,6 +74,9 @@
   --tile: #141b3a;
   --clip: #4d5876;
   --lift: rgba(20, 42, 133, 0.5);
+  --floor: #cddaf3;
+  --floor-rule: #b9caec;
+  --floor-major: #9db4e0;
   color-scheme: light;
 }
 
@@ -1450,12 +1456,20 @@ button.talk {
   gap: 8px 36px;
 }
 
+/* a folha deita e vira o chão do robô: vai de ponta a ponta e termina
+   encostada na próxima seção, sem o respiro de baixo desta */
 .robot-stage {
-  margin: 0;
+  position: relative;
+  margin: 28px 0 calc(-1 * clamp(44px, 6vw, 72px));
   text-align: center;
 }
 
 .robot-stage figcaption {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  margin-inline: auto;
+  padding-inline: 20px;
   font-family: var(--hand);
   font-weight: 700;
   font-size: 1.15rem;
@@ -1465,8 +1479,7 @@ button.talk {
 .stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 1.6;
-  border-radius: 10px;
+  height: clamp(380px, 42vw, 580px);
   cursor: grab;
   /* arrastar gira a câmera; no limite de altura, rola a página (js/robot.js) */
   touch-action: pan-y pinch-zoom;
@@ -1474,12 +1487,44 @@ button.talk {
   -webkit-user-select: none;
 }
 
+.stage:focus-visible {
+  outline-offset: -4px;
+}
+
+/* o papel do chão, sem o quadriculado da página: mais claro (ou mais escuro, na
+   folha clara) sob o robô, para destacar as peças, e da cor da página na emenda.
+   No alto, some aos poucos na mesma medida que as linhas de js/robot.js */
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--paper),
+    var(--floor) 24%,
+    var(--floor) 72%,
+    var(--paper)
+  );
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+  --fade: linear-gradient(
+    to top,
+    #000 62%,
+    rgb(0 0 0 / 0.84) 70%,
+    rgb(0 0 0 / 0.5) 78.5%,
+    rgb(0 0 0 / 0.16) 87%,
+    transparent 95%
+  );
+}
+
 .stage:active {
   cursor: grabbing;
 }
 
+/* acima da linha de tinta (.ink), que fica riscada no chão, sob o robô */
 .stage canvas {
   position: absolute;
+  z-index: 4;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -1501,7 +1546,7 @@ button.talk {
 
 /* sem JavaScript ou sem 3D no navegador ficam o texto e as fotos: a classe já
    vem no HTML e js/robot.js a retira */
-.no-3d .robot-stage {
+.robot-stage.no-3d {
   display: none;
 }
 
