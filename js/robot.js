@@ -104,36 +104,107 @@ async function start() {
 
   /* ---------- percurso ---------- */
 
-  // cada passo: duração, distância e giro. Começa e termina parado no centro
-  const R = 7
-  const HALF = Math.PI / 2
-  // a volta é em torno do meio da arena, então a ida e o retorno são maiores
-  const REACH = R + home.x - middle
-  const route = [
-    { time: 1, move: 0, turn: 0 },
-    { time: 1.7, move: -REACH, turn: 0 },
-    { time: 1.7, move: 2 * R, turn: 0 },
-    { time: 0.8, move: 0, turn: HALF },
-    { time: 2.6, move: Math.PI * R, turn: Math.PI },
-    { time: 0.8, move: 0, turn: HALF },
-    { time: 1.7, move: REACH, turn: 0 }
-  ]
+  // Sem rota fixa: o robô sorteia o que fazer, como quem procura o adversário.
+  // Acelera e freia aos poucos, então uma ação emenda na outra em curva.
   const TRACK = 8.9
   const WHEEL = 3.5
-  const smooth = (x) => x * x * (3 - 2 * x)
+  // até onde o meio do corpo pode ir sem nenhuma ponta passar da borda
+  const half = body.getSize(new THREE.Vector3()).multiplyScalar(0.5)
+  const LIMIT = EDGE - 2 - Math.hypot(half.x, half.z)
   const pose = { ...home }
-  let step = 0
-  let progress = 0
+  const pace = { go: 0, spin: 0 }
+  const between = (low, high) => low + Math.random() * (high - low)
+  const clamp = (value, top) => Math.min(top, Math.max(-top, value))
+  // o ponto da arena que está `ahead` à frente do meio do corpo
+  const spot = (ahead = 0) => ({
+    x: pose.x + (ahead - middle) * Math.cos(pose.angle),
+    z: pose.z - (ahead - middle) * Math.sin(pose.angle)
+  })
+  // quanto falta girar para apontar para um lugar, pelo lado mais curto
+  const aim = ({ x, z }) => {
+    const here = spot()
+    const turn = Math.atan2(here.z - z, x - here.x) - pose.angle
+    return Math.atan2(Math.sin(turn), Math.cos(turn))
+  }
+
+  const pause = (time) => ({ kind: 'pause', time })
+  // na chegada, fica um instante parado antes de sair
+  let act = pause(1)
+
+  function choose() {
+    const luck = Math.random()
+    if (act.kind !== 'pause' && luck < 0.22) return pause(between(0.25, 0.9))
+    // olha para um lado, sem sair do lugar
+    if (act.kind !== 'look' && luck < 0.4) {
+      const side = Math.random() < 0.5 ? -1 : 1
+      return { kind: 'look', left: side * between(0.4, 1.5), time: 2 }
+    }
+    if (act.kind !== 'back' && luck < 0.52) {
+      const curve = between(-0.5, 0.5)
+      return { kind: 'back', curve, time: between(0.5, 1.1) }
+    }
+    // vai até um ponto qualquer da arena que não fique perto demais; de alguns
+    // sorteados, o que pede a curva mais aberta, para não travar a cada trecho
+    const here = spot()
+    const goals = []
+    while (goals.length < 3) {
+      const far = LIMIT * Math.sqrt(Math.random())
+      const way = between(-Math.PI, Math.PI)
+      const goal = { x: far * Math.cos(way), z: far * Math.sin(way) }
+      if (Math.hypot(goal.x - here.x, goal.z - here.z) > LIMIT * 0.6)
+        goals.push(goal)
+    }
+    const [goal] = goals.sort((a, b) => Math.abs(aim(a)) - Math.abs(aim(b)))
+    const sway = { size: between(0, 0.5), rate: between(1, 2.4), at: 0 }
+    return { kind: 'drive', goal, sway, cruise: between(6, 12), time: 6 }
+  }
+
+  // velocidade e giro que a ação pede agora; sem resposta, ela acabou
+  function wish(slice) {
+    act.time -= slice
+    if (act.time <= 0) return null
+    if (act.kind === 'pause') return { go: 0, spin: 0 }
+    if (act.kind === 'back') return { go: -5, spin: act.curve }
+    if (act.kind === 'look') {
+      act.left -= pace.spin * slice
+      if (Math.abs(act.left) < 0.05) return null
+      return { go: 0, spin: clamp(act.left * 3, 1.7) }
+    }
+    const here = spot()
+    const far = Math.hypot(act.goal.x - here.x, act.goal.z - here.z)
+    if (far < 2.5) return null
+    act.sway.at += slice * act.sway.rate
+    const turn = aim(act.goal)
+    // de costas para o ponto, primeiro vira; de frente, embala
+    return {
+      go:
+        Math.max(0, Math.cos(turn)) ** 2 * Math.min(act.cruise, 3 + far * 1.5),
+      spin: clamp(turn * 2.2, 1.9) + act.sway.size * Math.sin(act.sway.at)
+    }
+  }
 
   function advance(seconds) {
     let left = seconds
     while (left > 0) {
-      const { time, move, turn } = route[step]
-      const slice = Math.min(left, 1 / 120, time * (1 - progress) + 1e-6)
-      const next = Math.min(1, progress + slice / time)
-      const share = smooth(next) - smooth(progress)
-      const go = move * share
-      const spin = turn * share
+      const slice = Math.min(left, 1 / 120)
+      left -= slice
+      let want = wish(slice)
+      if (!want) {
+        act = choose()
+        want = wish(slice)
+      }
+      // perto da borda, freia antes de chegar nela
+      const next = spot(want.go * 0.35)
+      const now = spot()
+      const reach = Math.hypot(next.x, next.z)
+      if (reach > Math.hypot(now.x, now.z)) {
+        want.go *= Math.min(1, Math.max(0, LIMIT + 0.5 - reach))
+        if (act.kind === 'back' && reach > LIMIT) act.time = 0
+      }
+      pace.go += clamp(want.go - pace.go, 16 * slice)
+      pace.spin += clamp(want.spin - pace.spin, 6 * slice)
+      const go = pace.go * slice
+      const spin = pace.spin * slice
       const heading = pose.angle + spin / 2
       pose.x += go * Math.cos(heading)
       pose.z -= go * Math.sin(heading)
@@ -142,14 +213,6 @@ async function start() {
       wheels.forEach(({ mesh, side }) => {
         mesh.rotation.z -= (go + side * spin * TRACK) / WHEEL
       })
-      progress = next
-      left -= slice
-      if (progress >= 1) {
-        progress = 0
-        step = (step + 1) % route.length
-        // volta exata ao ponto de partida: o erro de conta não se acumula
-        if (step === 0) Object.assign(pose, home)
-      }
     }
     robot.position.set(pose.x, 0, pose.z)
     robot.rotation.y = pose.angle
