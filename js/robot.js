@@ -601,6 +601,8 @@ async function start() {
     request()
   }).observe(document.documentElement, { attributeFilter: ['data-theme'] })
 
+  // no celular, começar na vertical rola a página; depois de um leve arrasto
+  // para o lado, o gesto é do robô e a vertical move a câmera (touch-action)
   let last = null
   stage.addEventListener('pointerdown', (event) => {
     if (event.button) return
@@ -622,30 +624,6 @@ async function start() {
     if (last) release(0)
     last = null
   })
-  // no celular, o dedo na vertical move a câmera enquanto ela tem para onde ir;
-  // no limite, o gesto seguinte rola a página, para ninguém ficar preso aqui
-  let finger = null
-  stage.addEventListener(
-    'touchstart',
-    ({ touches }) => {
-      finger = touches.length === 1 ? { y: touches[0].clientY } : null
-    },
-    { passive: true }
-  )
-  stage.addEventListener(
-    'touchmove',
-    (event) => {
-      if (!finger || event.touches.length > 1) return
-      const down = event.touches[0].clientY - finger.y
-      // decide no primeiro movimento: depois o navegador já escolheu
-      finger.camera ??= !(
-        (down > 0 && view.pitch >= HIGHEST) ||
-        (down < 0 && view.pitch <= LOWEST)
-      )
-      if (finger.camera && event.cancelable) event.preventDefault()
-    },
-    { passive: false }
-  )
   stage.addEventListener('keydown', (event) => {
     const turn = {
       ArrowLeft: [-0.2, 0],
