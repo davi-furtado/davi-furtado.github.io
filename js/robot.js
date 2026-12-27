@@ -76,47 +76,57 @@ async function start() {
   /* ---------- câmera ---------- */
 
   const camera = new THREE.PerspectiveCamera(26, 1, 1, 600)
-  // de frente para a folha: só neste ângulo o chão emenda na próxima seção
-  const HOME = { yaw: Math.PI / 2, pitch: 0.52 }
-  const view = { ...HOME }
-  let distance = 90
+  // de frente para a folha, com altura regulável: só o robô gira para os lados
+  const HOME = 0.52
+  const view = { pitch: HOME }
   // oval em que o meio do corpo anda, do tamanho do que aparece na tela
   const area = { a: 10, b: 9 }
+  // distância de descanso da câmera e onde fica a dobra do fundo
+  let rest = 90
+  let back = 30
+
+  const lens = (camera.fov * Math.PI) / 360
+  // quanto do chão aparece à frente do centro, para cada unidade de distância
+  const ahead = (pitch) =>
+    Math.cos(pitch) - Math.sin(pitch) / Math.tan(pitch + lens)
 
   // escolhe a distância e a área do robô para o tamanho do quadro
   function frameFloor(width, height) {
     camera.aspect = width / height
     camera.updateProjectionMatrix()
-    const lens = (camera.fov * Math.PI) / 360
-    const { pitch } = HOME
-    // quanto do chão aparece à frente do centro, para cada unidade de distância
-    const ahead = Math.cos(pitch) - Math.sin(pitch) / Math.tan(pitch + lens)
     const across = Math.tan(lens) * camera.aspect
-    distance = Math.max(
-      (GIRTH + 11) / ahead,
-      (GIRTH + 8) / across + 10 * Math.cos(pitch)
+    const along = Math.cos(HOME)
+    rest = Math.max(
+      (GIRTH + 11) / ahead(HOME),
+      (GIRTH + 8) / across + 10 * along
     )
-    area.b = Math.min(15, distance * ahead - GIRTH - 2)
-    area.a = (distance - area.b * Math.cos(pitch)) * across - GIRTH - 1
-
-    // o chão é a folha desenrolada: na beira da frente, um pixel dele é um
-    // pixel da página
-    const edge = distance * ahead
-    const depth = distance - edge * Math.cos(pitch)
-    floor.fit({ width, edge, unit: (2 * depth * across) / width })
+    area.b = Math.min(15, rest * ahead(HOME) - GIRTH - 2)
+    area.a = (rest - area.b * along) * across - GIRTH - 1
+    // no ângulo inicial, a dobra do fundo fica a 80% da altura do quadro
+    const down = HOME - Math.atan(0.6 * Math.tan(lens))
+    back = rest * (Math.sin(HOME) / Math.tan(down) - along)
   }
 
   function placeCamera() {
-    const along = Math.cos(view.pitch)
-    camera.position.set(
-      distance * along * Math.cos(view.yaw),
-      distance * Math.sin(view.pitch),
-      distance * along * Math.sin(view.yaw)
-    )
+    const { pitch } = view
+    // vista mais de cima, a câmera se afasta para a frente do chão caber
+    const distance = Math.max(rest, (GIRTH + 11) / ahead(pitch))
+    const along = distance * Math.cos(pitch)
+    camera.position.set(0, distance * Math.sin(pitch), along)
     camera.lookAt(0, 0, 0)
-    // fora do ângulo da emenda, a beira do chão se desfaz na página
-    const away = Math.hypot(view.yaw - HOME.yaw, view.pitch - HOME.pitch)
-    floor.blur(Math.min(1, away * 6))
+    camera.updateMatrixWorld()
+
+    // o chão é a folha desenrolada: na dobra da frente, que é a beira do
+    // quadro, um pixel dele é um pixel da página em qualquer altura da câmera
+    const edge = distance * ahead(pitch)
+    const depth = distance - edge * Math.cos(pitch)
+    const fold = new THREE.Vector3(0, 0, -back).project(camera).y
+    floor.fit({
+      edge,
+      unit: (2 * depth * Math.tan(lens)) / stage.clientHeight,
+      back,
+      top: Math.max(0, (1 - fold) / 2)
+    })
   }
 
   /* ---------- percurso ---------- */
@@ -266,6 +276,13 @@ async function start() {
     return { go, spin: act.side * go * bend + clamp(miss * 3, 2.2) }
   }
 
+  // cada roda gira conforme o caminho que percorre no chão
+  function rollWheels(go, turn) {
+    wheels.forEach(({ mesh, side }) => {
+      mesh.rotation.z -= (go + side * turn * TRACK) / WHEEL
+    })
+  }
+
   function advance(seconds) {
     let left = seconds
     while (left > 0) {
@@ -291,10 +308,7 @@ async function start() {
       pose.x += go * Math.cos(heading)
       pose.z -= go * Math.sin(heading)
       pose.angle += turn
-      // cada roda gira conforme o caminho que percorre no chão
-      wheels.forEach(({ mesh, side }) => {
-        mesh.rotation.z -= (go + side * turn * TRACK) / WHEEL
-      })
+      rollWheels(go, turn)
     }
     robot.position.set(pose.x, 0, pose.z)
     robot.rotation.y = pose.angle
@@ -349,13 +363,6 @@ async function start() {
     const change = seconds / EASE
     speed += Math.min(change, Math.max(-change, goal - speed))
     advance(seconds * speed)
-    // quando o robô volta a andar, a vista volta devagar para a emenda
-    if (goal) {
-      const back = 1 - Math.exp(-2.5 * seconds)
-      view.yaw += (HOME.yaw - view.yaw) * back
-      view.pitch += (HOME.pitch - view.pitch) * back
-    }
-    floor.align(stage)
     placeCamera()
     renderer.render(scene, camera)
     const building = seen && !assembly.done()
@@ -399,10 +406,13 @@ async function start() {
   const LOWEST = 0.12
   const HIGHEST = 1.35
 
-  function turnView(yaw, pitch) {
-    // sem acumular voltas: a vista retorna pelo caminho mais curto
-    const turn = view.yaw + yaw - HOME.yaw
-    view.yaw = HOME.yaw + Math.atan2(Math.sin(turn), Math.cos(turn))
+  // para os lados gira o robô, no lugar; para cima e para baixo, a câmera
+  function turnView(turn, pitch) {
+    const { x, z } = spot()
+    pose.angle += turn
+    pose.x = x + middle * Math.cos(pose.angle)
+    pose.z = z - middle * Math.sin(pose.angle)
+    rollWheels(0, turn)
     view.pitch = Math.min(HIGHEST, Math.max(LOWEST, view.pitch + pitch))
     request()
   }
@@ -478,23 +488,19 @@ async function start() {
   request()
 }
 
-// O chão é a folha quadriculada da página, deitada: as mesmas cores e linhas,
-// com a sombra do robô por cima. Embaixo, encosta na seção seguinte. Aqui saem
-// só as linhas; o papel é o fundo de .stage no CSS, para a tinta da página ficar
-// entre um e outro.
+// O chão é a folha quadriculada da página, dobrada: um vinco no fundo, onde ela
+// deita, e outro na frente, onde encosta na seção seguinte. Aqui saem só as
+// linhas e a sombra; o papel é o fundo de .stage no CSS, para a tinta da página
+// ficar entre um e outro.
 function buildFloor(THREE) {
-  const size = new THREE.PlaneGeometry(900, 900)
+  const SIZE = 900
+  const size = new THREE.PlaneGeometry(SIZE, SIZE)
   const uniforms = {
     rule: { value: new THREE.Vector3() },
     major: { value: new THREE.Vector3() },
-    // as mesmas linhas onde o papel muda de tom, sob o robô
-    litRule: { value: new THREE.Vector3() },
-    litMajor: { value: new THREE.Vector3() },
     square: { value: 28 },
     // leva um ponto do chão para o pixel da página: x, y e unidades por pixel
-    sheet: { value: new THREE.Vector3(0, 0, 1) },
-    screen: { value: new THREE.Vector2(1, 1) },
-    loose: { value: 0 }
+    sheet: { value: new THREE.Vector3(0, 0, 1) }
   }
   const grid = new THREE.Mesh(
     size,
@@ -510,9 +516,8 @@ function buildFloor(THREE) {
           gl_Position = projectionMatrix * viewMatrix * world;
         }`,
       fragmentShader: `
-        uniform vec3 rule, major, litRule, litMajor, sheet;
-        uniform vec2 screen;
-        uniform float square, loose;
+        uniform vec3 rule, major, sheet;
+        uniform float square;
         varying vec2 ground;
         // quanto de uma linha de 1 px, repetida a cada 'every', cobre o pixel
         float lines(vec2 at, vec2 wide, float every) {
@@ -530,31 +535,23 @@ function buildFloor(THREE) {
           float thin = lines(at, wide, square);
           float bold = lines(at, wide, square * 5.0);
           float ink = 1.0 - (1.0 - thin) * (1.0 - bold);
-          float up = gl_FragCoord.y / screen.y;
-          // acompanha o degradê de .stage::before
-          float lit = clamp(min(up / 0.24, (1.0 - up) / 0.28), 0.0, 1.0);
-          vec3 color = mix(mix(rule, litRule, lit), mix(major, litMajor, lit),
-            bold / max(ink, 1e-4));
-          // no alto, o chão se levanta e volta a ser a página
-          float solid = 1.0 - smoothstep(0.62, 0.95, up);
-          solid *= mix(1.0, smoothstep(0.0, 0.2, up), loose);
-          solid *= 1.0 - smoothstep(120.0, 320.0, length(ground));
-          gl_FragColor = vec4(color, ink * solid);
+          gl_FragColor = vec4(mix(rule, major, bold / max(ink, 1e-4)), ink);
         }`
     })
   )
   const shade = new THREE.Mesh(size, new THREE.ShadowMaterial())
+  shade.material.depthWrite = false
   shade.receiveShadow = true
   shade.position.y = 0.02
   grid.renderOrder = -2
   shade.renderOrder = -1
-  shade.material.depthWrite = false
-  const group = new THREE.Group()
-  group.add(grid, shade)
   grid.rotation.x = -Math.PI / 2
   shade.rotation.x = -Math.PI / 2
+  const group = new THREE.Group()
+  group.add(grid, shade)
 
-  let edge = 0
+  // a linha de tinta da página, repetida sobre o chão na cor que se lê nele
+  const ink = stage.querySelector('.floor-ink g')
   const root = document.documentElement
   const floor = {
     group,
@@ -563,31 +560,24 @@ function buildFloor(THREE) {
       const style = getComputedStyle(root)
       const read = (name) => {
         const hex = style.getPropertyValue(name).trim().slice(1)
-        const full = hex.length === 3 ? hex.replace(/./g, '$&$&') : hex
-        return [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16) / 255)
+        return [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
       }
-      uniforms.rule.value.set(...read('--rule'))
-      uniforms.major.value.set(...read('--rule-major'))
-      uniforms.litRule.value.set(...read('--floor-rule'))
-      uniforms.litMajor.value.set(...read('--floor-major'))
+      uniforms.rule.value.set(...read('--floor-rule'))
+      uniforms.major.value.set(...read('--floor-major'))
       uniforms.square.value = parseFloat(style.getPropertyValue('--square'))
       shade.material.opacity = root.dataset.theme === 'light' ? 0.3 : 0.4
     },
-    fit({ width, edge: front, unit }) {
-      edge = front
-      uniforms.sheet.value.z = unit
-      uniforms.sheet.value.x = width / 2
-    },
     // a página pode crescer acima do palco: as linhas são acertadas sempre
-    align(stage) {
-      const { bottom } = stage.getBoundingClientRect()
-      const { sheet, screen } = uniforms
-      sheet.value.y = bottom + window.scrollY - edge / sheet.value.z
-      const canvas = stage.querySelector('canvas')
-      screen.value.set(canvas.width, canvas.height)
-    },
-    blur(amount) {
-      uniforms.loose.value = amount
+    fit({ edge, unit, back, top }) {
+      const box = stage.getBoundingClientRect()
+      const bottom = box.bottom + window.scrollY
+      uniforms.sheet.value.set(box.width / 2, bottom - edge / unit, unit)
+      group.position.z = SIZE / 2 - back
+      const fold = top * box.height
+      stage.style.setProperty('--fold', `${fold}px`)
+      const sheet = document.getElementById('sheet').getBoundingClientRect()
+      const up = sheet.top - box.top - fold
+      ink.setAttribute('transform', `translate(${sheet.left - box.left} ${up})`)
     }
   }
   floor.paint()

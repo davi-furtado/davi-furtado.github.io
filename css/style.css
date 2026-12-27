@@ -42,6 +42,8 @@
   --floor: #a9b6dc;
   --floor-rule: #98a6d0;
   --floor-major: #8191c1;
+  --floor-ink: #1d3fbf;
+  --floor-red: #c81e32;
   --clip: #8590b5;
   --lift: rgba(0, 0, 0, 0.7);
   --tape: rgba(246, 226, 140, 0.72);
@@ -77,6 +79,8 @@
   --floor: #cddaf3;
   --floor-rule: #b9caec;
   --floor-major: #9db4e0;
+  --floor-ink: #1d3fbf;
+  --floor-red: #c81e32;
   color-scheme: light;
 }
 
@@ -1488,33 +1492,41 @@ button.talk {
 }
 
 .stage:focus-visible {
-  outline-offset: -4px;
+  outline: none;
 }
 
-/* o papel do chão, sem o quadriculado da página: mais claro (ou mais escuro, na
-   folha clara) sob o robô, para destacar as peças, e da cor da página na emenda.
-   No alto, some aos poucos na mesma medida que as linhas de js/robot.js */
-.stage::before {
+/* foco do teclado por cima do chão: dois tons, para aparecer nos dois papéis */
+.stage:focus-visible::after {
   content: '';
   position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    var(--paper),
-    var(--floor) 24%,
-    var(--floor) 72%,
-    var(--paper)
-  );
-  -webkit-mask-image: var(--fade);
-  mask-image: var(--fade);
-  --fade: linear-gradient(
-    to top,
-    #000 62%,
-    rgb(0 0 0 / 0.84) 70%,
-    rgb(0 0 0 / 0.5) 78.5%,
-    rgb(0 0 0 / 0.16) 87%,
-    transparent 95%
-  );
+  inset: 3px;
+  z-index: 5;
+  border: 3px solid var(--floor-red);
+  outline: 3px solid #fff;
+  pointer-events: none;
+}
+
+/* o papel do chão, da dobra do fundo (js/robot.js) até a próxima seção: a cor
+   muda de uma vez, no vinco, e destaca as peças do robô */
+.stage::before,
+.floor-ink {
+  content: '';
+  position: absolute;
+  inset: var(--fold, 20%) 0 0;
+}
+
+.stage::before {
+  background: var(--floor);
+}
+
+/* a linha de tinta da página, na cor que se lê sobre o chão */
+.floor-ink {
+  --ink: var(--floor-ink);
+  --red: var(--floor-red);
+  z-index: 3;
+  width: 100%;
+  height: calc(100% - var(--fold, 20%));
+  pointer-events: none;
 }
 
 .stage:active {
