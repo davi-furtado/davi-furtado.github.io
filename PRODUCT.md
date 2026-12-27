@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static HTML, CSS and JavaScript (three.js for the 3D robot and the 3D technology blocks) published on GitHub Pages through a GitHub Actions workflow (`npm run prepare-assets` bundles the used parts of three.js into `src/`). Bootstrap was removed on 2026-12-26: the user was indifferent to it and the page used none of its components.
+Static HTML, CSS and JavaScript (three.js for the 3D robot and the 3D technology blocks) published on GitHub Pages through a GitHub Actions workflow (`npm run prepare-assets` bundles the used parts of three.js into `src/`). The site opens in Portuguese; `?lang=en` opens it in English (use this link for readers abroad). Bootstrap was removed on 2026-12-26: the user was indifferent to it and the page used none of its components.
 
 ## Users
 
