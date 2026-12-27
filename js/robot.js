@@ -44,9 +44,11 @@ async function start() {
     alpha: true
   })
   renderer.shadowMap.enabled = true
+  // dois desenhos no mesmo quadro: o chão e, por cima, o robô
+  renderer.autoClear = false
 
   const scene = new THREE.Scene()
-  scene.add(new THREE.HemisphereLight('#ffffff', '#7f869c', 1.35))
+  const sky = new THREE.HemisphereLight('#ffffff', '#7f869c', 1.35)
   const sun = new THREE.DirectionalLight('#ffffff', 2.1)
   sun.castShadow = true
   sun.shadow.mapSize.set(2048, 2048)
@@ -60,14 +62,17 @@ async function start() {
     bottom: -26,
     far: 110
   })
+  // o robô, a luz e a sombra são desenhados à parte, com uma câmera só deles
+  const solid = new THREE.Scene()
   // o robô e a luz dele, que vão juntos para o meio do quadro
   const actors = new THREE.Group()
   actors.add(sun, sun.target)
-  scene.add(actors)
+  solid.add(sky, actors)
   const SUN = new THREE.Vector3(-20, 42, 22)
 
   const floor = buildFloor(THREE)
-  scene.add(floor.group)
+  scene.add(floor.grid)
+  solid.add(floor.shade)
   const { robot, wheels } = await loadRobot(THREE, search)
   const assembly = prepareAssembly(THREE, robot)
   actors.add(robot)
@@ -85,8 +90,11 @@ async function start() {
   // de frente para a folha, com altura regulável: só o robô gira para os lados
   const HOME = 0.52
   const view = { pitch: HOME }
-  // oval em que o meio do corpo anda, do tamanho do que aparece na tela
-  const area = { a: 10, b: 9 }
+  // onde o meio do corpo pode andar: todo o chão que aparece na tela, menos o
+  // tamanho do robô. `a` e `b` são as metades da largura e do fundo, `z`, o meio
+  // do fundo, `slope`, quanto o chão visível se estreita para a frente, e `skew`,
+  // quanto ele corre para o lado com a folha inclinada
+  const area = { a: 10, b: 9, z: 0, slope: 0, skew: 0 }
   // distância de descanso da câmera e onde fica a dobra do fundo
   let rest = 90
   let back = 30
@@ -102,13 +110,15 @@ async function start() {
 
   // escolhe a distância e a área do robô para o tamanho do quadro
   function frameFloor(width, height) {
-    // 1 é a inclinação de fábrica
-    const amount = slider.value / slider.defaultValue
+    // no zero, a folha fica reta e é vista de frente
+    const amount = slider.value / 45
     const drop = amount * Math.min(110, Math.max(44, width * 0.075))
     const tilt = Math.atan(drop / width)
     const span = (height - Math.abs(drop)) * Math.cos(tilt)
     const focal = span / 2 / Math.tan(LENS)
-    const aside = 0.4 * Math.tanh(amount * 0.87)
+    const across = width / 2 / focal
+    // numa tela estreita, a câmera vai menos para o lado
+    const aside = 0.4 * Math.tanh(amount * 0.87) * Math.min(1, across / 0.4)
     Object.assign(paper, { width, height, drop, tilt, focal, aside })
     slider.setAttribute(
       'aria-valuetext',
@@ -117,25 +127,29 @@ async function start() {
     camera.aspect = width / height
     camera.fov = (Math.atan(height / 2 / focal) * 360) / Math.PI
     camera.updateProjectionMatrix()
-    const across = width / 2 / focal
     const along = Math.cos(HOME)
     rest = Math.max(
-      (GIRTH + 11) / ahead(HOME),
+      (GIRTH + 17) / ahead(HOME),
       (GIRTH + 12) / across + 10 * along
     )
-    area.b = Math.min(15, rest * ahead(HOME) - GIRTH - 2)
-    // vista de lado, a área pende para um canto no fundo e para o outro na frente
-    const lean = Math.abs(aside) * area.b * 1.2
-    area.a = (rest - area.b * along) * across - GIRTH - lean
-    // no ângulo inicial, a dobra do fundo fica a 80% da altura do quadro
-    const down = HOME - Math.atan(0.6 * Math.tan(LENS))
+    // no ângulo inicial, a parede ocupa o quarto de cima do quadro
+    const down = HOME - Math.atan(0.5 * Math.tan(LENS))
     back = rest * (Math.sin(HOME) / Math.tan(down) - along)
+    const edge = rest * ahead(HOME)
+    const far = back - GIRTH - 1
+    const near = edge - GIRTH - 1
+    area.b = (far + near) / 2
+    area.z = (near - far) / 2
+    area.slope = along * across
+    area.a = rest * across - area.slope * area.z - GIRTH - 1
+    area.skew = (aside * rest * along) / (rest - edge * along)
   }
 
   function placeCamera() {
     const { pitch } = view
     // vista mais de cima, a câmera se afasta para a frente do chão caber
-    const distance = Math.max(rest, (GIRTH + 11) / ahead(pitch))
+    const front = area.z + area.b + GIRTH + 1
+    const distance = Math.max(rest, front / ahead(pitch))
     const along = distance * Math.cos(pitch)
     const aside = distance * paper.aside
     camera.position.set(aside, distance * Math.sin(pitch), along)
@@ -161,6 +175,60 @@ async function start() {
     const rise =
       (paper.focal * end * Math.sin(pitch)) / (distance + end * Math.cos(pitch))
     floor.fit({ ...paper, edge, unit: depth / paper.focal, back: end, rise })
+    camera.updateMatrixWorld()
+    placeLens()
+  }
+
+  // A câmera do chão desenha a folha de lado e com muita abertura, o que
+  // entortaria o robô. A dele fica no mesmo lugar, mas aponta para ele: a imagem
+  // sai sem distorção e é só levada para o ponto certo do quadro.
+  const lens = new THREE.PerspectiveCamera(26, 1, 1, 700)
+  const HEIGHT = 5
+  function placeLens() {
+    const { x, z } = spot()
+    const center = new THREE.Vector3(x + actors.position.x, HEIGHT, z)
+    const away = center.distanceTo(camera.position)
+    const depth = camera.position.clone().sub(center)
+    const ahead = depth.dot(camera.getWorldDirection(new THREE.Vector3()))
+    lens.position.copy(camera.position)
+    lens.lookAt(center)
+    lens.rotateZ(paper.tilt)
+    lens.fov = camera.fov
+    lens.aspect = camera.aspect
+    // do mesmo tamanho que teria no quadro do chão
+    lens.zoom = away / Math.abs(ahead)
+    lens.updateProjectionMatrix()
+    lens.updateMatrixWorld()
+    const goal = center.clone().project(camera)
+    lens.projectionMatrix.elements[8] = -goal.x
+    lens.projectionMatrix.elements[9] = -goal.y
+
+    // o rumo do robô na tela é o mesmo que ele teria no chão: assim ele não
+    // parece andar de lado
+    const at = (view, dx, dz) => {
+      const point = new THREE.Vector3(center.x + dx, 0, z + dz).project(view)
+      return [point.x * camera.aspect, point.y]
+    }
+    const slope = (view, dx, dz) => {
+      const [a, b] = [at(view, -dx, -dz), at(view, dx, dz)]
+      return [b[0] - a[0], b[1] - a[1]]
+    }
+    const [u, v] = slope(
+      camera,
+      Math.cos(pose.angle) / 10,
+      -Math.sin(pose.angle) / 10
+    )
+    const [ax, ay] = slope(lens, 0.1, 0)
+    const [bx, by] = slope(lens, 0, 0.1)
+    const size = ax * by - ay * bx
+    const angle = Math.atan2(
+      -(ax * v - ay * u) / size,
+      (u * by - v * bx) / size
+    )
+    robot.rotation.y = angle
+    // gira em torno do meio do corpo, que é o ponto acertado acima
+    robot.position.x = x + middle * Math.cos(angle)
+    robot.position.z = z - middle * Math.sin(angle)
   }
 
   /* ---------- percurso ---------- */
@@ -185,8 +253,12 @@ async function start() {
     x: pose.x + (ahead - middle) * Math.cos(pose.angle),
     z: pose.z - (ahead - middle) * Math.sin(pose.angle)
   })
-  // 0 no centro da área, 1 no limite dela
-  const level = ({ x, z }) => Math.hypot(x / area.a, z / area.b)
+  // 0 no centro da área, 1 no limite dela, que tem os cantos arredondados
+  const level = ({ x, z }) => {
+    const deep = z - area.z
+    const wide = Math.max(1, area.a - area.slope * deep)
+    return (((x - area.skew * z) / wide) ** 4 + (deep / area.b) ** 4) ** 0.25
+  }
   // quanto falta girar para apontar para um lugar, pelo lado mais curto
   const aim = ({ x, z }) => {
     const here = spot()
@@ -197,16 +269,16 @@ async function start() {
   // quanto dá para andar em linha reta, para a frente (1) ou de ré (-1)
   function room(way) {
     const { x, z } = spot()
-    const from = [x / area.a, z / area.b]
-    const step = [
-      (way * Math.cos(pose.angle)) / area.a,
-      (-way * Math.sin(pose.angle)) / area.b
-    ]
-    // onde a reta corta o limite da área
-    const size = step[0] ** 2 + step[1] ** 2
-    const along = from[0] * step[0] + from[1] * step[1]
-    const inside = 1 - from[0] ** 2 - from[1] ** 2
-    return (Math.sqrt(Math.max(0, along ** 2 + size * inside)) - along) / size
+    const step = 0.5
+    let free = 0
+    for (let far = step; far < 2 * (area.a + area.b); far += step) {
+      const to = {
+        x: x + way * far * Math.cos(pose.angle),
+        z: z - way * far * Math.sin(pose.angle)
+      }
+      if (level(to) <= 1) free = far
+    }
+    return free
   }
 
   // giro para a esquerda é positivo
@@ -222,7 +294,7 @@ async function start() {
     const free = room(way)
     // sem espaço, antes se vira para o centro
     if (free < Math.min(area.a, area.b) * 0.8) {
-      const turn = aim({ x: 0, z: 0 })
+      const turn = aim({ x: area.skew * area.z, z: area.z })
       deck.push(way > 0 ? 'front' : 'back')
       return spin(way > 0 ? turn : turn - Math.sign(turn || 1) * Math.PI)
     }
@@ -283,28 +355,38 @@ async function start() {
       return { go: act.way * Math.min(act.cruise, act.left * 3), spin: 0 }
     }
     // volta completa: sai em direção ao oval e o segue até completar 360°
-    const RING = 0.85
-    const { a, b } = area
+    const RING = 0.92
+    const { a, b, skew } = area
     const { x, z } = spot()
-    const angle = Math.atan2(-z / b, x / a)
-    const far = level({ x, z })
+    const deep = z - area.z
+    const wide = x - skew * z
+    const angle = Math.atan2(-deep / b, wide / a)
+    const far = Math.hypot(wide / a, deep / b)
     const passed = angle - (act.angle ?? angle)
     act.angle = angle
     if (far > RING / 2)
       act.left -= act.side * Math.atan2(Math.sin(passed), Math.cos(passed))
     if (act.left <= 0) return null
-    const lean = Math.min(1, Math.max(-0.5, 1 - (RING - far) / (RING * 0.6)))
+    const lean = Math.min(1.7, Math.max(-0.5, 1 - (RING - far) / (RING * 0.6)))
     // rumo no círculo de raio 1, esticado para o oval
     const course = (at) => {
       const to = at + (act.side * lean * Math.PI) / 2
-      return Math.atan2(b * Math.sin(to), a * Math.cos(to))
+      return Math.atan2(
+        b * Math.sin(to),
+        a * Math.cos(to) - skew * b * Math.sin(to)
+      )
     }
     const near = (turn) => Math.atan2(Math.sin(turn), Math.cos(turn))
     const miss = near(course(angle) - pose.angle)
     // nas pontas do oval a curva é fechada: diminui a velocidade
     const bend =
       near(course(angle + 0.02) - course(angle - 0.02)) /
-      (0.04 * RING * Math.hypot(a * Math.sin(angle), b * Math.cos(angle)))
+      (0.04 *
+        RING *
+        Math.hypot(
+          a * Math.sin(angle) + skew * b * Math.cos(angle),
+          b * Math.cos(angle)
+        ))
     const cruise = Math.min(act.cruise, 1.8 / Math.abs(bend))
     const go = Math.max(0, Math.cos(miss)) ** 2 * cruise
     return { go, spin: act.side * go * bend + clamp(miss * 3, 2.2) }
@@ -398,7 +480,9 @@ async function start() {
     speed += Math.min(change, Math.max(-change, goal - speed))
     advance(seconds * speed)
     placeCamera()
+    renderer.clear()
     renderer.render(scene, camera)
+    renderer.render(solid, lens)
     const building = seen && !assembly.done()
     if (visible && (goal || speed || building)) request()
     else before = 0
@@ -413,8 +497,9 @@ async function start() {
     // se a área encolheu, o robô não pode ficar fora dela
     const { x, z } = spot()
     const out = Math.max(1, level({ x, z }))
-    pose.x += x / out - x
-    pose.z += z / out - z
+    const to = (z - area.z) / out + area.z
+    pose.x += (x - area.skew * z) / out + area.skew * to - x
+    pose.z += to - z
   }
 
   new ResizeObserver(() => {
@@ -597,14 +682,15 @@ function buildFloor(THREE) {
   shade.renderOrder = -1
   grid.rotation.x = -Math.PI / 2
   shade.rotation.x = -Math.PI / 2
-  const group = new THREE.Group()
-  group.add(grid, shade)
 
   // a linha de tinta da página, repetida sobre o chão na cor que se lê nele
   const ink = stage.querySelector('.floor-ink g')
+  const wall = stage.querySelector('.fold-wall')
+  const next = stage.querySelector('.fold-next')
   const root = document.documentElement
   const floor = {
-    group,
+    grid,
+    shade,
     // as cores vêm do CSS, para seguir o tema
     paint() {
       const style = getComputedStyle(root)
@@ -631,7 +717,8 @@ function buildFloor(THREE) {
         unit
       )
       uniforms.front.value = edge
-      group.position.z = SIZE / 2 - back
+      grid.position.z = SIZE / 2 - back
+      shade.position.z = grid.position.z
       // recorte do papel, de vinco a vinco
       const fall = Math.abs(drop) / 2
       const top = Math.max(fall, height / 2 - rise / x) - drop / 2
@@ -645,6 +732,19 @@ function buildFloor(THREE) {
       stage.style.setProperty(
         '--floor-shape',
         `polygon(${corners.map(([a, b]) => `${a}px ${b}px`).join()})`
+      )
+      // as paredes vão dos vincos até onde a figura começa e acaba; o degradê,
+      // no CSS, as funde com o resto da página
+      const [backLeft, backRight, frontRight, frontLeft] = corners
+      const above = -stage.offsetTop - 48
+      const below = stage.parentElement.offsetHeight - stage.offsetTop
+      wall.setAttribute(
+        'points',
+        [[0, above], [width, above], backRight, backLeft].join(' ')
+      )
+      next.setAttribute(
+        'points',
+        [frontLeft, frontRight, [width, below], [0, below]].join(' ')
       )
       const sheet = document.getElementById('sheet').getBoundingClientRect()
       ink.setAttribute(
