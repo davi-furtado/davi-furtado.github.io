@@ -130,8 +130,9 @@ async function start() {
     return -up * z
   }
 
-  // vista mais de cima, a câmera se afasta para o chão caber até a frente
-  const distanceAt = (pitch) => Math.max(rest, edge / reach(pitch, -1))
+  // vista mais de cima, a câmera se afasta para o chão caber inteiro
+  const distanceAt = (pitch) =>
+    Math.max(rest, edge / reach(pitch, -1), (back * 0.8) / reach(pitch, 1))
 
   // escolhe a distância e a área do robô para o tamanho do quadro
   function frameFloor(width, height) {
@@ -150,7 +151,7 @@ async function start() {
     camera.updateProjectionMatrix()
     const along = Math.cos(HOME)
     rest = Math.max(
-      (GIRTH + 17) / reach(HOME, -1),
+      (GIRTH + 10.5) / reach(HOME, -1),
       (GIRTH + 12) / across + 10 * along
     )
     // no ângulo inicial, a parede ocupa o quarto de cima do quadro
@@ -279,11 +280,31 @@ async function start() {
     x: pose.x + (ahead - middle) * Math.cos(pose.angle),
     z: pose.z - (ahead - middle) * Math.sin(pose.angle)
   })
+  // a área conta com o robô em qualquer direção. Virado para um lado, ele ocupa
+  // menos do que a ponta mais longe: é o que ainda sobra para chegar à borda
+  const slack = (angle) => {
+    const [along, across] = [Math.cos(angle), Math.sin(angle)].map(Math.abs)
+    return {
+      x: GIRTH - half.x * along - half.z * across,
+      z: GIRTH - half.x * across - half.z * along
+    }
+  }
   // 0 no centro da área, 1 no limite dela, que tem os cantos arredondados
-  const level = ({ x, z }) => {
+  const level = ({ x, z }, spare = slack(pose.angle)) => {
     const deep = z - area.z
-    const wide = Math.max(1, area.a - area.slope * deep)
-    return (((x - midway(z)) / wide) ** 4 + (deep / area.b) ** 4) ** 0.25
+    const wide = Math.max(1, area.a - area.slope * deep) + spare.x
+    return (
+      (((x - midway(z)) / wide) ** 6 + (deep / (area.b + spare.z)) ** 6) **
+      (1 / 6)
+    )
+  }
+  // puxa o robô de volta quando ele, ao girar, passaria da borda
+  function stayInside() {
+    const { x, z } = spot()
+    const out = Math.max(1, level({ x, z }))
+    const to = (z - area.z) / out + area.z
+    pose.x += (x - midway(z)) / out + midway(to) - x
+    pose.z += to - z
   }
   // quanto falta girar para apontar para um lugar, pelo lado mais curto
   const aim = ({ x, z }) => {
@@ -324,7 +345,7 @@ async function start() {
       deck.push(way > 0 ? 'front' : 'back')
       return spin(way > 0 ? turn : turn - Math.sign(turn || 1) * Math.PI)
     }
-    const left = free * between(0.75, 1)
+    const left = free * between(0.85, 1)
     return { kind: 'straight', way, left, cruise: between(8, 13), time: 9 }
   }
   // tira a carta de cima; vazio, embaralha de novo sem repetir a última
@@ -381,8 +402,12 @@ async function start() {
       return { go: act.way * Math.min(act.cruise, act.left * 3), spin: 0 }
     }
     // volta completa: sai em direção ao oval e o segue até completar 360°
-    const RING = 0.92
-    const { a, b, skew } = area
+    // na volta ele anda de lado para a borda: passa rente a ela. No fim, entra
+    // um pouco, para ter onde girar
+    const { skew } = area
+    const beside = act.left > 0 ? GIRTH - half.z - 0.5 : 0
+    const [a, b] = [area.a + beside, area.b + beside]
+    const RING = act.left > 0 ? 0.97 : 0.75
     const { x, z } = spot()
     const deep = z - area.z
     const wide = x - midway(z)
@@ -390,9 +415,9 @@ async function start() {
     const far = Math.hypot(wide / a, deep / b)
     const passed = angle - (act.angle ?? angle)
     act.angle = angle
-    if (far > RING / 2)
+    if (act.left > 0 && far > RING / 2)
       act.left -= act.side * Math.atan2(Math.sin(passed), Math.cos(passed))
-    if (act.left <= 0) return null
+    if (act.left <= 0 && level({ x, z }, { x: 0, z: 0 }) < 0.9) return null
     const lean = Math.min(1.7, Math.max(-0.5, 1 - (RING - far) / (RING * 0.6)))
     // rumo no círculo de raio 1, esticado para o oval
     const course = (at) => {
@@ -437,7 +462,8 @@ async function start() {
       }
       // perto do limite, freia antes de chegar nele
       const reach = level(spot(want.go * 0.35))
-      if (reach > level(spot())) {
+      // a volta já acompanha a borda
+      if (act.kind !== 'lap' && reach > level(spot())) {
         const spare = (1 - reach) * Math.min(area.a, area.b)
         want.go *= Math.min(1, Math.max(0, spare + 0.5))
         if (act.kind === 'straight' && spare < 0) act.time = 0
@@ -450,6 +476,7 @@ async function start() {
       pose.x += go * Math.cos(heading)
       pose.z -= go * Math.sin(heading)
       pose.angle += turn
+      stayInside()
       rollWheels(go, turn)
     }
     robot.position.set(pose.x, 0, pose.z)
@@ -521,11 +548,7 @@ async function start() {
   function layout() {
     frameFloor(stage.clientWidth, stage.clientHeight)
     // se a área encolheu, o robô não pode ficar fora dela
-    const { x, z } = spot()
-    const out = Math.max(1, level({ x, z }))
-    const to = (z - area.z) / out + area.z
-    pose.x += (x - midway(z)) / out + midway(to) - x
-    pose.z += to - z
+    stayInside()
   }
 
   new ResizeObserver(() => {
