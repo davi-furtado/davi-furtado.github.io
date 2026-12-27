@@ -416,3 +416,16 @@ setLanguage(searchParams.get('lang') || savedLanguage)
 requestAnimationFrame(() =>
   requestAnimationFrame(() => document.documentElement.classList.add('ready'))
 )
+
+// no papel, o "ler mais" sai aberto também onde o CSS não consegue abrir
+const closed = new Set()
+window.addEventListener('beforeprint', () => {
+  document.querySelectorAll('.story:not([open])').forEach((story) => {
+    closed.add(story)
+    story.open = true
+  })
+})
+window.addEventListener('afterprint', () => {
+  closed.forEach((story) => (story.open = false))
+  closed.clear()
+})

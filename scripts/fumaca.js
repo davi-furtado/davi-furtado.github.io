@@ -60,7 +60,11 @@ for (const width of [320, 390, 768, 1280, 1920]) {
   expect(theme === 'light', 'o botão de tema não mudou o tema')
   // mesa dos projetos: doze lugares, seta, filtro, lista e link direto
   const front = () =>
-    page.$eval('#projectPick', (pick) => pick.selectedOptions[0].text)
+    page.$eval(
+      '.steer .pick',
+      (box) =>
+        `${box.querySelector('#projectSeat').textContent} ${box.querySelector('select').selectedOptions[0].text}`
+    )
   const seats = (await page.$$('.entry:not(.off)')).length
   expect(seats === 12, `${seats} projetos na mesa`)
   await page.click('.step.next')
@@ -72,9 +76,31 @@ for (const width of [320, 390, 768, 1280, 1920]) {
     box.x >= 0 && box.x + box.width <= width,
     'o projeto da frente está fora da tela'
   )
+  // o notebook abre quando se chega nele e continua aberto
+  await page.$eval('#table', (table) =>
+    table.scrollIntoView({ behavior: 'instant' })
+  )
+  await page.waitForTimeout(1500)
+  const lid = (id) =>
+    page.$eval(`#${id} .laptop`, (it) => it.style.getPropertyValue('--open'))
+  expect((await lid('pyletree')) === '1.000', 'o notebook da frente não abriu')
+  expect((await lid('bisca')) === '0.000', 'um notebook abriu antes da hora')
+  // cinco setas seguidas andam cinco lugares
+  await page.focus('.entries')
+  for (let i = 0; i < 5; i += 1) await page.keyboard.press('ArrowRight')
+  await page.waitForTimeout(1500)
+  expect(
+    /^7\/12 /.test(await front()),
+    `cinco setas pararam em ${await front()}`
+  )
+  expect((await lid('pyletree')) === '1.000', 'o notebook fechou de novo')
   await page.selectOption('#techFilter', { label: 'React (1)' })
   await page.waitForTimeout(300)
   expect(/^1\/1 /.test(await front()), `com o filtro ficou ${await front()}`)
+  expect(
+    /[?&]tech=react\b/.test(page.url()),
+    'o filtro não foi para o endereço'
+  )
   await page.click('#listButton')
   await page.selectOption('#techFilter', '')
   expect(await page.isVisible('#minicurso-fastapi h3'), 'a lista não abriu')
