@@ -29,6 +29,7 @@
   --rule: #182040;
   --rule-major: #26315c;
   --ink: #a3b8ff;
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5' fill='none' stroke='%23a3b8ff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --ink-deep: #cdd8ff;
   --on-ink: #10162f;
   --text: #e8ecfb;
@@ -65,6 +66,7 @@
   --rule: #e2ebfa;
   --rule-major: #c9daf4;
   --ink: #1d3fbf;
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5' fill='none' stroke='%231d3fbf' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --ink-deep: #142a85;
   --on-ink: #fff;
   --text: #141b3a;
@@ -1028,7 +1030,18 @@ button.talk {
 .pick select {
   width: 100%;
   max-width: 19rem;
-  padding: 6px 10px;
+  padding: 6px 40px 6px 14px;
+  /* seta própria: a do navegador fica colada na borda */
+  appearance: none;
+  background: var(--arrow) right 14px center / 12px 8px no-repeat var(--paper);
+  text-overflow: ellipsis;
+}
+
+@media (forced-colors: active) {
+  .pick select {
+    appearance: auto;
+    background-image: none;
+  }
 }
 
 .plain {
@@ -2644,7 +2657,8 @@ button.talk {
     width: 44px;
   }
   .steer select {
-    padding-inline: 6px 2px;
+    padding-inline: 8px 26px;
+    background-position: right 9px center;
     font-size: 0.9rem;
   }
   .lang button {
