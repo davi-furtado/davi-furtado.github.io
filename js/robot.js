@@ -494,7 +494,7 @@ async function start() {
   let held = false
   let speed = 0
   let timer = 0
-  const REST = 3000
+  const REST = 2000
   const EASE = 0.35
   const moving = () => !still.matches && seen && !held && assembly.done()
   // só na primeira vez que o robô aparece; sem animação, já vem montado
