@@ -29,6 +29,7 @@ await new Promise((resolve) => server.listen(0, resolve))
 const address = `http://localhost:${server.address().port}/`
 
 const problems = []
+
 const browser = await chromium.launch({
   channel: process.env.CI ? 'chrome' : undefined,
   executablePath: process.env.CHROME_PATH,
@@ -57,6 +58,32 @@ for (const width of [320, 390, 768, 1280, 1920]) {
   await page.waitForTimeout(800)
   const theme = await page.getAttribute('html', 'data-theme')
   expect(theme === 'light', 'o botão de tema não mudou o tema')
+  // mesa dos projetos: doze lugares, seta, filtro, lista e link direto
+  const front = () =>
+    page.$eval('#projectPick', (pick) => pick.selectedOptions[0].text)
+  const seats = (await page.$$('.entry:not(.off)')).length
+  expect(seats === 12, `${seats} projetos na mesa`)
+  await page.click('.step.next')
+  await page.waitForTimeout(1200)
+  expect(/^2\/12 /.test(await front()), `a seta parou em ${await front()}`)
+  const text = page.locator('.entry:nth-child(2) .button')
+  const box = await text.boundingBox()
+  expect(
+    box.x >= 0 && box.x + box.width <= width,
+    'o projeto da frente está fora da tela'
+  )
+  await page.selectOption('#techFilter', { label: 'React (1)' })
+  await page.waitForTimeout(300)
+  expect(/^1\/1 /.test(await front()), `com o filtro ficou ${await front()}`)
+  await page.click('#listButton')
+  await page.selectOption('#techFilter', '')
+  expect(await page.isVisible('#minicurso-fastapi h3'), 'a lista não abriu')
+  await page.click('#listButton')
+  const chip = page.locator('.tech li[data-uses] >> nth=0')
+  await chip.locator('button').click()
+  await chip.locator('.uses a >> nth=1').click()
+  await page.waitForTimeout(300)
+  expect(/PyleTree/.test(await front()), 'o link da tecnologia não abriu')
   await page.locator('.stage').scrollIntoViewIfNeeded()
   // 300 é a largura de um canvas em que ninguém desenhou
   await page.waitForFunction(

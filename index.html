@@ -279,7 +279,7 @@
                   >
                   <span
                     data-pt="Instituto Federal Fluminense, Bom Jesus do Itabapoana (RJ)"
-                    data-en="Instituto Federal Fluminense, a federal school in Brazil"
+                    data-en="Instituto Federal Fluminense, a federal school in Bom Jesus do Itabapoana (RJ), Brazil"
                     >Instituto Federal Fluminense, Bom Jesus do Itabapoana
                     (RJ)</span
                   >
@@ -394,1386 +394,1501 @@
                 >Projetos</span
               >
             </h2>
-            <p class="filter" id="projectFilter" tabindex="-1" hidden>
-              <span data-pt="Projetos com" data-en="Projects with"
-                >Projetos com</span
-              >
-              <strong></strong>
-              <button type="button" data-pt="Mostrar todos" data-en="Show all">
-                Mostrar todos
+          </div>
+          <div class="table" id="table">
+            <div class="wrap tools" hidden>
+              <label class="pick"
+                ><span data-pt="Tecnologia" data-en="Technology"
+                  >Tecnologia</span
+                ><select id="techFilter"></select
+              ></label>
+              <div class="steer">
+                <button
+                  class="step prev"
+                  type="button"
+                  aria-label="Projeto anterior"
+                  data-label-pt="Projeto anterior"
+                  data-label-en="Previous project"
+                >
+                  ‹
+                </button>
+                <label class="pick"
+                  ><span data-pt="Projeto" data-en="Project">Projeto</span
+                  ><select id="projectPick"></select
+                ></label>
+                <button
+                  class="step next"
+                  type="button"
+                  aria-label="Próximo projeto"
+                  data-label-pt="Próximo projeto"
+                  data-label-en="Next project"
+                >
+                  ›
+                </button>
+              </div>
+              <button class="plain" id="listButton" type="button">
+                <span data-pt="Ver em lista" data-en="See as a list"
+                  >Ver em lista</span
+                >
               </button>
-              <a
-                href="#skills"
-                data-pt="Voltar às tecnologias"
-                data-en="Back to technologies"
-                >Voltar às tecnologias</a
-              >
-            </p>
-            <div class="entries">
-              <article
-                class="entry full"
-                data-project="algoritmo-fisico"
-                data-ink
-              >
-                <span class="stamp" data-pt="Código" data-en="Code"
-                  >Código</span
-                >
-                <h3 data-pt="Algoritmo Físico" data-en="Physical Algorithm">
-                  Algoritmo Físico
-                </h3>
-                <div class="desk">
-                  <a
-                    class="laptop"
-                    href="https://github.com/davi-furtado/algoritmo-fisico#readme"
-                    target="_blank"
-                    rel="noopener"
-                    tabindex="-1"
-                    aria-hidden="true"
-                    ><span class="deck"></span
-                    ><span class="lid"
-                      ><picture
-                        ><source
-                          srcset="assets/previews/algoritmo-fisico.jxl"
-                          type="image/jxl" />
-                        <img
-                          src="assets/previews/algoritmo-fisico.webp"
-                          alt="README do projeto Algoritmo Físico no GitHub"
-                          data-alt-pt="README do projeto Algoritmo Físico no GitHub"
-                          data-alt-en="README of Algoritmo Físico on GitHub"
-                          width="960"
-                          height="558"
-                          loading="lazy" /></picture></span
-                  ></a>
-                  <ul class="pile">
-                    <li class="tongue">
-                      <img
-                        src="assets/flags/brazil.svg"
-                        alt=""
-                        width="24"
-                        height="24"
-                        loading="lazy"
-                      /><span aria-hidden="true">PT</span
-                      ><span
-                        class="visually-hidden"
-                        data-pt="Projeto em português"
-                        data-en="Project in Portuguese"
-                        >Projeto em português</span
-                      >
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/python.svg"
-                        alt="Python"
-                        title="Python"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/fastapi.svg"
-                        alt="FastAPI"
-                        title="FastAPI"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/react.svg"
-                        alt="React"
-                        title="React"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/javascript.svg"
-                        alt="JavaScript"
-                        title="JavaScript"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                  </ul>
-                </div>
-                <figure class="snapshot">
-                  <picture
-                    ><source srcset="assets/coninf-2026.jxl" type="image/jxl" />
-                    <img
-                      src="assets/coninf-2026.jpg"
-                      alt="Davi de pé ao lado do telão com o slide de objetivo do projeto"
-                      data-alt-pt="Davi de pé ao lado do telão com o slide de objetivo do projeto"
-                      data-alt-en="Davi standing next to the projector screen, which shows the slide with the goal of the project"
-                      width="1200"
-                      height="663"
-                  /></picture>
-                  <figcaption
-                    data-pt="Apresentando o projeto no 10º CONINF, no IFF Itaperuna"
-                    data-en="Presenting the project at the 10th CONINF, at IFF Itaperuna"
-                  >
-                    Apresentando o projeto no 10º CONINF, no IFF Itaperuna
-                  </figcaption>
-                </figure>
-                <p
-                  data-pt="Ajuda crianças a aprender a programar com as mãos: o aluno monta um algoritmo com blocos físicos e tira uma foto. O programa reconhece os marcadores ArUco das peças, escreve o pseudocódigo, converte para Python, roda e explica os erros. Tem API em FastAPI e interface em React. Foi testado com 11 estudantes do Ensino Fundamental e apresentado, em 2026, na XIV Mostra do Conhecimento do IFF Bom Jesus, na XVIII Mostra de Extensão UENF UFF IFF e X UFRRJ e no 10º CONINF, no IFF Itaperuna."
-                  data-en="Helps children learn to program with their hands: students build an algorithm with physical blocks and take a photo. The program recognizes the ArUco markers on the pieces, writes the pseudocode, converts it to Python, runs it, and explains the errors. It has a FastAPI API and a React interface. It was tested with 11 elementary and middle school students and presented in 2026 at three academic showcases: the 14th Mostra do Conhecimento (IFF Bom Jesus), the 18th UENF UFF IFF and 10th UFRRJ Extension Showcase, and the 10th CONINF (IFF Itaperuna)."
-                >
-                  Ajuda crianças a aprender a programar com as mãos: o aluno
-                  monta um algoritmo com blocos físicos e tira uma foto. O
-                  programa reconhece os marcadores ArUco das peças, escreve o
-                  pseudocódigo, converte para Python, roda e explica os erros.
-                  Tem API em FastAPI e interface em React. Foi testado com 11
-                  estudantes do Ensino Fundamental e apresentado, em 2026, na
-                  XIV Mostra do Conhecimento do IFF Bom Jesus, na XVIII Mostra
-                  de Extensão UENF UFF IFF e X UFRRJ e no 10º CONINF, no IFF
-                  Itaperuna.
-                </p>
-                <p
-                  class="made"
-                  data-pt="Bolsa do CNPq, de setembro de 2025 a agosto de 2026. Sou o autor principal do código."
-                  data-en="CNPq (Brazilian research council) scholarship, September 2025 to August 2026. I am the main author of the code."
-                >
-                  Bolsa do CNPq, de setembro de 2025 a agosto de 2026. Sou o
-                  autor principal do código.
-                </p>
-                <div class="links">
-                  <a
-                    class="button"
-                    href="https://github.com/davi-furtado/algoritmo-fisico"
-                    target="_blank"
-                    rel="noopener"
-                    data-pt="Ver código"
-                    data-en="View code"
-                    >Ver código</a
-                  ><a
-                    class="link"
-                    href="#article"
-                    data-pt="Ver o artigo"
-                    data-en="See the article"
-                    >Ver o artigo</a
-                  >
-                </div>
-              </article>
-              <article class="entry wide" data-project="pyletree" data-ink>
-                <span class="stamp" data-pt="No ar" data-en="Live">No ar</span>
-                <h3>PyleTree</h3>
-                <div class="desk">
-                  <a
-                    class="laptop"
-                    href="https://davi-furtado.github.io/pyletree/"
-                    target="_blank"
-                    rel="noopener"
-                    tabindex="-1"
-                    aria-hidden="true"
-                  >
-                    <span class="deck"></span>
-                    <span class="lid"
-                      ><picture
-                        ><source
-                          srcset="assets/previews/pyletree.jxl"
-                          type="image/jxl" />
-                        <img
-                          src="assets/previews/pyletree.webp"
-                          alt="Documentação do PyleTree, com o comando de instalação"
-                          data-alt-pt="Documentação do PyleTree, com o comando de instalação"
-                          data-alt-en="PyleTree documentation, with the install command"
-                          width="960"
-                          height="558"
-                          loading="lazy" /></picture></span
-                  ></a>
-                  <ul class="pile">
-                    <li class="tongue">
-                      <img
-                        src="assets/flags/united-states.svg"
-                        alt=""
-                        width="24"
-                        height="24"
-                        loading="lazy"
-                      /><span aria-hidden="true">EN</span
-                      ><span
-                        class="visually-hidden"
-                        data-pt="Projeto em inglês"
-                        data-en="Project in English"
-                        >Projeto em inglês</span
-                      >
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/python.svg"
-                        alt="Python"
-                        title="Python"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/json.svg"
-                        alt="JSON"
-                        title="JSON"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                    <li>CLI</li>
-                  </ul>
-                </div>
-                <p
-                  data-pt="Mostra no terminal a árvore de pastas de um projeto e também serve como biblioteca Python. Está no PyPI, o catálogo oficial de pacotes Python, com mais de 15 versões publicadas. É um fork do RP Tree, de Leodanis Pozo Ramos; acrescentei filtros, suporte a .gitignore, ordenação, tamanhos e saída em JSON."
-                  data-en="Shows a project's folder tree in the terminal and also works as a Python library. It is on PyPI, the official Python package index, with more than 15 published versions. It is a fork of RP Tree, by Leodanis Pozo Ramos; I added filters, .gitignore support, sorting, sizes, and JSON output."
-                >
-                  Mostra no terminal a árvore de pastas de um projeto e também
-                  serve como biblioteca Python. Está no PyPI, o catálogo oficial
-                  de pacotes Python, com mais de 15 versões publicadas. É um
-                  fork do RP Tree, de Leodanis Pozo Ramos; acrescentei filtros,
-                  suporte a .gitignore, ordenação, tamanhos e saída em JSON.
-                </p>
-                <p
-                  class="made"
-                  data-pt="Minha parte: desde abril de 2026."
-                  data-en="My part: since April 2026."
-                >
-                  Minha parte: desde abril de 2026.
-                </p>
-                <div class="links">
-                  <a
-                    class="button"
-                    href="https://davi-furtado.github.io/pyletree/"
-                    target="_blank"
-                    rel="noopener"
-                    data-pt="Ver documentação"
-                    data-en="View docs"
-                    >Ver documentação</a
-                  ><a
-                    class="link"
-                    href="https://github.com/davi-furtado/pyletree"
-                    target="_blank"
-                    rel="noopener"
-                    data-pt="Ver código"
-                    data-en="View code"
-                    >Ver código</a
-                  ><a
-                    class="link"
-                    href="https://pypi.org/project/pyletree/"
-                    target="_blank"
-                    rel="noopener"
-                    >PyPI</a
-                  >
-                </div>
-              </article>
-              <article class="entry wide" data-project="pdfit" data-ink>
-                <span class="stamp" data-pt="No ar" data-en="Live">No ar</span>
-                <h3>PDFit</h3>
-                <div class="desk">
-                  <a
-                    class="laptop"
-                    href="https://davi-furtado.github.io/PDFit/"
-                    target="_blank"
-                    rel="noopener"
-                    tabindex="-1"
-                    aria-hidden="true"
-                  >
-                    <span class="deck"></span>
-                    <span class="lid"
-                      ><picture
-                        ><source
-                          srcset="assets/previews/pdfit.jxl"
-                          type="image/jxl" />
-                        <img
-                          src="assets/previews/pdfit.webp"
-                          alt="Tela inicial do PDFit"
-                          data-alt-pt="Tela inicial do PDFit"
-                          data-alt-en="PDFit home screen"
-                          width="960"
-                          height="558"
-                          loading="lazy" /></picture></span
-                  ></a>
-                  <ul class="pile">
-                    <li class="tongue">
-                      <img
-                        src="assets/flags/brazil.svg"
-                        alt=""
-                        width="24"
-                        height="24"
-                        loading="lazy"
-                      /><span aria-hidden="true">PT</span
-                      ><span
-                        class="visually-hidden"
-                        data-pt="Projeto em português"
-                        data-en="Project in Portuguese"
-                        >Projeto em português</span
-                      >
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/astro.svg"
-                        alt="Astro"
-                        title="Astro"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/javascript.svg"
-                        alt="JavaScript"
-                        title="JavaScript"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/bootstrap.svg"
-                        alt="Bootstrap"
-                        title="Bootstrap"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                    <li>
-                      <span>html2pdf<wbr />.js</span>
-                    </li>
-                  </ul>
-                </div>
-                <p
-                  data-pt="Para personal trainers: monta fichas de treino e avaliações físicas, com medidas e imagens, e gera o PDF no próprio navegador, sem enviar os dados do aluno a um servidor. Feito com Astro, JavaScript e Bootstrap."
-                  data-en="For personal trainers: builds workout plans and physical assessments, with measurements and images, and generates the PDF in the browser itself, without sending client data to a server. Built with Astro, JavaScript, and Bootstrap."
-                >
-                  Para personal trainers: monta fichas de treino e avaliações
-                  físicas, com medidas e imagens, e gera o PDF no próprio
-                  navegador, sem enviar os dados do aluno a um servidor. Feito
-                  com Astro, JavaScript e Bootstrap.
-                </p>
-                <p
-                  class="made"
-                  data-pt="Projeto individual, desde setembro de 2026."
-                  data-en="Solo project, since September 2026."
-                >
-                  Projeto individual, desde setembro de 2026.
-                </p>
-                <div class="links">
-                  <a
-                    class="button"
-                    href="https://davi-furtado.github.io/PDFit/"
-                    target="_blank"
-                    rel="noopener"
-                    data-pt="Acessar site"
-                    data-en="Visit site"
-                    >Acessar site</a
-                  ><a
-                    class="link"
-                    href="https://github.com/davi-furtado/PDFit"
-                    target="_blank"
-                    rel="noopener"
-                    data-pt="Ver código"
-                    data-en="View code"
-                    >Ver código</a
-                  >
-                </div>
-              </article>
-              <article class="entry wide" data-project="faltometro" data-ink>
-                <span class="stamp" data-pt="No ar" data-en="Live">No ar</span>
-                <h3 data-pt="Faltômetro" data-en="Attendance Calculator">
-                  Faltômetro
-                </h3>
-                <div class="desk">
-                  <a
-                    class="laptop"
-                    href="https://davi-furtado.github.io/faltometro/"
-                    target="_blank"
-                    rel="noopener"
-                    tabindex="-1"
-                    aria-hidden="true"
-                  >
-                    <span class="deck"></span>
-                    <span class="lid"
-                      ><picture
-                        ><source
-                          srcset="assets/previews/faltometro.jxl"
-                          type="image/jxl" />
-                        <img
-                          src="assets/previews/faltometro.webp"
-                          alt="Resultado no Faltômetro: dentro do limite, ainda pode faltar 12 aulas"
-                          data-alt-pt="Resultado no Faltômetro: dentro do limite, ainda pode faltar 12 aulas"
-                          data-alt-en="Faltômetro result: within the limit, 12 more classes can be missed"
-                          width="960"
-                          height="558"
-                          loading="lazy" /></picture></span
-                  ></a>
-                  <ul class="pile">
-                    <li class="tongue">
-                      <img
-                        src="assets/flags/brazil.svg"
-                        alt=""
-                        width="24"
-                        height="24"
-                        loading="lazy"
-                      /><span aria-hidden="true">PT</span
-                      ><span
-                        class="visually-hidden"
-                        data-pt="Projeto em português"
-                        data-en="Project in Portuguese"
-                        >Projeto em português</span
-                      >
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/html5.svg"
-                        alt="HTML"
-                        title="HTML"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/css3.svg"
-                        alt="CSS"
-                        title="CSS"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/javascript.svg"
-                        alt="JavaScript"
-                        title="JavaScript"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/bootstrap.svg"
-                        alt="Bootstrap"
-                        title="Bootstrap"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                  </ul>
-                </div>
-                <p
-                  data-pt="Calculadora web que mostra quantas aulas o aluno ainda pode perder, a partir das faltas, das aulas dadas e do total, com limite ajustável. Feita com JavaScript e Bootstrap."
-                  data-en="A web calculator that shows how many classes a student can still miss, based on absences, classes held, and total classes, with an adjustable limit. Built with JavaScript and Bootstrap."
-                >
-                  Calculadora web que mostra quantas aulas o aluno ainda pode
-                  perder, a partir das faltas, das aulas dadas e do total, com
-                  limite ajustável. Feita com JavaScript e Bootstrap.
-                </p>
-                <p
-                  class="made"
-                  data-pt="Projeto individual, desde outubro de 2026."
-                  data-en="Solo project, since October 2026."
-                >
-                  Projeto individual, desde outubro de 2026.
-                </p>
-                <div class="links">
-                  <a
-                    class="button"
-                    href="https://davi-furtado.github.io/faltometro/"
-                    target="_blank"
-                    rel="noopener"
-                    data-pt="Acessar site"
-                    data-en="Visit site"
-                    >Acessar site</a
-                  ><a
-                    class="link"
-                    href="https://github.com/davi-furtado/faltometro"
-                    target="_blank"
-                    rel="noopener"
-                    data-pt="Ver código"
-                    data-en="View code"
-                    >Ver código</a
-                  >
-                </div>
-              </article>
-              <article
-                class="entry wide"
-                data-project="wiki-romantica"
-                data-ink
-              >
-                <span class="stamp" data-pt="No ar" data-en="Live">No ar</span>
-                <h3>Wiki Romântica</h3>
-                <div class="desk">
-                  <a
-                    class="laptop"
-                    href="https://davi-furtado.github.io/wiki-romantica/"
-                    target="_blank"
-                    rel="noopener"
-                    tabindex="-1"
-                    aria-hidden="true"
-                  >
-                    <span class="deck"></span>
-                    <span class="lid"
-                      ><picture
-                        ><source
-                          srcset="assets/previews/wiki-romantica.jxl"
-                          type="image/jxl" />
-                        <img
-                          src="assets/previews/wiki-romantica.webp"
-                          alt="Página sobre Castro Alves na Wiki Romântica"
-                          data-alt-pt="Página sobre Castro Alves na Wiki Romântica"
-                          data-alt-en="Page about the poet Castro Alves on Wiki Romântica"
-                          width="960"
-                          height="558"
-                          loading="lazy" /></picture></span
-                  ></a>
-                  <ul class="pile">
-                    <li class="tongue">
-                      <img
-                        src="assets/flags/brazil.svg"
-                        alt=""
-                        width="24"
-                        height="24"
-                        loading="lazy"
-                      /><span aria-hidden="true">PT</span
-                      ><span
-                        class="visually-hidden"
-                        data-pt="Projeto em português"
-                        data-en="Project in Portuguese"
-                        >Projeto em português</span
-                      >
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/astro.svg"
-                        alt="Astro"
-                        title="Astro"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/html5.svg"
-                        alt="HTML"
-                        title="HTML"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/css3.svg"
-                        alt="CSS"
-                        title="CSS"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/bootstrap.svg"
-                        alt="Bootstrap"
-                        title="Bootstrap"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                  </ul>
-                </div>
-                <p
-                  data-pt="Wiki sobre as três gerações do Romantismo em verso no Brasil, feita com Astro e Bootstrap para as disciplinas de Desenvolvimento de Software e de Literatura."
-                  data-en="A wiki about the three generations of Brazilian Romantic poetry, built with Astro and Bootstrap for the Software Development and Literature classes."
-                >
-                  Wiki sobre as três gerações do Romantismo em verso no Brasil,
-                  feita com Astro e Bootstrap para as disciplinas de
-                  Desenvolvimento de Software e de Literatura.
-                </p>
-                <p
-                  class="made"
-                  data-pt="Trabalho escolar com Arthur Figueiredo Mozella e Nicolas Mangefeste Caldas, desde setembro de 2026."
-                  data-en="School project with Arthur Figueiredo Mozella and Nicolas Mangefeste Caldas, since September 2026."
-                >
-                  Trabalho escolar com Arthur Figueiredo Mozella e Nicolas
-                  Mangefeste Caldas, desde setembro de 2026.
-                </p>
-                <div class="links">
-                  <a
-                    class="button"
-                    href="https://davi-furtado.github.io/wiki-romantica/"
-                    target="_blank"
-                    rel="noopener"
-                    data-pt="Acessar site"
-                    data-en="Visit site"
-                    >Acessar site</a
-                  ><a
-                    class="link"
-                    href="https://github.com/davi-furtado/wiki-romantica"
-                    target="_blank"
-                    rel="noopener"
-                    data-pt="Ver código"
-                    data-en="View code"
-                    >Ver código</a
-                  >
-                </div>
-              </article>
-              <article class="entry" data-project="portfolio" data-ink>
-                <span class="stamp" data-pt="No ar" data-en="Live">No ar</span>
-                <h3 data-pt="Este portfólio" data-en="This portfolio">
-                  Este portfólio
-                </h3>
-                <div class="desk">
-                  <div class="laptop">
-                    <span class="deck"></span
-                    ><span class="lid"
-                      ><picture
-                        ><source
-                          srcset="assets/previews/portfolio.jxl"
-                          type="image/jxl" />
-                        <img
-                          src="assets/previews/portfolio.webp"
-                          alt="Primeira tela deste portfólio"
-                          data-alt-pt="Primeira tela deste portfólio"
-                          data-alt-en="First screen of this portfolio"
-                          width="960"
-                          height="558"
-                          loading="lazy" /></picture
-                    ></span>
-                  </div>
-                  <ul class="pile">
-                    <li class="tongue">
-                      <img
-                        src="assets/flags/brazil.svg"
-                        alt=""
-                        width="24"
-                        height="24"
-                        loading="lazy"
-                      /><img
-                        src="assets/flags/united-states.svg"
-                        alt=""
-                        width="24"
-                        height="24"
-                        loading="lazy"
-                      /><span aria-hidden="true">PT/EN</span
-                      ><span
-                        class="visually-hidden"
-                        data-pt="Projeto em português e inglês"
-                        data-en="Project in Portuguese and English"
-                        >Projeto em português e inglês</span
-                      >
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/html5.svg"
-                        alt="HTML"
-                        title="HTML"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/css3.svg"
-                        alt="CSS"
-                        title="CSS"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/javascript.svg"
-                        alt="JavaScript"
-                        title="JavaScript"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/threejs.svg"
-                        alt="three.js"
-                        title="three.js"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                  </ul>
-                </div>
-                <p
-                  data-pt="Este site, em português e inglês, com modo claro e escuro. Feito com HTML, CSS e JavaScript, sem framework; o robô e os blocos em 3D usam three.js."
-                  data-en="This website, in Portuguese and English, with light and dark modes. Built with HTML, CSS, and JavaScript, no framework; the 3D robot and blocks use three.js."
-                >
-                  Este site, em português e inglês, com modo claro e escuro.
-                  Feito com HTML, CSS e JavaScript, sem framework; o robô e os
-                  blocos em 3D usam three.js.
-                </p>
-                <p
-                  class="made"
-                  data-pt="Projeto individual, desde setembro de 2026."
-                  data-en="Solo project, since September 2026."
-                >
-                  Projeto individual, desde setembro de 2026.
-                </p>
-                <div class="links">
-                  <a
-                    class="button"
-                    href="https://github.com/davi-furtado/davi-furtado.github.io"
-                    target="_blank"
-                    rel="noopener"
-                    data-pt="Ver código"
-                    data-en="View code"
-                    >Ver código</a
-                  >
-                </div>
-              </article>
-              <article class="entry" data-project="letrimax" data-ink>
-                <span class="stamp" data-pt="Código" data-en="Code"
-                  >Código</span
-                >
-                <h3>LETRIMAX</h3>
-                <div class="desk">
-                  <a
-                    class="laptop"
-                    href="https://github.com/davi-furtado/LETRIMAX#readme"
-                    target="_blank"
-                    rel="noopener"
-                    tabindex="-1"
-                    aria-hidden="true"
-                    ><span class="deck"></span
-                    ><span class="lid"
-                      ><picture
-                        ><source
-                          srcset="assets/previews/letrimax.jxl"
-                          type="image/jxl" />
-                        <img
-                          src="assets/previews/letrimax.webp"
-                          alt="README do projeto LETRIMAX no GitHub"
-                          data-alt-pt="README do projeto LETRIMAX no GitHub"
-                          data-alt-en="README of LETRIMAX on GitHub"
-                          width="960"
-                          height="558"
-                          loading="lazy" /></picture></span
-                  ></a>
-                  <ul class="pile">
-                    <li class="tongue">
-                      <img
-                        src="assets/flags/brazil.svg"
-                        alt=""
-                        width="24"
-                        height="24"
-                        loading="lazy"
-                      /><span aria-hidden="true">PT</span
-                      ><span
-                        class="visually-hidden"
-                        data-pt="Projeto em português"
-                        data-en="Project in Portuguese"
-                        >Projeto em português</span
-                      >
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/python.svg"
-                        alt="Python"
-                        title="Python"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                  </ul>
-                </div>
-                <p
-                  data-pt="Jogo no estilo do Wordle, em Python: descubra a palavra de cinco letras em até seis tentativas, com pistas visuais para as letras certas e as fora de posição."
-                  data-en="A Wordle-style game in Python: guess the five-letter word in up to six attempts, with visual clues for the right letters and the misplaced ones."
-                >
-                  Jogo no estilo do Wordle, em Python: descubra a palavra de
-                  cinco letras em até seis tentativas, com pistas visuais para
-                  as letras certas e as fora de posição.
-                </p>
-                <p
-                  class="made"
-                  data-pt="Projeto individual, de setembro de 2025 a setembro de 2026."
-                  data-en="Solo project, September 2025 to September 2026."
-                >
-                  Projeto individual, de setembro de 2025 a setembro de 2026.
-                </p>
-                <div class="links">
-                  <a
-                    class="button"
-                    href="https://github.com/davi-furtado/LETRIMAX"
-                    target="_blank"
-                    rel="noopener"
-                    data-pt="Ver código"
-                    data-en="View code"
-                    >Ver código</a
-                  >
-                </div>
-              </article>
-              <article class="entry" data-project="youtube-downloader" data-ink>
-                <span class="stamp" data-pt="Código" data-en="Code"
-                  >Código</span
-                >
-                <h3>YouTube Downloader</h3>
-                <div class="desk">
-                  <a
-                    class="laptop"
-                    href="https://github.com/davi-furtado/youtube-downloader#readme"
-                    target="_blank"
-                    rel="noopener"
-                    tabindex="-1"
-                    aria-hidden="true"
-                    ><span class="deck"></span
-                    ><span class="lid"
-                      ><picture
-                        ><source
-                          srcset="assets/previews/youtube-downloader.jxl"
-                          type="image/jxl" />
-                        <img
-                          src="assets/previews/youtube-downloader.webp"
-                          alt="README do projeto YouTube Downloader no GitHub"
-                          data-alt-pt="README do projeto YouTube Downloader no GitHub"
-                          data-alt-en="README of YouTube Downloader on GitHub"
-                          width="960"
-                          height="558"
-                          loading="lazy" /></picture></span
-                  ></a>
-                  <ul class="pile">
-                    <li class="tongue">
-                      <img
-                        src="assets/flags/united-states.svg"
-                        alt=""
-                        width="24"
-                        height="24"
-                        loading="lazy"
-                      /><span aria-hidden="true">EN</span
-                      ><span
-                        class="visually-hidden"
-                        data-pt="Projeto em inglês"
-                        data-en="Project in English"
-                        >Projeto em inglês</span
-                      >
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/python.svg"
-                        alt="Python"
-                        title="Python"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                    <li>yt-dlp</li>
-                  </ul>
-                </div>
-                <p
-                  data-pt="Aplicativo desktop em Python que baixa vídeos (MP4) ou só o áudio (M4A, com capa) do YouTube, avulsos ou em playlists, até três ao mesmo tempo. Tem interface gráfica e um executável único para Windows."
-                  data-en="A Python desktop app that downloads YouTube videos (MP4) or just the audio (M4A, with cover art), one by one or as playlists, up to three at a time. It has a graphical interface and a single Windows executable."
-                >
-                  Aplicativo desktop em Python que baixa vídeos (MP4) ou só o
-                  áudio (M4A, com capa) do YouTube, avulsos ou em playlists, até
-                  três ao mesmo tempo. Tem interface gráfica e um executável
-                  único para Windows.
-                </p>
-                <p
-                  class="made"
-                  data-pt="Projeto individual, de novembro de 2026."
-                  data-en="Solo project, November 2026."
-                >
-                  Projeto individual, de novembro de 2026.
-                </p>
-                <div class="links">
-                  <a
-                    class="button"
-                    href="https://github.com/davi-furtado/youtube-downloader"
-                    target="_blank"
-                    rel="noopener"
-                    data-pt="Ver código"
-                    data-en="View code"
-                    >Ver código</a
-                  >
-                </div>
-              </article>
-              <article class="entry" data-project="bisca" data-ink>
-                <span class="stamp" data-pt="Código" data-en="Code"
-                  >Código</span
-                >
-                <h3>Bisca</h3>
-                <div class="desk">
-                  <a
-                    class="laptop"
-                    href="https://github.com/davi-furtado/bisca#readme"
-                    target="_blank"
-                    rel="noopener"
-                    tabindex="-1"
-                    aria-hidden="true"
-                    ><span class="deck"></span
-                    ><span class="lid"
-                      ><picture
-                        ><source
-                          srcset="assets/previews/bisca.jxl"
-                          type="image/jxl" />
-                        <img
-                          src="assets/previews/bisca.webp"
-                          alt="README do projeto Bisca no GitHub"
-                          data-alt-pt="README do projeto Bisca no GitHub"
-                          data-alt-en="README of Bisca on GitHub"
-                          width="960"
-                          height="558"
-                          loading="lazy" /></picture></span
-                  ></a>
-                  <ul class="pile">
-                    <li class="tongue">
-                      <img
-                        src="assets/flags/brazil.svg"
-                        alt=""
-                        width="24"
-                        height="24"
-                        loading="lazy"
-                      /><span aria-hidden="true">PT</span
-                      ><span
-                        class="visually-hidden"
-                        data-pt="Projeto em português"
-                        data-en="Project in Portuguese"
-                        >Projeto em português</span
-                      >
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/python.svg"
-                        alt="Python"
-                        title="Python"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                    <li>Terminal</li>
-                  </ul>
-                </div>
-                <p
-                  data-pt="Jogo de cartas Bisca para terminal, em Python: jogue contra o computador, acompanhe a pontuação e use o modo de depuração para ver as cartas e as decisões do adversário."
-                  data-en="The Bisca card game for the terminal, in Python: play against the computer, track the score, and use debug mode to see the opponent's cards and decisions."
-                >
-                  Jogo de cartas Bisca para terminal, em Python: jogue contra o
-                  computador, acompanhe a pontuação e use o modo de depuração
-                  para ver as cartas e as decisões do adversário.
-                </p>
-                <p
-                  class="made"
-                  data-pt="Projeto individual, desde novembro de 2026."
-                  data-en="Solo project, since November 2026."
-                >
-                  Projeto individual, desde novembro de 2026.
-                </p>
-                <div class="links">
-                  <a
-                    class="button"
-                    href="https://github.com/davi-furtado/bisca"
-                    target="_blank"
-                    rel="noopener"
-                    data-pt="Ver código"
-                    data-en="View code"
-                    >Ver código</a
-                  >
-                </div>
-              </article>
-              <article class="entry" data-project="ppr" data-ink>
-                <span class="stamp" data-pt="Código" data-en="Code"
-                  >Código</span
-                >
-                <h3>PPR Courses Downloader</h3>
-                <div class="desk">
-                  <a
-                    class="laptop"
-                    href="https://github.com/davi-furtado/ppr-courses-downloader#readme"
-                    target="_blank"
-                    rel="noopener"
-                    tabindex="-1"
-                    aria-hidden="true"
-                    ><span class="deck"></span
-                    ><span class="lid"
-                      ><picture
-                        ><source
-                          srcset="assets/previews/ppr-courses-downloader.jxl"
-                          type="image/jxl" />
-                        <img
-                          src="assets/previews/ppr-courses-downloader.webp"
-                          alt="README do projeto PPR Courses Downloader no GitHub"
-                          data-alt-pt="README do projeto PPR Courses Downloader no GitHub"
-                          data-alt-en="README of PPR Courses Downloader on GitHub"
-                          width="960"
-                          height="558"
-                          loading="lazy" /></picture></span
-                  ></a>
-                  <ul class="pile">
-                    <li class="tongue">
-                      <img
-                        src="assets/flags/united-states.svg"
-                        alt=""
-                        width="24"
-                        height="24"
-                        loading="lazy"
-                      /><span aria-hidden="true">EN</span
-                      ><span
-                        class="visually-hidden"
-                        data-pt="Projeto em inglês"
-                        data-en="Project in English"
-                        >Projeto em inglês</span
-                      >
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/python.svg"
-                        alt="Python"
-                        title="Python"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/selenium.svg"
-                        alt="Selenium"
-                        title="Selenium"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/sqlite.svg"
-                        alt="SQLite"
-                        title="SQLite"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                  </ul>
-                </div>
-                <p
-                  data-pt="Ferramenta em Python que baixa e organiza o material dos cursos do Padre Paulo Ricardo e permite pesquisar por palavra em todas as aulas, com Selenium e SQLite. É um fork do projeto de Vitor Azevedo Padovani; acrescentei a interface gráfica, o download dos PDFs, os textos em Markdown e o índice de cada curso."
-                  data-en="A Python tool that downloads and organizes the material from Padre Paulo Ricardo courses and lets you search every lesson by keyword, with Selenium and SQLite. It is a fork of Vitor Azevedo Padovani's project; I added the graphical interface, PDF downloads, Markdown texts, and an index for each course."
-                >
-                  Ferramenta em Python que baixa e organiza o material dos
-                  cursos do Padre Paulo Ricardo e permite pesquisar por palavra
-                  em todas as aulas, com Selenium e SQLite. É um fork do projeto
-                  de Vitor Azevedo Padovani; acrescentei a interface gráfica, o
-                  download dos PDFs, os textos em Markdown e o índice de cada
-                  curso.
-                </p>
-                <p
-                  class="made"
-                  data-pt="Minha parte: desde outubro de 2026."
-                  data-en="My part: since October 2026."
-                >
-                  Minha parte: desde outubro de 2026.
-                </p>
-                <div class="links">
-                  <a
-                    class="button"
-                    href="https://github.com/davi-furtado/ppr-courses-downloader"
-                    target="_blank"
-                    rel="noopener"
-                    data-pt="Ver código"
-                    data-en="View code"
-                    >Ver código</a
-                  >
-                </div>
-              </article>
-              <article class="entry" data-project="minicurso-pandas" data-ink>
-                <span class="stamp" data-pt="Código" data-en="Code"
-                  >Código</span
-                >
-                <h3 data-pt="Minicurso de Pandas" data-en="Pandas Mini-course">
-                  Minicurso de Pandas
-                </h3>
-                <div class="desk">
-                  <a
-                    class="laptop"
-                    href="https://github.com/davi-furtado/minicurso-pandas#readme"
-                    target="_blank"
-                    rel="noopener"
-                    tabindex="-1"
-                    aria-hidden="true"
-                    ><span class="deck"></span
-                    ><span class="lid"
-                      ><picture
-                        ><source
-                          srcset="assets/previews/minicurso-pandas.jxl"
-                          type="image/jxl" />
-                        <img
-                          src="assets/previews/minicurso-pandas.webp"
-                          alt="README do minicurso de Pandas no GitHub"
-                          data-alt-pt="README do minicurso de Pandas no GitHub"
-                          data-alt-en="README of the Pandas mini-course on GitHub"
-                          width="960"
-                          height="558"
-                          loading="lazy" /></picture></span
-                  ></a>
-                  <ul class="pile">
-                    <li class="tongue">
-                      <img
-                        src="assets/flags/brazil.svg"
-                        alt=""
-                        width="24"
-                        height="24"
-                        loading="lazy"
-                      /><span aria-hidden="true">PT</span
-                      ><span
-                        class="visually-hidden"
-                        data-pt="Projeto em português"
-                        data-en="Project in Portuguese"
-                        >Projeto em português</span
-                      >
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/python.svg"
-                        alt="Python"
-                        title="Python"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/pandas.svg"
-                        alt="Pandas"
-                        title="Pandas"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                  </ul>
-                </div>
-                <p
-                  data-pt="Material introdutório sobre análise e manipulação de dados com Python e Pandas, cobrindo DataFrames, planilhas, seleção, limpeza, agrupamento e combinação de dados."
-                  data-en="Introductory material about data analysis and manipulation with Python and Pandas, covering DataFrames, spreadsheets, selection, cleaning, grouping, and combining data."
-                >
-                  Material introdutório sobre análise e manipulação de dados com
-                  Python e Pandas, cobrindo DataFrames, planilhas, seleção,
-                  limpeza, agrupamento e combinação de dados.
-                </p>
-                <p
-                  class="made"
-                  data-pt="Ministrado com Gabriel de Almeida Dias em 2025, na XIII Mostra do Conhecimento do IFF Bom Jesus."
-                  data-en="Taught with Gabriel de Almeida Dias in 2025, at the 13th Mostra do Conhecimento (IFF Bom Jesus)."
-                >
-                  Ministrado com Gabriel de Almeida Dias em 2025, na XIII Mostra
-                  do Conhecimento do IFF Bom Jesus.
-                </p>
-                <div class="links">
-                  <a
-                    class="button"
-                    href="https://github.com/davi-furtado/minicurso-pandas"
-                    target="_blank"
-                    rel="noopener"
-                    data-pt="Ver código"
-                    data-en="View code"
-                    >Ver código</a
-                  >
-                </div>
-              </article>
-              <article class="entry" data-project="minicurso-fastapi" data-ink>
-                <span class="stamp" data-pt="Código" data-en="Code"
-                  >Código</span
-                >
-                <h3
-                  data-pt="Minicurso de FastAPI"
-                  data-en="FastAPI Mini-course"
-                >
-                  Minicurso de FastAPI
-                </h3>
-                <div class="desk">
-                  <a
-                    class="laptop"
-                    href="https://github.com/davi-furtado/minicurso-fastapi#readme"
-                    target="_blank"
-                    rel="noopener"
-                    tabindex="-1"
-                    aria-hidden="true"
-                    ><span class="deck"></span
-                    ><span class="lid"
-                      ><picture
-                        ><source
-                          srcset="assets/previews/minicurso-fastapi.jxl"
-                          type="image/jxl" />
-                        <img
-                          src="assets/previews/minicurso-fastapi.webp"
-                          alt="README do minicurso de FastAPI no GitHub"
-                          data-alt-pt="README do minicurso de FastAPI no GitHub"
-                          data-alt-en="README of the FastAPI mini-course on GitHub"
-                          width="960"
-                          height="558"
-                          loading="lazy" /></picture></span
-                  ></a>
-                  <ul class="pile">
-                    <li class="tongue">
-                      <img
-                        src="assets/flags/brazil.svg"
-                        alt=""
-                        width="24"
-                        height="24"
-                        loading="lazy"
-                      /><span aria-hidden="true">PT</span
-                      ><span
-                        class="visually-hidden"
-                        data-pt="Projeto em português"
-                        data-en="Project in Portuguese"
-                        >Projeto em português</span
-                      >
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/python.svg"
-                        alt="Python"
-                        title="Python"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/fastapi.svg"
-                        alt="FastAPI"
-                        title="FastAPI"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                    <li class="logo">
-                      <img
-                        src="assets/icons/json.svg"
-                        alt="JSON"
-                        title="JSON"
-                        width="32"
-                        height="32"
-                        loading="lazy"
-                      />
-                    </li>
-                    <li>REST</li>
-                  </ul>
-                </div>
-                <p
-                  data-pt="Material prático de introdução a APIs REST, HTTP, JSON e FastAPI, com a construção de uma API de tarefas em Python."
-                  data-en="Hands-on introductory material about REST APIs, HTTP, JSON, and FastAPI, building a task API in Python."
-                >
-                  Material prático de introdução a APIs REST, HTTP, JSON e
-                  FastAPI, com a construção de uma API de tarefas em Python.
-                </p>
-                <p
-                  class="made"
-                  data-pt="Ministrado com Gabriel de Almeida Dias em 2026, na XIV Mostra do Conhecimento do IFF Bom Jesus."
-                  data-en="Taught with Gabriel de Almeida Dias in 2026, at the 14th Mostra do Conhecimento (IFF Bom Jesus)."
-                >
-                  Ministrado com Gabriel de Almeida Dias em 2026, na XIV Mostra
-                  do Conhecimento do IFF Bom Jesus.
-                </p>
-                <div class="links">
-                  <a
-                    class="button"
-                    href="https://github.com/davi-furtado/minicurso-fastapi"
-                    target="_blank"
-                    rel="noopener"
-                    data-pt="Ver código"
-                    data-en="View code"
-                    >Ver código</a
-                  >
-                </div>
-              </article>
-
-              <article class="entry soon" data-ink>
-                <h3
-                  data-pt="Algo novo vem por aí..."
-                  data-en="Something new is coming..."
-                >
-                  Algo novo vem por aí...
-                </h3>
-                <p
-                  data-pt="Estou trabalhando em novas ideias e projetos. Dá para acompanhar pelo meu GitHub."
-                  data-en="I am working on new ideas and projects. You can follow along on my GitHub."
-                >
-                  Estou trabalhando em novas ideias e projetos. Dá para
-                  acompanhar pelo meu GitHub.
-                </p>
-                <div class="links">
-                  <a
-                    class="link"
-                    href="https://github.com/davi-furtado"
-                    target="_blank"
-                    rel="noopener"
-                    data-pt="Ver meu GitHub"
-                    data-en="View my GitHub"
-                    >Ver meu GitHub</a
-                  >
-                </div>
-              </article>
+              <p class="visually-hidden" id="tableStatus" role="status"></p>
             </div>
-            <p class="paper paper-more">
-              <strong data-pt="Outros no GitHub:" data-en="Others on GitHub:"
-                >Outros no GitHub:</strong
+            <div class="scene">
+              <canvas aria-hidden="true"></canvas>
+              <div class="entries">
+                <article
+                  class="entry"
+                  id="algoritmo-fisico"
+                  data-project="algoritmo-fisico"
+                >
+                  <div class="desk">
+                    <a
+                      class="laptop"
+                      href="https://github.com/davi-furtado/algoritmo-fisico#readme"
+                      target="_blank"
+                      rel="noopener"
+                      tabindex="-1"
+                      aria-hidden="true"
+                      ><span class="deck"></span
+                      ><span class="lid"
+                        ><picture
+                          ><source
+                            srcset="assets/previews/algoritmo-fisico.jxl"
+                            type="image/jxl" />
+                          <img
+                            src="assets/previews/algoritmo-fisico.webp"
+                            alt="README do projeto Algoritmo Físico no GitHub"
+                            data-alt-pt="README do projeto Algoritmo Físico no GitHub"
+                            data-alt-en="README of Algoritmo Físico on GitHub"
+                            width="960"
+                            height="558"
+                            loading="lazy" /></picture></span
+                    ></a>
+                    <ul class="pile">
+                      <li class="tongue">
+                        <img
+                          src="assets/flags/brazil.svg"
+                          alt=""
+                          width="24"
+                          height="24"
+                          loading="lazy"
+                        /><span aria-hidden="true">PT</span
+                        ><span
+                          class="visually-hidden"
+                          data-pt="Projeto em português"
+                          data-en="Project in Portuguese"
+                          >Projeto em português</span
+                        >
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/python.svg"
+                          alt="Python"
+                          title="Python"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/fastapi.svg"
+                          alt="FastAPI"
+                          title="FastAPI"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/react.svg"
+                          alt="React"
+                          title="React"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/javascript.svg"
+                          alt="JavaScript"
+                          title="JavaScript"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="card">
+                    <span class="stamp" data-pt="Código" data-en="Code"
+                      >Código</span
+                    >
+                    <h3 data-pt="Algoritmo Físico" data-en="Physical Algorithm">
+                      Algoritmo Físico
+                    </h3>
+                    <div class="links">
+                      <a
+                        class="button"
+                        href="https://github.com/davi-furtado/algoritmo-fisico"
+                        target="_blank"
+                        rel="noopener"
+                        data-pt="Ver código"
+                        data-en="View code"
+                        >Ver código</a
+                      ><a
+                        class="link"
+                        href="#article"
+                        data-pt="Ver o artigo"
+                        data-en="See the article"
+                        >Ver o artigo</a
+                      >
+                    </div>
+                    <div class="about-it">
+                      <p
+                        data-pt="Para crianças aprenderem a programar com as mãos: o aluno monta um algoritmo com blocos físicos e tira uma foto. O programa reconhece as peças, escreve o pseudocódigo, converte para Python, roda e explica os erros. Foi testado com 11 estudantes do Ensino Fundamental."
+                        data-en="For children to learn programming with their hands: students build an algorithm with physical blocks and take a photo. The program recognizes the pieces, writes the pseudocode, converts it to Python, runs it, and explains the errors. It was tested with 11 elementary and middle school students."
+                      >
+                        Para crianças aprenderem a programar com as mãos: o
+                        aluno monta um algoritmo com blocos físicos e tira uma
+                        foto. O programa reconhece as peças, escreve o
+                        pseudocódigo, converte para Python, roda e explica os
+                        erros. Foi testado com 11 estudantes do Ensino
+                        Fundamental.
+                      </p>
+                      <p
+                        class="made"
+                        data-pt="Bolsa do CNPq, de setembro de 2025 a agosto de 2026. Sou o autor principal do código."
+                        data-en="CNPq (Brazilian research council) scholarship, September 2025 to August 2026. I am the main author of the code."
+                      >
+                        Bolsa do CNPq, de setembro de 2025 a agosto de 2026. Sou
+                        o autor principal do código.
+                      </p>
+                      <details class="story">
+                        <summary>
+                          <span
+                            data-pt="A dificuldade, a equipe e as apresentações"
+                            data-en="The challenge, the team and the showcases"
+                            >A dificuldade, a equipe e as apresentações</span
+                          >
+                        </summary>
+                        <p
+                          data-pt="A maior dificuldade era ler os blocos. O plano era reconhecer o texto com visão computacional e corrigir os erros com IA, o que seria inviável. Dei a ideia de pôr em cada bloco um marcador ArUco, um quadrado parecido com um QR code: a leitura ficou mais fácil e a IA deixou de ser necessária."
+                          data-en="The hardest part was reading the blocks. The plan was to recognize the text with computer vision and fix the mistakes with AI, which was not feasible. I came up with the idea of putting an ArUco marker, a square similar to a QR code, on each block: reading became easier and AI was no longer needed."
+                        >
+                          A maior dificuldade era ler os blocos. O plano era
+                          reconhecer o texto com visão computacional e corrigir
+                          os erros com IA, o que seria inviável. Dei a ideia de
+                          pôr em cada bloco um marcador ArUco, um quadrado
+                          parecido com um QR code: a leitura ficou mais fácil e
+                          a IA deixou de ser necessária.
+                        </p>
+                        <p
+                          data-pt="Carlos Eduardo de Oliveira Barbosa fez o design dos blocos e dos problemas. Gabriel de Almeida Dias ajudou com os problemas, as apresentações e os testes. A API é em FastAPI e a interface, em React."
+                          data-en="Carlos Eduardo de Oliveira Barbosa designed the blocks and the problems. Gabriel de Almeida Dias helped with the problems, the presentations and the tests. The API uses FastAPI and the interface uses React."
+                        >
+                          Carlos Eduardo de Oliveira Barbosa fez o design dos
+                          blocos e dos problemas. Gabriel de Almeida Dias ajudou
+                          com os problemas, as apresentações e os testes. A API
+                          é em FastAPI e a interface, em React.
+                        </p>
+                        <p
+                          data-pt="Em 2026, o projeto passou pela XIV Mostra do Conhecimento do IFF Bom Jesus, pela XVIII Mostra de Extensão UENF UFF IFF e X UFRRJ e pelo 10º CONINF, no IFF Itaperuna. A orientadora Ianne Lima Nogueira também o apresentou no IHC, simpósio brasileiro sobre pessoas e computadores, em Quixadá (CE)."
+                          data-en="In 2026 the project was shown at the 14th Mostra do Conhecimento (IFF Bom Jesus), the 18th UENF UFF IFF and 10th UFRRJ Extension Showcase, and the 10th CONINF (IFF Itaperuna). Our advisor Ianne Lima Nogueira also presented it at IHC, the Brazilian symposium on people and computers, in Quixadá, Ceará."
+                        >
+                          Em 2026, o projeto passou pela XIV Mostra do
+                          Conhecimento do IFF Bom Jesus, pela XVIII Mostra de
+                          Extensão UENF UFF IFF e X UFRRJ e pelo 10º CONINF, no
+                          IFF Itaperuna. A orientadora Ianne Lima Nogueira
+                          também o apresentou no IHC, simpósio brasileiro sobre
+                          pessoas e computadores, em Quixadá (CE).
+                        </p>
+                        <div class="links">
+                          <a
+                            class="link"
+                            href="assets/certificados/mostra-de-extensao-uenf-2026.pdf"
+                            target="_blank"
+                            rel="noopener"
+                            data-pt="Certificado da Mostra de Extensão"
+                            data-en="Extension Showcase certificate (in Portuguese)"
+                            >Certificado da Mostra de Extensão</a
+                          ><a
+                            class="link"
+                            href="assets/certificados/ihc-2026.pdf"
+                            target="_blank"
+                            rel="noopener"
+                            data-pt="Certificado do IHC 2026"
+                            data-en="IHC 2026 certificate (in Portuguese)"
+                            >Certificado do IHC 2026</a
+                          >
+                        </div>
+                      </details>
+                      <figure class="snapshot">
+                        <picture
+                          ><source
+                            srcset="assets/coninf-2026.jxl"
+                            type="image/jxl" />
+                          <img
+                            src="assets/coninf-2026.jpg"
+                            alt="Davi de pé ao lado do telão com o slide de objetivo do projeto"
+                            data-alt-pt="Davi de pé ao lado do telão com o slide de objetivo do projeto"
+                            data-alt-en="Davi standing next to the projector screen, which shows the slide with the goal of the project"
+                            width="1200"
+                            height="663"
+                            loading="lazy"
+                        /></picture>
+                        <figcaption
+                          data-pt="Apresentando o projeto no 10º CONINF, no IFF Itaperuna"
+                          data-en="Presenting the project at the 10th CONINF, at IFF Itaperuna"
+                        >
+                          Apresentando o projeto no 10º CONINF, no IFF Itaperuna
+                        </figcaption>
+                      </figure>
+                    </div>
+                  </div>
+                </article>
+                <article class="entry" id="pyletree" data-project="pyletree">
+                  <div class="desk">
+                    <a
+                      class="laptop"
+                      href="https://davi-furtado.github.io/pyletree/"
+                      target="_blank"
+                      rel="noopener"
+                      tabindex="-1"
+                      aria-hidden="true"
+                    >
+                      <span class="deck"></span>
+                      <span class="lid"
+                        ><picture
+                          ><source
+                            srcset="assets/previews/pyletree.jxl"
+                            type="image/jxl" />
+                          <img
+                            src="assets/previews/pyletree.webp"
+                            alt="Documentação do PyleTree, com o comando de instalação"
+                            data-alt-pt="Documentação do PyleTree, com o comando de instalação"
+                            data-alt-en="PyleTree documentation, with the install command"
+                            width="960"
+                            height="558"
+                            loading="lazy" /></picture></span
+                    ></a>
+                    <ul class="pile">
+                      <li class="tongue">
+                        <img
+                          src="assets/flags/united-states.svg"
+                          alt=""
+                          width="24"
+                          height="24"
+                          loading="lazy"
+                        /><span aria-hidden="true">EN</span
+                        ><span
+                          class="visually-hidden"
+                          data-pt="Projeto em inglês"
+                          data-en="Project in English"
+                          >Projeto em inglês</span
+                        >
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/python.svg"
+                          alt="Python"
+                          title="Python"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/json.svg"
+                          alt="JSON"
+                          title="JSON"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                      <li>CLI</li>
+                    </ul>
+                  </div>
+                  <div class="card">
+                    <span class="stamp" data-pt="No ar" data-en="Live"
+                      >No ar</span
+                    >
+                    <h3>PyleTree</h3>
+                    <div class="links">
+                      <a
+                        class="button"
+                        href="https://davi-furtado.github.io/pyletree/"
+                        target="_blank"
+                        rel="noopener"
+                        data-pt="Ver documentação"
+                        data-en="View docs"
+                        >Ver documentação</a
+                      ><a
+                        class="link"
+                        href="https://github.com/davi-furtado/pyletree"
+                        target="_blank"
+                        rel="noopener"
+                        data-pt="Ver código"
+                        data-en="View code"
+                        >Ver código</a
+                      ><a
+                        class="link"
+                        href="https://pypi.org/project/pyletree/"
+                        target="_blank"
+                        rel="noopener"
+                        >PyPI</a
+                      >
+                    </div>
+                    <div class="about-it">
+                      <p
+                        data-pt="Para ver a estrutura de pastas de um projeto sem sair da linha de comando (CLI). Também serve como biblioteca Python e está no PyPI, o catálogo oficial de pacotes Python, com mais de 15 versões publicadas. É um fork (cópia de um projeto aberto que continuei) do RP Tree, de Leodanis Pozo Ramos: acrescentei filtros, suporte a .gitignore, ordenação, tamanhos e saída em JSON."
+                        data-en="To see a project's folder structure without leaving the command line (CLI). It also works as a Python library and is on PyPI, the official Python package index, with more than 15 published versions. It is a fork (a copy of an open project that I carried on) of RP Tree, by Leodanis Pozo Ramos: I added filters, .gitignore support, sorting, sizes, and JSON output."
+                      >
+                        Para ver a estrutura de pastas de um projeto sem sair da
+                        linha de comando (CLI). Também serve como biblioteca
+                        Python e está no PyPI, o catálogo oficial de pacotes
+                        Python, com mais de 15 versões publicadas. É um fork
+                        (cópia de um projeto aberto que continuei) do RP Tree,
+                        de Leodanis Pozo Ramos: acrescentei filtros, suporte a
+                        .gitignore, ordenação, tamanhos e saída em JSON.
+                      </p>
+                      <p
+                        class="made"
+                        data-pt="Minha parte: desde abril de 2026."
+                        data-en="My part: since April 2026."
+                      >
+                        Minha parte: desde abril de 2026.
+                      </p>
+                    </div>
+                  </div>
+                </article>
+                <article class="entry" id="pdfit" data-project="pdfit">
+                  <div class="desk">
+                    <a
+                      class="laptop"
+                      href="https://davi-furtado.github.io/PDFit/"
+                      target="_blank"
+                      rel="noopener"
+                      tabindex="-1"
+                      aria-hidden="true"
+                    >
+                      <span class="deck"></span>
+                      <span class="lid"
+                        ><picture
+                          ><source
+                            srcset="assets/previews/pdfit.jxl"
+                            type="image/jxl" />
+                          <img
+                            src="assets/previews/pdfit.webp"
+                            alt="Tela inicial do PDFit"
+                            data-alt-pt="Tela inicial do PDFit"
+                            data-alt-en="PDFit home screen"
+                            width="960"
+                            height="558"
+                            loading="lazy" /></picture></span
+                    ></a>
+                    <ul class="pile">
+                      <li class="tongue">
+                        <img
+                          src="assets/flags/brazil.svg"
+                          alt=""
+                          width="24"
+                          height="24"
+                          loading="lazy"
+                        /><span aria-hidden="true">PT</span
+                        ><span
+                          class="visually-hidden"
+                          data-pt="Projeto em português"
+                          data-en="Project in Portuguese"
+                          >Projeto em português</span
+                        >
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/astro.svg"
+                          alt="Astro"
+                          title="Astro"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/javascript.svg"
+                          alt="JavaScript"
+                          title="JavaScript"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/bootstrap.svg"
+                          alt="Bootstrap"
+                          title="Bootstrap"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="card">
+                    <span class="stamp" data-pt="No ar" data-en="Live"
+                      >No ar</span
+                    >
+                    <h3>PDFit</h3>
+                    <div class="links">
+                      <a
+                        class="button"
+                        href="https://davi-furtado.github.io/PDFit/"
+                        target="_blank"
+                        rel="noopener"
+                        data-pt="Acessar site"
+                        data-en="Visit site"
+                        >Acessar site</a
+                      ><a
+                        class="link"
+                        href="https://github.com/davi-furtado/PDFit"
+                        target="_blank"
+                        rel="noopener"
+                        data-pt="Ver código"
+                        data-en="View code"
+                        >Ver código</a
+                      >
+                    </div>
+                    <div class="about-it">
+                      <p
+                        data-pt="Para personal trainers padronizarem fichas de treino e avaliações físicas: junta medidas e imagens e gera o PDF no próprio navegador, sem enviar os dados do aluno a um servidor. Feito com Astro, JavaScript e Bootstrap."
+                        data-en="For personal trainers to standardize workout plans and physical assessments: it brings together measurements and images and creates the PDF in the browser itself, without sending client data to a server. Built with Astro, JavaScript and Bootstrap."
+                      >
+                        Para personal trainers padronizarem fichas de treino e
+                        avaliações físicas: junta medidas e imagens e gera o PDF
+                        no próprio navegador, sem enviar os dados do aluno a um
+                        servidor. Feito com Astro, JavaScript e Bootstrap.
+                      </p>
+                      <p
+                        class="made"
+                        data-pt="Projeto individual, desde setembro de 2026."
+                        data-en="Solo project, since September 2026."
+                      >
+                        Projeto individual, desde setembro de 2026.
+                      </p>
+                    </div>
+                  </div>
+                </article>
+                <article
+                  class="entry"
+                  id="faltometro"
+                  data-project="faltometro"
+                >
+                  <div class="desk">
+                    <a
+                      class="laptop"
+                      href="https://davi-furtado.github.io/faltometro/"
+                      target="_blank"
+                      rel="noopener"
+                      tabindex="-1"
+                      aria-hidden="true"
+                    >
+                      <span class="deck"></span>
+                      <span class="lid"
+                        ><picture
+                          ><source
+                            srcset="assets/previews/faltometro.jxl"
+                            type="image/jxl" />
+                          <img
+                            src="assets/previews/faltometro.webp"
+                            alt="Resultado no Faltômetro: dentro do limite, ainda pode faltar 12 aulas"
+                            data-alt-pt="Resultado no Faltômetro: dentro do limite, ainda pode faltar 12 aulas"
+                            data-alt-en="Faltômetro result: within the limit, 12 more classes can be missed"
+                            width="960"
+                            height="558"
+                            loading="lazy" /></picture></span
+                    ></a>
+                    <ul class="pile">
+                      <li class="tongue">
+                        <img
+                          src="assets/flags/brazil.svg"
+                          alt=""
+                          width="24"
+                          height="24"
+                          loading="lazy"
+                        /><span aria-hidden="true">PT</span
+                        ><span
+                          class="visually-hidden"
+                          data-pt="Projeto em português"
+                          data-en="Project in Portuguese"
+                          >Projeto em português</span
+                        >
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/html5.svg"
+                          alt="HTML"
+                          title="HTML"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/css3.svg"
+                          alt="CSS"
+                          title="CSS"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/javascript.svg"
+                          alt="JavaScript"
+                          title="JavaScript"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/bootstrap.svg"
+                          alt="Bootstrap"
+                          title="Bootstrap"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="card">
+                    <span class="stamp" data-pt="No ar" data-en="Live"
+                      >No ar</span
+                    >
+                    <h3 data-pt="Faltômetro" data-en="Attendance Calculator">
+                      Faltômetro
+                    </h3>
+                    <div class="links">
+                      <a
+                        class="button"
+                        href="https://davi-furtado.github.io/faltometro/"
+                        target="_blank"
+                        rel="noopener"
+                        data-pt="Acessar site"
+                        data-en="Visit site"
+                        >Acessar site</a
+                      ><a
+                        class="link"
+                        href="https://github.com/davi-furtado/faltometro"
+                        target="_blank"
+                        rel="noopener"
+                        data-pt="Ver código"
+                        data-en="View code"
+                        >Ver código</a
+                      >
+                    </div>
+                    <div class="about-it">
+                      <p
+                        data-pt="Para saber quantas aulas ainda dá para perder: faz a conta a partir das faltas, das aulas dadas e do total, com limite ajustável. Feito com JavaScript e Bootstrap."
+                        data-en="To find out how many classes a student can still miss: it does the math from absences, classes taught and the total, with an adjustable limit. Built with JavaScript and Bootstrap."
+                      >
+                        Para saber quantas aulas ainda dá para perder: faz a
+                        conta a partir das faltas, das aulas dadas e do total,
+                        com limite ajustável. Feito com JavaScript e Bootstrap.
+                      </p>
+                      <p
+                        class="made"
+                        data-pt="Projeto individual, desde outubro de 2026."
+                        data-en="Solo project, since October 2026."
+                      >
+                        Projeto individual, desde outubro de 2026.
+                      </p>
+                    </div>
+                  </div>
+                </article>
+                <article
+                  class="entry"
+                  id="wiki-romantica"
+                  data-project="wiki-romantica"
+                >
+                  <div class="desk">
+                    <a
+                      class="laptop"
+                      href="https://davi-furtado.github.io/wiki-romantica/"
+                      target="_blank"
+                      rel="noopener"
+                      tabindex="-1"
+                      aria-hidden="true"
+                    >
+                      <span class="deck"></span>
+                      <span class="lid"
+                        ><picture
+                          ><source
+                            srcset="assets/previews/wiki-romantica.jxl"
+                            type="image/jxl" />
+                          <img
+                            src="assets/previews/wiki-romantica.webp"
+                            alt="Página sobre Castro Alves na Wiki Romântica"
+                            data-alt-pt="Página sobre Castro Alves na Wiki Romântica"
+                            data-alt-en="Page about the poet Castro Alves on Wiki Romântica"
+                            width="960"
+                            height="558"
+                            loading="lazy" /></picture></span
+                    ></a>
+                    <ul class="pile">
+                      <li class="tongue">
+                        <img
+                          src="assets/flags/brazil.svg"
+                          alt=""
+                          width="24"
+                          height="24"
+                          loading="lazy"
+                        /><span aria-hidden="true">PT</span
+                        ><span
+                          class="visually-hidden"
+                          data-pt="Projeto em português"
+                          data-en="Project in Portuguese"
+                          >Projeto em português</span
+                        >
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/astro.svg"
+                          alt="Astro"
+                          title="Astro"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/html5.svg"
+                          alt="HTML"
+                          title="HTML"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/css3.svg"
+                          alt="CSS"
+                          title="CSS"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/bootstrap.svg"
+                          alt="Bootstrap"
+                          title="Bootstrap"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="card">
+                    <span class="stamp" data-pt="No ar" data-en="Live"
+                      >No ar</span
+                    >
+                    <h3>Wiki Romântica</h3>
+                    <div class="links">
+                      <a
+                        class="button"
+                        href="https://davi-furtado.github.io/wiki-romantica/"
+                        target="_blank"
+                        rel="noopener"
+                        data-pt="Acessar site"
+                        data-en="Visit site"
+                        >Acessar site</a
+                      ><a
+                        class="link"
+                        href="https://github.com/davi-furtado/wiki-romantica"
+                        target="_blank"
+                        rel="noopener"
+                        data-pt="Ver código"
+                        data-en="View code"
+                        >Ver código</a
+                      >
+                    </div>
+                    <div class="about-it">
+                      <p
+                        data-pt="Wiki sobre as três gerações do Romantismo em verso no Brasil, feita com Astro e Bootstrap para as disciplinas de Desenvolvimento de Software e de Literatura."
+                        data-en="A wiki about the three generations of Brazilian Romantic poetry, built with Astro and Bootstrap for the Software Development and Literature classes."
+                      >
+                        Wiki sobre as três gerações do Romantismo em verso no
+                        Brasil, feita com Astro e Bootstrap para as disciplinas
+                        de Desenvolvimento de Software e de Literatura.
+                      </p>
+                      <p
+                        class="made"
+                        data-pt="Trabalho escolar com Arthur Figueiredo Mozella e Nicolas Mangefeste Caldas, desde setembro de 2026."
+                        data-en="School project with Arthur Figueiredo Mozella and Nicolas Mangefeste Caldas, since September 2026."
+                      >
+                        Trabalho escolar com Arthur Figueiredo Mozella e Nicolas
+                        Mangefeste Caldas, desde setembro de 2026.
+                      </p>
+                    </div>
+                  </div>
+                </article>
+                <article class="entry" id="portfolio" data-project="portfolio">
+                  <div class="desk">
+                    <div class="laptop">
+                      <span class="deck"></span
+                      ><span class="lid"
+                        ><picture
+                          ><source
+                            srcset="assets/previews/portfolio.jxl"
+                            type="image/jxl" />
+                          <img
+                            src="assets/previews/portfolio.webp"
+                            alt="Primeira tela deste portfólio"
+                            data-alt-pt="Primeira tela deste portfólio"
+                            data-alt-en="First screen of this portfolio"
+                            width="960"
+                            height="558"
+                            loading="lazy" /></picture
+                      ></span>
+                    </div>
+                    <ul class="pile">
+                      <li class="tongue">
+                        <img
+                          src="assets/flags/brazil.svg"
+                          alt=""
+                          width="24"
+                          height="24"
+                          loading="lazy"
+                        /><img
+                          src="assets/flags/united-states.svg"
+                          alt=""
+                          width="24"
+                          height="24"
+                          loading="lazy"
+                        /><span aria-hidden="true">PT/EN</span
+                        ><span
+                          class="visually-hidden"
+                          data-pt="Projeto em português e inglês"
+                          data-en="Project in Portuguese and English"
+                          >Projeto em português e inglês</span
+                        >
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/html5.svg"
+                          alt="HTML"
+                          title="HTML"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/css3.svg"
+                          alt="CSS"
+                          title="CSS"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/javascript.svg"
+                          alt="JavaScript"
+                          title="JavaScript"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/threejs.svg"
+                          alt="three.js"
+                          title="three.js"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="card">
+                    <span class="stamp" data-pt="No ar" data-en="Live"
+                      >No ar</span
+                    >
+                    <h3 data-pt="Este portfólio" data-en="This portfolio">
+                      Este portfólio
+                    </h3>
+                    <div class="links">
+                      <a
+                        class="button"
+                        href="https://github.com/davi-furtado/davi-furtado.github.io"
+                        target="_blank"
+                        rel="noopener"
+                        data-pt="Ver código"
+                        data-en="View code"
+                        >Ver código</a
+                      >
+                    </div>
+                    <div class="about-it">
+                      <p
+                        data-pt="Este site, em português e inglês, com modo claro e escuro. Feito com HTML, CSS e JavaScript, sem framework; o robô em 3D usa three.js."
+                        data-en="This website, in Portuguese and English, with light and dark modes. Built with HTML, CSS, and JavaScript, no framework; the 3D robot uses three.js."
+                      >
+                        Este site, em português e inglês, com modo claro e
+                        escuro. Feito com HTML, CSS e JavaScript, sem framework;
+                        o robô em 3D usa three.js.
+                      </p>
+                      <p
+                        class="made"
+                        data-pt="Projeto individual, desde setembro de 2026."
+                        data-en="Solo project, since September 2026."
+                      >
+                        Projeto individual, desde setembro de 2026.
+                      </p>
+                    </div>
+                  </div>
+                </article>
+                <article class="entry" id="letrimax" data-project="letrimax">
+                  <div class="desk">
+                    <a
+                      class="laptop"
+                      href="https://github.com/davi-furtado/LETRIMAX#readme"
+                      target="_blank"
+                      rel="noopener"
+                      tabindex="-1"
+                      aria-hidden="true"
+                      ><span class="deck"></span
+                      ><span class="lid"
+                        ><picture
+                          ><source
+                            srcset="assets/previews/letrimax.jxl"
+                            type="image/jxl" />
+                          <img
+                            src="assets/previews/letrimax.webp"
+                            alt="README do projeto LETRIMAX no GitHub"
+                            data-alt-pt="README do projeto LETRIMAX no GitHub"
+                            data-alt-en="README of LETRIMAX on GitHub"
+                            width="960"
+                            height="558"
+                            loading="lazy" /></picture></span
+                    ></a>
+                    <ul class="pile">
+                      <li class="tongue">
+                        <img
+                          src="assets/flags/brazil.svg"
+                          alt=""
+                          width="24"
+                          height="24"
+                          loading="lazy"
+                        /><span aria-hidden="true">PT</span
+                        ><span
+                          class="visually-hidden"
+                          data-pt="Projeto em português"
+                          data-en="Project in Portuguese"
+                          >Projeto em português</span
+                        >
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/python.svg"
+                          alt="Python"
+                          title="Python"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="card">
+                    <span class="stamp" data-pt="Código" data-en="Code"
+                      >Código</span
+                    >
+                    <h3>LETRIMAX</h3>
+                    <div class="links">
+                      <a
+                        class="button"
+                        href="https://github.com/davi-furtado/LETRIMAX"
+                        target="_blank"
+                        rel="noopener"
+                        data-pt="Ver código"
+                        data-en="View code"
+                        >Ver código</a
+                      >
+                    </div>
+                    <div class="about-it">
+                      <p
+                        data-pt="Jogo no estilo do Wordle, em Python: descubra a palavra de cinco letras em até seis tentativas, com pistas visuais para as letras certas e as fora de posição."
+                        data-en="A Wordle-style game in Python: guess the five-letter word in up to six attempts, with visual clues for the right letters and the misplaced ones."
+                      >
+                        Jogo no estilo do Wordle, em Python: descubra a palavra
+                        de cinco letras em até seis tentativas, com pistas
+                        visuais para as letras certas e as fora de posição.
+                      </p>
+                      <p
+                        class="made"
+                        data-pt="Projeto individual, de setembro de 2025 a setembro de 2026."
+                        data-en="Solo project, September 2025 to September 2026."
+                      >
+                        Projeto individual, de setembro de 2025 a setembro de
+                        2026.
+                      </p>
+                    </div>
+                  </div>
+                </article>
+                <article
+                  class="entry"
+                  id="youtube-downloader"
+                  data-project="youtube-downloader"
+                >
+                  <div class="desk">
+                    <a
+                      class="laptop"
+                      href="https://github.com/davi-furtado/youtube-downloader#readme"
+                      target="_blank"
+                      rel="noopener"
+                      tabindex="-1"
+                      aria-hidden="true"
+                      ><span class="deck"></span
+                      ><span class="lid"
+                        ><picture
+                          ><source
+                            srcset="assets/previews/youtube-downloader.jxl"
+                            type="image/jxl" />
+                          <img
+                            src="assets/previews/youtube-downloader.webp"
+                            alt="README do projeto YouTube Downloader no GitHub"
+                            data-alt-pt="README do projeto YouTube Downloader no GitHub"
+                            data-alt-en="README of YouTube Downloader on GitHub"
+                            width="960"
+                            height="558"
+                            loading="lazy" /></picture></span
+                    ></a>
+                    <ul class="pile">
+                      <li class="tongue">
+                        <img
+                          src="assets/flags/united-states.svg"
+                          alt=""
+                          width="24"
+                          height="24"
+                          loading="lazy"
+                        /><span aria-hidden="true">EN</span
+                        ><span
+                          class="visually-hidden"
+                          data-pt="Projeto em inglês"
+                          data-en="Project in English"
+                          >Projeto em inglês</span
+                        >
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/python.svg"
+                          alt="Python"
+                          title="Python"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                      <li>yt-dlp</li>
+                    </ul>
+                  </div>
+                  <div class="card">
+                    <span class="stamp" data-pt="Código" data-en="Code"
+                      >Código</span
+                    >
+                    <h3>YouTube Downloader</h3>
+                    <div class="links">
+                      <a
+                        class="button"
+                        href="https://github.com/davi-furtado/youtube-downloader"
+                        target="_blank"
+                        rel="noopener"
+                        data-pt="Ver código"
+                        data-en="View code"
+                        >Ver código</a
+                      >
+                    </div>
+                    <div class="about-it">
+                      <p
+                        data-pt="Aplicativo desktop em Python que baixa vídeos (MP4) ou só o áudio (M4A, com capa) do YouTube, avulsos ou em playlists, até três ao mesmo tempo. Tem interface gráfica e um executável único para Windows."
+                        data-en="A Python desktop app that downloads YouTube videos (MP4) or just the audio (M4A, with cover art), one by one or as playlists, up to three at a time. It has a graphical interface and a single Windows executable."
+                      >
+                        Aplicativo desktop em Python que baixa vídeos (MP4) ou
+                        só o áudio (M4A, com capa) do YouTube, avulsos ou em
+                        playlists, até três ao mesmo tempo. Tem interface
+                        gráfica e um executável único para Windows.
+                      </p>
+                      <p
+                        class="made"
+                        data-pt="Projeto individual, de novembro de 2026."
+                        data-en="Solo project, November 2026."
+                      >
+                        Projeto individual, de novembro de 2026.
+                      </p>
+                    </div>
+                  </div>
+                </article>
+                <article class="entry" id="bisca" data-project="bisca">
+                  <div class="desk">
+                    <a
+                      class="laptop"
+                      href="https://github.com/davi-furtado/bisca#readme"
+                      target="_blank"
+                      rel="noopener"
+                      tabindex="-1"
+                      aria-hidden="true"
+                      ><span class="deck"></span
+                      ><span class="lid"
+                        ><picture
+                          ><source
+                            srcset="assets/previews/bisca.jxl"
+                            type="image/jxl" />
+                          <img
+                            src="assets/previews/bisca.webp"
+                            alt="README do projeto Bisca no GitHub"
+                            data-alt-pt="README do projeto Bisca no GitHub"
+                            data-alt-en="README of Bisca on GitHub"
+                            width="960"
+                            height="558"
+                            loading="lazy" /></picture></span
+                    ></a>
+                    <ul class="pile">
+                      <li class="tongue">
+                        <img
+                          src="assets/flags/brazil.svg"
+                          alt=""
+                          width="24"
+                          height="24"
+                          loading="lazy"
+                        /><span aria-hidden="true">PT</span
+                        ><span
+                          class="visually-hidden"
+                          data-pt="Projeto em português"
+                          data-en="Project in Portuguese"
+                          >Projeto em português</span
+                        >
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/python.svg"
+                          alt="Python"
+                          title="Python"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                      <li>Terminal</li>
+                    </ul>
+                  </div>
+                  <div class="card">
+                    <span class="stamp" data-pt="Código" data-en="Code"
+                      >Código</span
+                    >
+                    <h3>Bisca</h3>
+                    <div class="links">
+                      <a
+                        class="button"
+                        href="https://github.com/davi-furtado/bisca"
+                        target="_blank"
+                        rel="noopener"
+                        data-pt="Ver código"
+                        data-en="View code"
+                        >Ver código</a
+                      >
+                    </div>
+                    <div class="about-it">
+                      <p
+                        data-pt="Jogo de cartas Bisca para terminal, em Python: jogue contra o computador, acompanhe a pontuação e use o modo de depuração para ver as cartas e as decisões do adversário."
+                        data-en="The Bisca card game for the terminal, in Python: play against the computer, track the score, and use debug mode to see the opponent's cards and decisions."
+                      >
+                        Jogo de cartas Bisca para terminal, em Python: jogue
+                        contra o computador, acompanhe a pontuação e use o modo
+                        de depuração para ver as cartas e as decisões do
+                        adversário.
+                      </p>
+                      <p
+                        class="made"
+                        data-pt="Projeto individual, desde novembro de 2026."
+                        data-en="Solo project, since November 2026."
+                      >
+                        Projeto individual, desde novembro de 2026.
+                      </p>
+                    </div>
+                  </div>
+                </article>
+                <article class="entry" id="ppr" data-project="ppr">
+                  <div class="desk">
+                    <a
+                      class="laptop"
+                      href="https://github.com/davi-furtado/ppr-courses-downloader#readme"
+                      target="_blank"
+                      rel="noopener"
+                      tabindex="-1"
+                      aria-hidden="true"
+                      ><span class="deck"></span
+                      ><span class="lid"
+                        ><picture
+                          ><source
+                            srcset="assets/previews/ppr-courses-downloader.jxl"
+                            type="image/jxl" />
+                          <img
+                            src="assets/previews/ppr-courses-downloader.webp"
+                            alt="README do projeto PPR Courses Downloader no GitHub"
+                            data-alt-pt="README do projeto PPR Courses Downloader no GitHub"
+                            data-alt-en="README of PPR Courses Downloader on GitHub"
+                            width="960"
+                            height="558"
+                            loading="lazy" /></picture></span
+                    ></a>
+                    <ul class="pile">
+                      <li class="tongue">
+                        <img
+                          src="assets/flags/united-states.svg"
+                          alt=""
+                          width="24"
+                          height="24"
+                          loading="lazy"
+                        /><span aria-hidden="true">EN</span
+                        ><span
+                          class="visually-hidden"
+                          data-pt="Projeto em inglês"
+                          data-en="Project in English"
+                          >Projeto em inglês</span
+                        >
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/python.svg"
+                          alt="Python"
+                          title="Python"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/selenium.svg"
+                          alt="Selenium"
+                          title="Selenium"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/sqlite.svg"
+                          alt="SQLite"
+                          title="SQLite"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="card">
+                    <span class="stamp" data-pt="Código" data-en="Code"
+                      >Código</span
+                    >
+                    <h3>PPR Courses Downloader</h3>
+                    <div class="links">
+                      <a
+                        class="button"
+                        href="https://github.com/davi-furtado/ppr-courses-downloader"
+                        target="_blank"
+                        rel="noopener"
+                        data-pt="Ver código"
+                        data-en="View code"
+                        >Ver código</a
+                      >
+                    </div>
+                    <div class="about-it">
+                      <p
+                        data-pt="Ferramenta em Python que baixa e organiza o material dos cursos do Padre Paulo Ricardo e permite pesquisar por palavra em todas as aulas, com Selenium e SQLite. É um fork do projeto de Vitor Azevedo Padovani; acrescentei a interface gráfica, o download dos PDFs, os textos em Markdown e o índice de cada curso."
+                        data-en="A Python tool that downloads and organizes the material from Padre Paulo Ricardo courses and lets you search every lesson by keyword, with Selenium and SQLite. It is a fork of Vitor Azevedo Padovani's project; I added the graphical interface, PDF downloads, Markdown texts, and an index for each course."
+                      >
+                        Ferramenta em Python que baixa e organiza o material dos
+                        cursos do Padre Paulo Ricardo e permite pesquisar por
+                        palavra em todas as aulas, com Selenium e SQLite. É um
+                        fork do projeto de Vitor Azevedo Padovani; acrescentei a
+                        interface gráfica, o download dos PDFs, os textos em
+                        Markdown e o índice de cada curso.
+                      </p>
+                      <p
+                        class="made"
+                        data-pt="Minha parte: desde outubro de 2026."
+                        data-en="My part: since October 2026."
+                      >
+                        Minha parte: desde outubro de 2026.
+                      </p>
+                    </div>
+                  </div>
+                </article>
+                <article
+                  class="entry"
+                  id="minicurso-pandas"
+                  data-project="minicurso-pandas"
+                >
+                  <div class="desk">
+                    <a
+                      class="laptop"
+                      href="https://github.com/davi-furtado/minicurso-pandas#readme"
+                      target="_blank"
+                      rel="noopener"
+                      tabindex="-1"
+                      aria-hidden="true"
+                      ><span class="deck"></span
+                      ><span class="lid"
+                        ><picture
+                          ><source
+                            srcset="assets/previews/minicurso-pandas.jxl"
+                            type="image/jxl" />
+                          <img
+                            src="assets/previews/minicurso-pandas.webp"
+                            alt="README do minicurso de Pandas no GitHub"
+                            data-alt-pt="README do minicurso de Pandas no GitHub"
+                            data-alt-en="README of the Pandas mini-course on GitHub"
+                            width="960"
+                            height="558"
+                            loading="lazy" /></picture></span
+                    ></a>
+                    <ul class="pile">
+                      <li class="tongue">
+                        <img
+                          src="assets/flags/brazil.svg"
+                          alt=""
+                          width="24"
+                          height="24"
+                          loading="lazy"
+                        /><span aria-hidden="true">PT</span
+                        ><span
+                          class="visually-hidden"
+                          data-pt="Projeto em português"
+                          data-en="Project in Portuguese"
+                          >Projeto em português</span
+                        >
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/python.svg"
+                          alt="Python"
+                          title="Python"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/pandas.svg"
+                          alt="Pandas"
+                          title="Pandas"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="card">
+                    <span class="stamp" data-pt="Código" data-en="Code"
+                      >Código</span
+                    >
+                    <h3
+                      data-pt="Minicurso de Pandas"
+                      data-en="Pandas Mini-course"
+                    >
+                      Minicurso de Pandas
+                    </h3>
+                    <div class="links">
+                      <a
+                        class="button"
+                        href="https://github.com/davi-furtado/minicurso-pandas"
+                        target="_blank"
+                        rel="noopener"
+                        data-pt="Ver código"
+                        data-en="View code"
+                        >Ver código</a
+                      >
+                    </div>
+                    <div class="about-it">
+                      <p
+                        data-pt="Material introdutório sobre análise e manipulação de dados com Python e Pandas, cobrindo DataFrames, planilhas, seleção, limpeza, agrupamento e combinação de dados."
+                        data-en="Introductory material about data analysis and manipulation with Python and Pandas, covering DataFrames, spreadsheets, selection, cleaning, grouping, and combining data."
+                      >
+                        Material introdutório sobre análise e manipulação de
+                        dados com Python e Pandas, cobrindo DataFrames,
+                        planilhas, seleção, limpeza, agrupamento e combinação de
+                        dados.
+                      </p>
+                      <p
+                        class="made"
+                        data-pt="Ministrado com Gabriel de Almeida Dias em 2025, na XIII Mostra do Conhecimento do IFF Bom Jesus."
+                        data-en="Taught with Gabriel de Almeida Dias in 2025, at the 13th Mostra do Conhecimento (IFF Bom Jesus)."
+                      >
+                        Ministrado com Gabriel de Almeida Dias em 2025, na XIII
+                        Mostra do Conhecimento do IFF Bom Jesus.
+                      </p>
+                    </div>
+                  </div>
+                </article>
+                <article
+                  class="entry"
+                  id="minicurso-fastapi"
+                  data-project="minicurso-fastapi"
+                >
+                  <div class="desk">
+                    <a
+                      class="laptop"
+                      href="https://github.com/davi-furtado/minicurso-fastapi#readme"
+                      target="_blank"
+                      rel="noopener"
+                      tabindex="-1"
+                      aria-hidden="true"
+                      ><span class="deck"></span
+                      ><span class="lid"
+                        ><picture
+                          ><source
+                            srcset="assets/previews/minicurso-fastapi.jxl"
+                            type="image/jxl" />
+                          <img
+                            src="assets/previews/minicurso-fastapi.webp"
+                            alt="README do minicurso de FastAPI no GitHub"
+                            data-alt-pt="README do minicurso de FastAPI no GitHub"
+                            data-alt-en="README of the FastAPI mini-course on GitHub"
+                            width="960"
+                            height="558"
+                            loading="lazy" /></picture></span
+                    ></a>
+                    <ul class="pile">
+                      <li class="tongue">
+                        <img
+                          src="assets/flags/brazil.svg"
+                          alt=""
+                          width="24"
+                          height="24"
+                          loading="lazy"
+                        /><span aria-hidden="true">PT</span
+                        ><span
+                          class="visually-hidden"
+                          data-pt="Projeto em português"
+                          data-en="Project in Portuguese"
+                          >Projeto em português</span
+                        >
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/python.svg"
+                          alt="Python"
+                          title="Python"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/fastapi.svg"
+                          alt="FastAPI"
+                          title="FastAPI"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                      <li class="logo">
+                        <img
+                          src="assets/icons/json.svg"
+                          alt="JSON"
+                          title="JSON"
+                          width="32"
+                          height="32"
+                          loading="lazy"
+                        />
+                      </li>
+                      <li>REST</li>
+                    </ul>
+                  </div>
+                  <div class="card">
+                    <span class="stamp" data-pt="Código" data-en="Code"
+                      >Código</span
+                    >
+                    <h3
+                      data-pt="Minicurso de FastAPI"
+                      data-en="FastAPI Mini-course"
+                    >
+                      Minicurso de FastAPI
+                    </h3>
+                    <div class="links">
+                      <a
+                        class="button"
+                        href="https://github.com/davi-furtado/minicurso-fastapi"
+                        target="_blank"
+                        rel="noopener"
+                        data-pt="Ver código"
+                        data-en="View code"
+                        >Ver código</a
+                      >
+                    </div>
+                    <div class="about-it">
+                      <p
+                        data-pt="Material prático de introdução a APIs REST, HTTP, JSON e FastAPI, com a construção de uma API de tarefas em Python."
+                        data-en="Hands-on introductory material about REST APIs, HTTP, JSON, and FastAPI, building a task API in Python."
+                      >
+                        Material prático de introdução a APIs REST, HTTP, JSON e
+                        FastAPI, com a construção de uma API de tarefas em
+                        Python.
+                      </p>
+                      <p
+                        class="made"
+                        data-pt="Ministrado com Gabriel de Almeida Dias em 2026, na XIV Mostra do Conhecimento do IFF Bom Jesus."
+                        data-en="Taught with Gabriel de Almeida Dias in 2026, at the 14th Mostra do Conhecimento (IFF Bom Jesus)."
+                      >
+                        Ministrado com Gabriel de Almeida Dias em 2026, na XIV
+                        Mostra do Conhecimento do IFF Bom Jesus.
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+          <div class="wrap">
+            <p class="outro">
+              <span
+                data-pt="Algo novo vem por aí: dá para acompanhar pelo"
+                data-en="Something new is on the way: follow along on"
+                >Algo novo vem por aí: dá para acompanhar pelo</span
               >
               <a
-                href="https://github.com/davi-furtado/LETRIMAX"
-                data-pt="LETRIMAX"
-                data-en="LETRIMAX"
-                >LETRIMAX</a
-              >
-              <a
-                href="https://github.com/davi-furtado/youtube-downloader"
-                data-pt="YouTube Downloader"
-                data-en="YouTube Downloader"
-                >YouTube Downloader</a
-              >
-              <a
-                href="https://github.com/davi-furtado/bisca"
-                data-pt="Bisca"
-                data-en="Bisca"
-                >Bisca</a
-              >
-              <a
-                href="https://github.com/davi-furtado/ppr-courses-downloader"
-                data-pt="PPR Courses Downloader (fork)"
-                data-en="PPR Courses Downloader (fork)"
-                >PPR Courses Downloader (fork)</a
-              >
-              <a
-                href="https://github.com/davi-furtado/minicurso-pandas"
-                data-pt="Minicurso de Pandas"
-                data-en="Pandas mini-course"
-                >Minicurso de Pandas</a
-              >
-              <a
-                href="https://github.com/davi-furtado/minicurso-fastapi"
-                data-pt="Minicurso de FastAPI"
-                data-en="FastAPI mini-course"
-                >Minicurso de FastAPI</a
+                href="https://github.com/davi-furtado"
+                target="_blank"
+                rel="noopener"
+                data-pt="meu GitHub"
+                data-en="my GitHub"
+                >meu GitHub</a
               >
             </p>
           </div>
@@ -1854,6 +1969,15 @@
                   data-pt="Ler o artigo"
                   data-en="Read the article"
                   >Ler o artigo</a
+                >
+                <a
+                  class="link"
+                  href="assets/certificados/latinoware-2026.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  data-pt="Certificado"
+                  data-en="Certificate (in Portuguese)"
+                  >Certificado</a
                 >
               </div>
             </article>
@@ -2030,6 +2154,14 @@
                       data-en="IFF news story about the mini-course and my admission (in Portuguese)"
                       >Notícia do IFF sobre o minicurso e minha entrada no
                       instituto</a
+                    ><a
+                      class="link more"
+                      href="assets/certificados/minicurso-pandas-2025.pdf"
+                      target="_blank"
+                      rel="noopener"
+                      data-pt="Certificado"
+                      data-en="Certificate (in Portuguese)"
+                      >Certificado</a
                     >
                   </li>
                   <li>
@@ -2038,8 +2170,15 @@
                       data-en="FastAPI, at the 14th Mostra do Conhecimento (IFF Bom Jesus), with Gabriel de Almeida Dias"
                       >FastAPI, na XIV Mostra do Conhecimento do IFF Bom Jesus,
                       com Gabriel de Almeida Dias</span
-                    ><span class="when" data-pt="2026" data-en="2026"
-                      >2026</span
+                    ><span class="when" data-pt="2026" data-en="2026">2026</span
+                    ><a
+                      class="link more"
+                      href="assets/certificados/minicurso-fastapi-2026.pdf"
+                      target="_blank"
+                      rel="noopener"
+                      data-pt="Certificado"
+                      data-en="Certificate (in Portuguese)"
+                      >Certificado</a
                     >
                   </li>
                 </ul>
@@ -2083,6 +2222,24 @@
                         data-pt="Notícia do IFF sobre o projeto"
                         data-en="IFF news story about the project (in Portuguese)"
                         >Notícia do IFF sobre o projeto</a
+                      >
+                    </li>
+                    <li>
+                      <span
+                        data-pt="Curso de Robótica Básica com LEGO, de 60 horas, no IFF Bom Jesus"
+                        data-en="Basic Robotics with LEGO course, 60 hours, at IFF Bom Jesus"
+                        >Curso de Robótica Básica com LEGO, de 60 horas, no IFF
+                        Bom Jesus</span
+                      ><span class="when" data-pt="2025" data-en="2025"
+                        >2025</span
+                      ><a
+                        class="link more"
+                        href="assets/certificados/mentobotica-2025.pdf"
+                        target="_blank"
+                        rel="noopener"
+                        data-pt="Certificado"
+                        data-en="Certificate (in Portuguese)"
+                        >Certificado</a
                       >
                     </li>
                     <li>
@@ -2245,11 +2402,21 @@
                   primeiro lugar na seleção.
                 </p>
                 <p
-                  data-pt="Gosto de vibe coding e de pesquisar skills e ferramentas novas."
-                  data-en="I enjoy vibe coding and looking into new skills and tools."
+                  data-pt="Gosto de vibe coding (programar com ajuda de IA) e de pesquisar skills e ferramentas novas. Usei IA no design do Algoritmo Físico, do Faltômetro e deste portfólio, na interface do YouTube Downloader e para refatorar o PDFit e o PyleTree."
+                  data-en="I enjoy vibe coding (programming with the help of AI) and looking into new skills and tools. I used AI in the design of Physical Algorithm, Attendance Calculator and this portfolio, in the interface of YouTube Downloader, and to refactor PDFit and PyleTree."
                 >
-                  Gosto de vibe coding e de pesquisar skills e ferramentas
-                  novas.
+                  Gosto de vibe coding (programar com ajuda de IA) e de
+                  pesquisar skills e ferramentas novas. Usei IA no design do
+                  Algoritmo Físico, do Faltômetro e deste portfólio, na
+                  interface do YouTube Downloader e para refatorar o PDFit e o
+                  PyleTree.
+                </p>
+                <p
+                  data-pt="Agora estou melhorando em React, FastAPI, testes automatizados e GitHub Actions."
+                  data-en="Right now I am getting better at React, FastAPI, automated tests and GitHub Actions."
+                >
+                  Agora estou melhorando em React, FastAPI, testes automatizados
+                  e GitHub Actions.
                 </p>
                 <p
                   data-pt="Sou católico e deficiente visual."
@@ -2287,135 +2454,60 @@
             </h2>
             <p
               class="sec-note"
-              data-pt="Python e JavaScript são as que mais uso. Gosto de aprender tecnologias conforme os projetos pedem. As estrelas são a minha própria avaliação."
-              data-en="Python and JavaScript are the ones I use the most. I like to learn technologies as my projects call for them. The stars are my own assessment."
+              data-pt="Python e JavaScript são as que mais uso, e aprendo o resto conforme os projetos pedem. A nota é a minha própria avaliação do quanto domino cada uma. Mesmo nas que não têm 5, consigo construir o que for preciso, e também com outras que me propuserem."
+              data-en="Python and JavaScript are the ones I use the most, and I learn the rest as projects call for it. The rating is my own view of how well I know each one. Even with those below 5, I can build whatever is needed, and with others you suggest too."
             >
-              Python e JavaScript são as que mais uso. Gosto de aprender
-              tecnologias conforme os projetos pedem. As estrelas são a minha
-              própria avaliação.
+              Python e JavaScript são as que mais uso, e aprendo o resto
+              conforme os projetos pedem. A nota é a minha própria avaliação do
+              quanto domino cada uma. Mesmo nas que não têm 5, consigo construir
+              o que for preciso, e também com outras que me propuserem.
             </p>
-            <ul class="scale">
-              <li data-level="5">
-                <span
-                  class="stars"
-                  role="img"
-                  style="--n: 5"
-                  aria-label="5 de 5 estrelas"
-                  data-label-pt="5 de 5 estrelas"
-                  data-label-en="5 out of 5 stars"
-                ></span
-                ><span
-                  data-pt="Domino o suficiente para desenvolver bem"
-                  data-en="I know it well enough to build things well"
-                  >Domino o suficiente para desenvolver bem</span
-                >
+            <ul class="key">
+              <li>
+                <b>5</b>
+                <span data-pt="domino" data-en="I know it well">domino</span>
               </li>
-              <li data-level="4">
+              <li>
+                <b>4</b>
                 <span
-                  class="stars"
-                  role="img"
-                  style="--n: 4"
-                  aria-label="4 de 5 estrelas"
-                  data-label-pt="4 de 5 estrelas"
-                  data-label-en="4 out of 5 stars"
-                ></span
-                ><span
-                  data-pt="Uso bem, consultando a documentação às vezes"
+                  data-pt="uso bem, consultando às vezes"
                   data-en="I use it well, checking the docs at times"
-                  >Uso bem, consultando a documentação às vezes</span
+                  >uso bem, consultando às vezes</span
                 >
               </li>
-              <li data-level="3">
+              <li>
+                <b>3</b>
                 <span
-                  class="stars"
-                  role="img"
-                  style="--n: 3"
-                  aria-label="3 de 5 estrelas"
-                  data-label-pt="3 de 5 estrelas"
-                  data-label-en="3 out of 5 stars"
-                ></span
-                ><span
-                  data-pt="Já fiz algo que funciona, consultando bastante"
-                  data-en="I have built working things, checking the docs a lot"
-                  >Já fiz algo que funciona, consultando bastante</span
+                  data-pt="já fiz algo que funciona"
+                  data-en="I have built working things"
+                  >já fiz algo que funciona</span
                 >
               </li>
-              <li data-level="2">
-                <span
-                  class="stars"
-                  role="img"
-                  style="--n: 2"
-                  aria-label="2 de 5 estrelas"
-                  data-label-pt="2 de 5 estrelas"
-                  data-label-en="2 out of 5 stars"
-                ></span
-                ><span data-pt="Conheço o básico" data-en="I know the basics"
-                  >Conheço o básico</span
+              <li>
+                <b>2</b>
+                <span data-pt="conheço o básico" data-en="I know the basics"
+                  >conheço o básico</span
                 >
               </li>
-              <li data-level="1">
-                <span
-                  class="stars"
-                  role="img"
-                  style="--n: 1"
-                  aria-label="1 de 5 estrelas"
-                  data-label-pt="1 de 5 estrelas"
-                  data-label-en="1 out of 5 stars"
-                ></span
-                ><span
-                  data-pt="Só tive um primeiro contato"
-                  data-en="I have only had a first look"
-                  >Só tive um primeiro contato</span
+              <li>
+                <b>1</b>
+                <span data-pt="primeiro contato" data-en="first look"
+                  >primeiro contato</span
                 >
               </li>
             </ul>
             <p
-              class="scale-hint"
-              data-pt="Toque em uma nota para ver só as tecnologias daquele nível, ou em uma tecnologia para ver os projetos dela."
-              data-en="Tap a rating to see only the technologies at that level, or a technology to see its projects."
+              class="key-hint"
+              data-pt="Toque em uma tecnologia para ver os projetos dela."
+              data-en="Tap a technology to see its projects."
             >
-              Toque em uma nota para ver só as tecnologias daquele nível, ou em
-              uma tecnologia para ver os projetos dela.
+              Toque em uma tecnologia para ver os projetos dela.
             </p>
-            <p class="visually-hidden" id="scaleStatus" role="status"></p>
-            <div class="blocks no-3d" aria-hidden="true">
-              <div class="blocks-stage">
-                <canvas></canvas>
-                <div class="block-tag">
-                  <strong></strong><span class="stars"></span
-                  ><small hidden></small
-                  ><button
-                    type="button"
-                    tabindex="-1"
-                    data-pt="Ver projetos"
-                    data-en="See projects"
-                    hidden
-                  >
-                    Ver projetos
-                  </button>
-                </div>
-              </div>
-              <div class="shelf">
-                <span class="stars" style="--n: 5"></span
-                ><span class="stars" style="--n: 4"></span
-                ><span class="stars" style="--n: 3"></span
-                ><span class="stars" style="--n: 2"></span
-                ><span class="stars" style="--n: 1"></span>
-              </div>
-              <p
-                class="blocks-note"
-                data-pt="Puxe um bloco da pilha ou toque nele para ver os projetos."
-                data-en="Pull a block from its stack, or tap it to see its projects."
-              >
-                Puxe um bloco da pilha ou toque nele para ver os projetos.
-              </p>
-            </div>
             <div class="tech">
               <div>
                 <h3 data-pt="Linguagens" data-en="Languages">Linguagens</h3>
                 <ul>
                   <li
-                    data-level="5"
                     data-uses="algoritmo-fisico pyletree letrimax youtube-downloader bisca ppr minicurso-pandas minicurso-fastapi"
                   >
                     <img
@@ -2424,25 +2516,23 @@
                       width="30"
                       height="30"
                       loading="lazy"
-                    /><span
+                    /><span class="what"
                       ><strong>Python</strong
-                      ><span
-                        class="stars"
-                        role="img"
-                        style="--n: 5"
-                        aria-label="5 de 5 estrelas"
-                        data-label-pt="5 de 5 estrelas"
-                        data-label-en="5 out of 5 stars"
-                      ></span
                       ><small
                         data-pt="Algoritmo Físico, PyleTree e mais 6"
                         data-en="Physical Algorithm, PyleTree and 6 more"
                         >Algoritmo Físico, PyleTree e mais 6</small
                       ></span
+                    ><span
+                      class="bar l5"
+                      role="img"
+                      aria-label="5 de 5"
+                      data-label-pt="5 de 5"
+                      data-label-en="5 out of 5"
+                      ><i></i><i></i><i></i><i></i><i></i><b>5/5</b></span
                     >
                   </li>
                   <li
-                    data-level="5"
                     data-uses="algoritmo-fisico pdfit faltometro wiki-romantica portfolio"
                   >
                     <img
@@ -2451,119 +2541,102 @@
                       width="30"
                       height="30"
                       loading="lazy"
-                    /><span
+                    /><span class="what"
                       ><strong>JavaScript</strong
-                      ><span
-                        class="stars"
-                        role="img"
-                        style="--n: 5"
-                        aria-label="5 de 5 estrelas"
-                        data-label-pt="5 de 5 estrelas"
-                        data-label-en="5 out of 5 stars"
-                      ></span
                       ><small
                         data-pt="Algoritmo Físico, PDFit e mais 3"
                         data-en="Physical Algorithm, PDFit and 3 more"
                         >Algoritmo Físico, PDFit e mais 3</small
                       ></span
+                    ><span
+                      class="bar l5"
+                      role="img"
+                      aria-label="5 de 5"
+                      data-label-pt="5 de 5"
+                      data-label-en="5 out of 5"
+                      ><i></i><i></i><i></i><i></i><i></i><b>5/5</b></span
                     >
                   </li>
-                  <li
-                    data-level="5"
-                    data-uses="faltometro wiki-romantica portfolio"
-                  >
+                  <li data-uses="faltometro wiki-romantica portfolio">
                     <img
                       src="assets/icons/html5.svg"
                       alt=""
                       width="30"
                       height="30"
                       loading="lazy"
-                    /><span
+                    /><span class="what"
                       ><strong>HTML5</strong
-                      ><span
-                        class="stars"
-                        role="img"
-                        style="--n: 5"
-                        aria-label="5 de 5 estrelas"
-                        data-label-pt="5 de 5 estrelas"
-                        data-label-en="5 out of 5 stars"
-                      ></span
                       ><small
                         data-pt="Faltômetro, Wiki Romântica e este portfólio"
                         data-en="Attendance Calculator, Wiki Romântica and this portfolio"
                         >Faltômetro, Wiki Romântica e este portfólio</small
                       ></span
+                    ><span
+                      class="bar l5"
+                      role="img"
+                      aria-label="5 de 5"
+                      data-label-pt="5 de 5"
+                      data-label-en="5 out of 5"
+                      ><i></i><i></i><i></i><i></i><i></i><b>5/5</b></span
                     >
                   </li>
-                  <li
-                    data-level="5"
-                    data-uses="faltometro wiki-romantica portfolio"
-                  >
+                  <li data-uses="faltometro wiki-romantica portfolio">
                     <img
                       src="assets/icons/css3.svg"
                       alt=""
                       width="30"
                       height="30"
                       loading="lazy"
-                    /><span
+                    /><span class="what"
                       ><strong>CSS3</strong
-                      ><span
-                        class="stars"
-                        role="img"
-                        style="--n: 5"
-                        aria-label="5 de 5 estrelas"
-                        data-label-pt="5 de 5 estrelas"
-                        data-label-en="5 out of 5 stars"
-                      ></span
                       ><small
                         data-pt="Faltômetro, Wiki Romântica e este portfólio"
                         data-en="Attendance Calculator, Wiki Romântica and this portfolio"
                         >Faltômetro, Wiki Romântica e este portfólio</small
                       ></span
-                    >
-                  </li>
-                  <li data-level="5">
-                    <span class="no-icon" data-tag="SQL"></span
                     ><span
-                      ><strong>SQL</strong
-                      ><span
-                        class="stars"
-                        role="img"
-                        style="--n: 5"
-                        aria-label="5 de 5 estrelas"
-                        data-label-pt="5 de 5 estrelas"
-                        data-label-en="5 out of 5 stars"
-                      ></span
-                      ><small
-                        data-pt="Já tive contato com SQLite, PostgreSQL e MySQL (MariaDB)"
-                        data-en="I have worked with SQLite, PostgreSQL and MySQL (MariaDB)"
-                        >Já tive contato com SQLite, PostgreSQL e MySQL
-                        (MariaDB)</small
-                      ></span
+                      class="bar l5"
+                      role="img"
+                      aria-label="5 de 5"
+                      data-label-pt="5 de 5"
+                      data-label-en="5 out of 5"
+                      ><i></i><i></i><i></i><i></i><i></i><b>5/5</b></span
                     >
                   </li>
-                  <li data-level="1">
+                  <li data-uses="ppr">
+                    <span class="no-icon" data-tag="SQL"></span
+                    ><span class="what"
+                      ><strong>SQL</strong
+                      ><small
+                        data-pt="Aprendi no curso técnico, com contato com SQLite, PostgreSQL e MySQL (MariaDB)"
+                        data-en="I learned it in my technical course and have worked with SQLite, PostgreSQL and MySQL (MariaDB)"
+                        >Aprendi no curso técnico, com contato com SQLite,
+                        PostgreSQL e MySQL (MariaDB)</small
+                      ></span
+                    ><span
+                      class="bar l5"
+                      role="img"
+                      aria-label="5 de 5"
+                      data-label-pt="5 de 5"
+                      data-label-en="5 out of 5"
+                      ><i></i><i></i><i></i><i></i><i></i><b>5/5</b></span
+                    >
+                  </li>
+                  <li>
                     <img
                       src="assets/icons/typescript.svg"
                       alt=""
                       width="30"
                       height="30"
                       loading="lazy"
-                    /><span
-                      ><strong>TypeScript</strong
-                      ><span
-                        class="stars"
-                        role="img"
-                        style="--n: 1"
-                        aria-label="1 de 5 estrelas"
-                        data-label-pt="1 de 5 estrelas"
-                        data-label-en="1 out of 5 stars"
-                      ></span
-                      ><small
-                        data-pt="Ainda sem projeto aqui"
-                        data-en="No project here yet"
-                        >Ainda sem projeto aqui</small
-                      ></span
+                    /><span class="what"><strong>TypeScript</strong></span
+                    ><span
+                      class="bar l1"
+                      role="img"
+                      aria-label="1 de 5"
+                      data-label-pt="1 de 5"
+                      data-label-en="1 out of 5"
+                      ><i></i><i></i><i></i><i></i><i></i><b>1/5</b></span
                     >
                   </li>
                 </ul>
@@ -2571,199 +2644,158 @@
               <div>
                 <h3 data-pt="Front-end" data-en="Front end">Front-end</h3>
                 <ul>
-                  <li data-level="5" data-uses="pdfit wiki-romantica">
+                  <li data-uses="pdfit wiki-romantica">
                     <img
                       src="assets/icons/astro.svg"
                       alt=""
                       width="30"
                       height="30"
                       loading="lazy"
-                    /><span
+                    /><span class="what"
                       ><strong>Astro</strong
-                      ><span
-                        class="stars"
-                        role="img"
-                        style="--n: 5"
-                        aria-label="5 de 5 estrelas"
-                        data-label-pt="5 de 5 estrelas"
-                        data-label-en="5 out of 5 stars"
-                      ></span
                       ><small
                         data-pt="PDFit e Wiki Romântica"
                         data-en="PDFit and Wiki Romântica"
                         >PDFit e Wiki Romântica</small
                       ></span
+                    ><span
+                      class="bar l5"
+                      role="img"
+                      aria-label="5 de 5"
+                      data-label-pt="5 de 5"
+                      data-label-en="5 out of 5"
+                      ><i></i><i></i><i></i><i></i><i></i><b>5/5</b></span
                     >
                   </li>
-                  <li data-level="4">
+                  <li>
                     <img
                       src="assets/icons/materialui.svg"
                       alt=""
                       width="30"
                       height="30"
                       loading="lazy"
-                    /><span
-                      ><strong>Material UI</strong
-                      ><span
-                        class="stars"
-                        role="img"
-                        style="--n: 4"
-                        aria-label="4 de 5 estrelas"
-                        data-label-pt="4 de 5 estrelas"
-                        data-label-en="4 out of 5 stars"
-                      ></span
-                      ><small
-                        data-pt="Ainda sem projeto aqui"
-                        data-en="No project here yet"
-                        >Ainda sem projeto aqui</small
-                      ></span
+                    /><span class="what"><strong>Material UI</strong></span
+                    ><span
+                      class="bar l4"
+                      role="img"
+                      aria-label="4 de 5"
+                      data-label-pt="4 de 5"
+                      data-label-en="4 out of 5"
+                      ><i></i><i></i><i></i><i></i><i></i><b>4/5</b></span
                     >
                   </li>
-                  <li data-level="4" data-uses="algoritmo-fisico">
+                  <li data-uses="algoritmo-fisico">
                     <img
                       src="assets/icons/react.svg"
                       alt=""
                       width="30"
                       height="30"
                       loading="lazy"
-                    /><span
+                    /><span class="what"
                       ><strong>React</strong
-                      ><span
-                        class="stars"
-                        role="img"
-                        style="--n: 4"
-                        aria-label="4 de 5 estrelas"
-                        data-label-pt="4 de 5 estrelas"
-                        data-label-en="4 out of 5 stars"
-                      ></span
                       ><small
                         data-pt="Algoritmo Físico"
                         data-en="Physical Algorithm"
                         >Algoritmo Físico</small
                       ></span
+                    ><span
+                      class="bar l4"
+                      role="img"
+                      aria-label="4 de 5"
+                      data-label-pt="4 de 5"
+                      data-label-en="4 out of 5"
+                      ><i></i><i></i><i></i><i></i><i></i><b>4/5</b></span
                     >
                   </li>
-                  <li
-                    data-level="4"
-                    data-uses="pdfit faltometro wiki-romantica"
-                  >
+                  <li data-uses="pdfit faltometro wiki-romantica">
                     <img
                       src="assets/icons/bootstrap.svg"
                       alt=""
                       width="30"
                       height="30"
                       loading="lazy"
-                    /><span
+                    /><span class="what"
                       ><strong>Bootstrap</strong
-                      ><span
-                        class="stars"
-                        role="img"
-                        style="--n: 4"
-                        aria-label="4 de 5 estrelas"
-                        data-label-pt="4 de 5 estrelas"
-                        data-label-en="4 out of 5 stars"
-                      ></span
                       ><small
                         data-pt="PDFit, Faltômetro e Wiki Romântica"
                         data-en="PDFit, Attendance Calculator and Wiki Romântica"
                         >PDFit, Faltômetro e Wiki Romântica</small
                       ></span
+                    ><span
+                      class="bar l4"
+                      role="img"
+                      aria-label="4 de 5"
+                      data-label-pt="4 de 5"
+                      data-label-en="4 out of 5"
+                      ><i></i><i></i><i></i><i></i><i></i><b>4/5</b></span
                     >
                   </li>
-                  <li data-level="4">
+                  <li>
                     <img
                       src="assets/icons/jekyll.svg"
                       alt=""
                       width="30"
                       height="30"
                       loading="lazy"
-                    /><span
-                      ><strong>Jekyll</strong
-                      ><span
-                        class="stars"
-                        role="img"
-                        style="--n: 4"
-                        aria-label="4 de 5 estrelas"
-                        data-label-pt="4 de 5 estrelas"
-                        data-label-en="4 out of 5 stars"
-                      ></span
-                      ><small
-                        data-pt="Ainda sem projeto aqui"
-                        data-en="No project here yet"
-                        >Ainda sem projeto aqui</small
-                      ></span
+                    /><span class="what"><strong>Jekyll</strong></span
+                    ><span
+                      class="bar l4"
+                      role="img"
+                      aria-label="4 de 5"
+                      data-label-pt="4 de 5"
+                      data-label-en="4 out of 5"
+                      ><i></i><i></i><i></i><i></i><i></i><b>4/5</b></span
                     >
                   </li>
-                  <li data-level="3">
+                  <li>
                     <img
                       src="assets/icons/tailwindcss.svg"
                       alt=""
                       width="30"
                       height="30"
                       loading="lazy"
-                    /><span
-                      ><strong>Tailwind CSS</strong
-                      ><span
-                        class="stars"
-                        role="img"
-                        style="--n: 3"
-                        aria-label="3 de 5 estrelas"
-                        data-label-pt="3 de 5 estrelas"
-                        data-label-en="3 out of 5 stars"
-                      ></span
-                      ><small
-                        data-pt="Ainda sem projeto aqui"
-                        data-en="No project here yet"
-                        >Ainda sem projeto aqui</small
-                      ></span
+                    /><span class="what"><strong>Tailwind CSS</strong></span
+                    ><span
+                      class="bar l3"
+                      role="img"
+                      aria-label="3 de 5"
+                      data-label-pt="3 de 5"
+                      data-label-en="3 out of 5"
+                      ><i></i><i></i><i></i><i></i><i></i><b>3/5</b></span
                     >
                   </li>
-                  <li data-level="3">
+                  <li>
                     <img
                       src="assets/icons/shadcn-ui.svg"
                       alt=""
                       width="30"
                       height="30"
                       loading="lazy"
-                    /><span
-                      ><strong>shadcn/ui</strong
-                      ><span
-                        class="stars"
-                        role="img"
-                        style="--n: 3"
-                        aria-label="3 de 5 estrelas"
-                        data-label-pt="3 de 5 estrelas"
-                        data-label-en="3 out of 5 stars"
-                      ></span
-                      ><small
-                        data-pt="Ainda sem projeto aqui"
-                        data-en="No project here yet"
-                        >Ainda sem projeto aqui</small
-                      ></span
+                    /><span class="what"><strong>shadcn/ui</strong></span
+                    ><span
+                      class="bar l3"
+                      role="img"
+                      aria-label="3 de 5"
+                      data-label-pt="3 de 5"
+                      data-label-en="3 out of 5"
+                      ><i></i><i></i><i></i><i></i><i></i><b>3/5</b></span
                     >
                   </li>
-                  <li data-level="3">
+                  <li>
                     <img
                       src="assets/icons/reactnative.svg"
                       alt=""
                       width="30"
                       height="30"
                       loading="lazy"
-                    /><span
-                      ><strong>React Native</strong
-                      ><span
-                        class="stars"
-                        role="img"
-                        style="--n: 3"
-                        aria-label="3 de 5 estrelas"
-                        data-label-pt="3 de 5 estrelas"
-                        data-label-en="3 out of 5 stars"
-                      ></span
-                      ><small
-                        data-pt="Ainda sem projeto aqui"
-                        data-en="No project here yet"
-                        >Ainda sem projeto aqui</small
-                      ></span
+                    /><span class="what"><strong>React Native</strong></span
+                    ><span
+                      class="bar l3"
+                      role="img"
+                      aria-label="3 de 5"
+                      data-label-pt="3 de 5"
+                      data-label-en="3 out of 5"
+                      ><i></i><i></i><i></i><i></i><i></i><b>3/5</b></span
                     >
                   </li>
                 </ul>
@@ -2773,79 +2805,67 @@
                   Back-end e dados
                 </h3>
                 <ul>
-                  <li
-                    data-level="5"
-                    data-uses="algoritmo-fisico minicurso-fastapi"
-                  >
+                  <li data-uses="algoritmo-fisico minicurso-fastapi">
                     <img
                       src="assets/icons/fastapi.svg"
                       alt=""
                       width="30"
                       height="30"
                       loading="lazy"
-                    /><span
+                    /><span class="what"
                       ><strong>FastAPI</strong
-                      ><span
-                        class="stars"
-                        role="img"
-                        style="--n: 5"
-                        aria-label="5 de 5 estrelas"
-                        data-label-pt="5 de 5 estrelas"
-                        data-label-en="5 out of 5 stars"
-                      ></span
                       ><small
                         data-pt="Algoritmo Físico e Minicurso de FastAPI"
                         data-en="Physical Algorithm and FastAPI Mini-course"
                         >Algoritmo Físico e Minicurso de FastAPI</small
                       ></span
+                    ><span
+                      class="bar l5"
+                      role="img"
+                      aria-label="5 de 5"
+                      data-label-pt="5 de 5"
+                      data-label-en="5 out of 5"
+                      ><i></i><i></i><i></i><i></i><i></i><b>5/5</b></span
                     >
                   </li>
-                  <li data-level="4">
+                  <li>
                     <img
                       src="assets/icons/sqlalchemy.svg"
                       alt=""
                       width="30"
                       height="30"
                       loading="lazy"
-                    /><span
-                      ><strong>SQLAlchemy</strong
-                      ><span
-                        class="stars"
-                        role="img"
-                        style="--n: 4"
-                        aria-label="4 de 5 estrelas"
-                        data-label-pt="4 de 5 estrelas"
-                        data-label-en="4 out of 5 stars"
-                      ></span
-                      ><small
-                        data-pt="Ainda sem projeto aqui"
-                        data-en="No project here yet"
-                        >Ainda sem projeto aqui</small
-                      ></span
+                    /><span class="what"><strong>SQLAlchemy</strong></span
+                    ><span
+                      class="bar l4"
+                      role="img"
+                      aria-label="4 de 5"
+                      data-label-pt="4 de 5"
+                      data-label-en="4 out of 5"
+                      ><i></i><i></i><i></i><i></i><i></i><b>4/5</b></span
                     >
                   </li>
-                  <li data-level="4" data-uses="minicurso-pandas">
+                  <li data-uses="minicurso-pandas">
                     <img
                       src="assets/icons/pandas.svg"
                       alt=""
                       width="30"
                       height="30"
                       loading="lazy"
-                    /><span
+                    /><span class="what"
                       ><strong>Pandas</strong
-                      ><span
-                        class="stars"
-                        role="img"
-                        style="--n: 4"
-                        aria-label="4 de 5 estrelas"
-                        data-label-pt="4 de 5 estrelas"
-                        data-label-en="4 out of 5 stars"
-                      ></span
                       ><small
                         data-pt="Minicurso de Pandas"
                         data-en="Pandas Mini-course"
                         >Minicurso de Pandas</small
                       ></span
+                    ><span
+                      class="bar l4"
+                      role="img"
+                      aria-label="4 de 5"
+                      data-label-pt="4 de 5"
+                      data-label-en="4 out of 5"
+                      ><i></i><i></i><i></i><i></i><i></i><b>4/5</b></span
                     >
                   </li>
                 </ul>
@@ -2853,80 +2873,77 @@
               <div>
                 <h3 data-pt="Ferramentas" data-en="Tools">Ferramentas</h3>
                 <ul>
-                  <li data-level="5">
+                  <li>
                     <img
                       src="assets/icons/git.svg"
                       alt=""
                       width="30"
                       height="30"
                       loading="lazy"
-                    /><span
+                    /><span class="what"
                       ><strong>Git</strong
-                      ><span
-                        class="stars"
-                        role="img"
-                        style="--n: 5"
-                        aria-label="5 de 5 estrelas"
-                        data-label-pt="5 de 5 estrelas"
-                        data-label-en="5 out of 5 stars"
-                      ></span
                       ><small
                         data-pt="Todos os projetos"
                         data-en="Every project"
                         >Todos os projetos</small
                       ></span
+                    ><span
+                      class="bar l5"
+                      role="img"
+                      aria-label="5 de 5"
+                      data-label-pt="5 de 5"
+                      data-label-en="5 out of 5"
+                      ><i></i><i></i><i></i><i></i><i></i><b>5/5</b></span
                     >
                   </li>
-                  <li data-level="5">
+                  <li>
                     <img
                       src="assets/icons/github.svg"
                       alt=""
                       width="30"
                       height="30"
                       loading="lazy"
-                    /><span
+                    /><span class="what"
                       ><strong>GitHub</strong
-                      ><span
-                        class="stars"
-                        role="img"
-                        style="--n: 5"
-                        aria-label="5 de 5 estrelas"
-                        data-label-pt="5 de 5 estrelas"
-                        data-label-en="5 out of 5 stars"
-                      ></span
                       ><small
                         data-pt="Todos os projetos"
                         data-en="Every project"
                         >Todos os projetos</small
                       ></span
+                    ><span
+                      class="bar l5"
+                      role="img"
+                      aria-label="5 de 5"
+                      data-label-pt="5 de 5"
+                      data-label-en="5 out of 5"
+                      ><i></i><i></i><i></i><i></i><i></i><b>5/5</b></span
                     >
                   </li>
-                  <li data-level="5">
+                  <li>
                     <img
                       src="assets/icons/docker.svg"
                       alt=""
                       width="30"
                       height="30"
                       loading="lazy"
-                    /><span
+                    /><span class="what"
                       ><strong>Docker</strong
-                      ><span
-                        class="stars"
-                        role="img"
-                        style="--n: 5"
-                        aria-label="5 de 5 estrelas"
-                        data-label-pt="5 de 5 estrelas"
-                        data-label-en="5 out of 5 stars"
-                      ></span
                       ><small
-                        data-pt="Uso como ferramenta de desenvolvimento"
-                        data-en="I use it as a development tool"
-                        >Uso como ferramenta de desenvolvimento</small
+                        data-pt="Rodo projetos de outras pessoas na minha máquina e os meus nas delas"
+                        data-en="I run other people's projects on my machine and mine on theirs"
+                        >Rodo projetos de outras pessoas na minha máquina e os
+                        meus nas delas</small
                       ></span
+                    ><span
+                      class="bar l5"
+                      role="img"
+                      aria-label="5 de 5"
+                      data-label-pt="5 de 5"
+                      data-label-en="5 out of 5"
+                      ><i></i><i></i><i></i><i></i><i></i><b>5/5</b></span
                     >
                   </li>
                   <li
-                    data-level="3"
                     data-uses="pyletree pdfit faltometro wiki-romantica portfolio"
                   >
                     <img
@@ -2935,48 +2952,46 @@
                       width="30"
                       height="30"
                       loading="lazy"
-                    /><span
+                    /><span class="what"
                       ><strong>GitHub Actions</strong
-                      ><span
-                        class="stars"
-                        role="img"
-                        style="--n: 3"
-                        aria-label="3 de 5 estrelas"
-                        data-label-pt="3 de 5 estrelas"
-                        data-label-en="3 out of 5 stars"
-                      ></span
                       ><small
                         data-pt="PyleTree, PDFit e mais 3"
                         data-en="PyleTree, PDFit and 3 more"
                         >PyleTree, PDFit e mais 3</small
                       ></span
+                    ><span
+                      class="bar l3"
+                      role="img"
+                      aria-label="3 de 5"
+                      data-label-pt="3 de 5"
+                      data-label-en="3 out of 5"
+                      ><i></i><i></i><i></i><i></i><i></i><b>3/5</b></span
                     >
                   </li>
-                  <li data-level="2" data-uses="algoritmo-fisico pyletree">
+                  <li data-uses="algoritmo-fisico pyletree">
                     <img
                       src="assets/icons/pytest.svg"
                       alt=""
                       width="30"
                       height="30"
                       loading="lazy"
-                    /><span
+                    /><span class="what"
                       ><strong
                         data-pt="Testes automatizados"
                         data-en="Automated tests"
                         >Testes automatizados</strong
-                      ><span
-                        class="stars"
-                        role="img"
-                        style="--n: 2"
-                        aria-label="2 de 5 estrelas"
-                        data-label-pt="2 de 5 estrelas"
-                        data-label-en="2 out of 5 stars"
-                      ></span
                       ><small
                         data-pt="Algoritmo Físico e PyleTree"
                         data-en="Physical Algorithm and PyleTree"
                         >Algoritmo Físico e PyleTree</small
                       ></span
+                    ><span
+                      class="bar l2"
+                      role="img"
+                      aria-label="2 de 5"
+                      data-label-pt="2 de 5"
+                      data-label-en="2 out of 5"
+                      ><i></i><i></i><i></i><i></i><i></i><b>2/5</b></span
                     >
                   </li>
                 </ul>
@@ -3098,7 +3113,7 @@
     </div>
 
     <script src="js/script.js"></script>
+    <script src="js/mesa.js"></script>
     <script type="module" src="js/robot.js"></script>
-    <script type="module" src="js/blocks.js"></script>
   </body>
 </html>

@@ -347,7 +347,6 @@ main a,
   align-self: center;
   border: 2px solid var(--ink);
   border-radius: 999px;
-  padding: 2px;
   position: relative;
 }
 
@@ -355,8 +354,8 @@ main a,
 .lang::before {
   content: '';
   position: absolute;
-  inset: 2px auto 2px 2px;
-  width: calc(50% - 2px);
+  inset: 0 auto 0 0;
+  width: 50%;
   border-radius: 999px;
   background: var(--ink);
 }
@@ -373,10 +372,10 @@ main a,
 .lang button {
   font: inherit;
   font-family: var(--mono);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   letter-spacing: 0.06em;
   min-width: 44px;
-  min-height: 34px;
+  min-height: 44px;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -569,7 +568,7 @@ main a,
 .stamp {
   display: inline-block;
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: 0.875rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--red);
@@ -881,133 +880,61 @@ button.talk {
 
 /* ---------- projetos ---------- */
 
+/* sem JavaScript, ou no botão "Ver todos em lista": uma grade comum */
 .entries {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 56px 36px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 56px 40px;
+  width: min(1120px, 100% - 40px);
+  margin-inline: auto;
 }
 
 .entry {
   container-type: inline-size;
-  grid-column: span 4;
-  display: flex;
-  flex-direction: column;
   position: relative;
-  padding: 20px 0 0;
-  border-top: 2px solid var(--ink);
-  transition: transform 0.35s var(--ease);
+  min-width: 0;
 }
 
-.entry.wide {
-  grid-column: span 6;
-}
-
-/* projeto principal: notebook e foto lado a lado, textos embaixo */
-.entry.full {
-  grid-column: 1 / -1;
-}
-
-@media screen and (min-width: 38.8125em) {
-  .entry.full {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto auto auto 1fr;
-    column-gap: 36px;
-    align-items: start;
-  }
-
-  .entry.full h3 {
-    grid-column: 1 / -1;
-  }
-
-  .entry.full p {
-    grid-row: 3 / span 2;
-  }
-
-  .entry.full .made {
-    grid-row: 5;
-  }
-
-  .entry.full .desk {
-    /* aqui a mesa é só metade da largura do projeto */
-    --brick: clamp(62px, 8.5cqw, 92px);
-    align-self: end;
-  }
-
-  .entry.full .links {
-    grid-column: 2;
-  }
-}
-
-/* títulos longos ocupam duas linhas: os curtos reservam o mesmo espaço, para os
-   notebooks da fileira ficarem alinhados */
-@media screen and (min-width: 38.8125em) {
-  .entry:not(.full, .wide, .soon) h3 {
-    min-height: 2.3em;
-  }
-}
-
-@media screen and (min-width: 38.8125em) and (max-width: 60em) {
-  .entry.wide h3 {
-    min-height: 2.3em;
-  }
-}
-
-/* completa a última linha */
-.entry.soon {
-  grid-column: span 8;
-}
-
-.entry:hover,
-.entry:focus-within {
-  transform: translateY(-4px);
+.card {
+  position: relative;
 }
 
 .entry h3 {
-  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
   line-height: 1.15;
-  margin: 0 0 12px;
+  margin: 0 0 6px;
   /* em rem: cresce junto com o carimbo quando a letra é ampliada */
-  padding-right: 6rem;
+  padding-right: 6.5rem;
 }
 
-.entry.full h3,
-.entry.wide h3 {
-  font-size: clamp(1.9rem, 3vw, 2.6rem);
+.entry h3:focus-visible {
+  outline-offset: 0;
 }
 
 .entry p {
-  margin: 0 0 18px;
+  margin: 14px 0 0;
   max-width: 62ch;
-}
-
-/* colunas estreitas: o título ao lado do carimbo cabe em duas linhas */
-@media screen and (min-width: 38.8125em) and (max-width: 45em) {
-  .entry.wide h3 {
-    font-size: 1.65rem;
-  }
 }
 
 /* quem fez e quando */
 .entry .made {
-  font-size: 0.95rem;
   font-weight: 600;
   color: var(--muted);
 }
 
 .entry .stamp {
   position: absolute;
-  top: 18px;
+  top: 4px;
   right: 0;
 }
 
 /* pouco espaço para a letra (tela estreita ou texto ampliado):
    o carimbo vai para a linha de cima do título */
-@container (max-width: 12.5em) {
+@container (max-width: 15em) {
   .entry .stamp {
+    display: inline-block;
     position: static;
-    align-self: flex-start;
-    margin-bottom: 20px;
+    margin-bottom: 14px;
   }
 
   .entry h3 {
@@ -1028,34 +955,242 @@ button.talk {
     opacity 0.18s linear;
 }
 
-/* notebook desenhado à caneta, com a tela real do projeto. A cena é vista de
-   cima e de frente: a tampa aberta fica paralela à página, para a tela sair
-   nítida, e a base avança na direção de quem olha */
-.laptop {
-  --tilt: 80deg;
+/* a parte da história que nem todo mundo quer ler */
+.story summary {
+  min-height: 44px;
+  margin-top: 8px;
+  padding-block: 9px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.story summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.story p:first-of-type {
+  margin-top: 4px;
+}
+
+.entry .snapshot {
+  width: min(460px, 100%);
+  margin: 34px 0 10px;
+}
+
+.outro {
+  margin: 36px 0 0;
+  color: var(--muted);
+}
+
+/* ---------- mesa dos projetos (js/mesa.js) ---------- */
+
+/* acima da linha de tinta, que passa por baixo do tampo */
+.table {
+  position: relative;
+  z-index: 4;
+  scroll-margin-top: 4.5rem;
+}
+
+.tools:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 10px;
+}
+
+.pick {
+  display: grid;
+  gap: 2px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.pick select,
+.plain,
+.step {
+  min-height: 44px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.pick select {
+  width: 100%;
+  max-width: 19rem;
+  padding: 6px 10px;
+}
+
+.plain {
+  padding: 6px 16px;
+}
+
+.plain:hover,
+.step:hover {
+  color: var(--on-ink);
+  background: var(--ink);
+}
+
+.tools > .pick {
+  flex: 0 1 11rem;
+}
+
+.steer {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+}
+
+.step {
+  flex: none;
+  width: 48px;
+  height: 44px;
+  padding: 0;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.step[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: default;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.listed .step {
+  display: none;
+}
+
+.scene {
+  position: relative;
+}
+
+.scene canvas {
+  display: none;
+}
+
+.turning:not(.listed) .scene canvas {
+  display: block;
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  pointer-events: none;
+}
+
+.turning:not(.listed) .entries {
+  /* cabe na altura: notebook, nome e botões aparecem juntos */
+  --slide: clamp(280px, (100svh - 270px) * 1.3, min(780px, 88vw));
+  position: relative;
+  display: flex;
+  /* a altura segue o projeto da frente: texto curto não deixa vazio */
+  align-items: flex-start;
+  gap: 0;
+  width: 100%;
+  padding: 0 calc(50% - var(--slide) / 2);
+  overflow: auto hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  transition: height 0.35s var(--ease);
+}
+
+.turning .entries::-webkit-scrollbar {
+  display: none;
+}
+
+.turning .entries:focus-visible {
+  outline-offset: -4px;
+}
+
+.turning .entries.drag {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.turning:not(.listed) .entry {
+  flex: 0 0 var(--slide);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+/* o lugar do projeto na mesa: gira inteiro, notebook e blocos no mesmo 3D */
+.turning:not(.listed) .desk {
+  perspective: none;
+  transform-style: preserve-3d;
+  transform-origin: 50% var(--hinge, 60%);
+  margin: 0;
+  padding-top: 26px;
+  cursor: grab;
+}
+
+.turning:not(.listed) .card {
+  width: min(100%, 100vw - 2 * var(--gutter) - 48px);
+  margin: var(--below, 0) auto 0;
+  padding: 16px 0 12px;
+}
+
+/* ---------- notebook e blocos ---------- */
+
+/* a cena é vista 15° de cima (PITCH, em js/mesa.js): a tampa aberta fica de
+   frente, para a tela sair nítida, e a base assenta na mesa */
+.desk {
+  --brick: clamp(50px, 15cqw, 96px);
+  --gap: clamp(6px, 3cqw, 24px);
+  --wide: calc(100cqw - var(--brick) - var(--gap));
+  --tilt: 75deg;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--brick);
+  column-gap: var(--gap);
+  align-items: end;
+  /* pilhas de alturas diferentes não desalinham os notebooks vizinhos */
+  min-height: calc(var(--brick) * 3.1 + var(--wide) * 0.1836);
+  margin-bottom: 26px;
+  perspective: 240cqw;
+  perspective-origin: 50% 70%;
+}
+
+/* cor sólida, igual nos dois temas */
+.desk .laptop {
+  --shell: #2c3a78;
+  --shell-edge: #18224f;
+  --key: #0b1130;
   display: block;
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 0.72;
-  margin: 0 0 26px;
-  perspective: 1500px;
-  perspective: 300cqw;
-  perspective-origin: 50% 40%;
+  transform-style: preserve-3d;
+}
+
+/* fora da mesa o fundo é a folha: no escuro o corpo clareia para não sumir */
+:root:not([data-theme='light']) .table:not(.turning) .laptop,
+:root:not([data-theme='light']) .listed .laptop {
+  --shell: #4459a8;
+  --shell-edge: #2c3a78;
 }
 
 .deck,
 .lid {
   position: absolute;
-  left: 8.75%;
-  width: 82.5%;
-  border: 2px solid var(--ink);
+  left: 5%;
+  width: 90%;
+  border: 2px solid var(--shell-edge);
   transform-style: preserve-3d;
 }
 
 .deck {
   top: 74.5%;
-  aspect-ratio: 1 / 0.6;
-  background: var(--print);
+  aspect-ratio: 1 / 0.58;
+  background: var(--shell);
   border-radius: 0 0 5% 5% / 0 0 8% 8%;
   transform-origin: 50% 0;
   transform: rotateX(var(--tilt));
@@ -1065,9 +1200,7 @@ button.talk {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--ink);
-  /* discreto: quem deve chamar a atenção é a tela */
-  opacity: 0.5;
+  background: var(--key);
   -webkit-mask: url('../assets/keyboard.svg') center / 100% 100% no-repeat;
   mask: url('../assets/keyboard.svg') center / 100% 100% no-repeat;
 }
@@ -1081,27 +1214,23 @@ button.talk {
   right: -2px;
   height: 10px;
   background:
-    linear-gradient(var(--ink), var(--ink)) 50% 0 / 13% 4px no-repeat,
-    var(--print);
-  border: 2px solid var(--ink);
+    linear-gradient(var(--key), var(--key)) 50% 0 / 13% 4px no-repeat,
+    var(--shell-edge);
   border-radius: 2px 2px 12px 12px;
   box-shadow: 0 18px 26px -12px var(--lift);
   transform-origin: 50% 0;
-  transform: rotateX(calc(var(--tilt) * -1));
+  transform: rotateX(-90deg);
 }
 
 .lid {
   bottom: 25.5%;
-  padding: 2.4% 1.7% 2.6%;
-  background:
-    radial-gradient(circle, var(--ink) 0 1.5px, transparent 2px) 50% 0 / 100%
-      4.4% no-repeat,
-    var(--tile);
+  padding: 2% 1.5% 2.2%;
+  background: var(--tile);
+  border-color: var(--shell);
   border-radius: 14px 14px 3px 3px;
-  /* gira na dobradiça: 0 deitada sobre a base, 1 aberta (js/script.js) */
+  /* gira na dobradiça: 0 deitada sobre a base, 1 aberta (js/mesa.js) */
   transform-origin: 50% 100%;
   transform: rotateX(calc((var(--open, 1) - 1) * (180deg - var(--tilt))));
-  transition: transform 0.18s ease-out;
 }
 
 /* a tampa segue a proporção da imagem: a tela aparece inteira, sem corte */
@@ -1120,7 +1249,7 @@ button.talk {
   inset: 0;
   background: var(--tile);
   border-radius: inherit;
-  opacity: calc(1.5 - var(--open, 1) * 1.5);
+  opacity: calc(1.5 - var(--open, 1) * 2.2);
 }
 
 /* capa, vista enquanto a tampa está fechada */
@@ -1128,46 +1257,24 @@ button.talk {
   content: '';
   position: absolute;
   inset: -2px;
-  background: url('../favicon.svg') center / 17% no-repeat var(--print);
-  border: 2px solid var(--ink);
+  background: url('../favicon.svg') center / 17% no-repeat var(--shell);
+  border: 2px solid var(--shell-edge);
   border-radius: 3px 3px 14px 14px;
   backface-visibility: hidden;
   transform: rotateX(180deg) translateZ(1px);
 }
 
-@media (hover: hover) {
-  .laptop[href]:hover {
-    --open: 1.05 !important;
-  }
-}
-
-/* na mesa: o notebook e, ao lado, a pilha de blocos do projeto */
-.desk {
-  --brick: clamp(62px, 17cqw, 92px);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--brick);
-  column-gap: clamp(8px, 3cqw, 18px);
-  align-items: end;
-  margin-bottom: 26px;
-}
-
-.desk .laptop {
-  margin: 0;
-}
-
-/* blocos de verdade, com frente, topo e lado, vistos do mesmo ângulo da mesa */
+/* blocos de verdade, com frente, topo e lado, em pé ao lado do teclado */
 .pile {
   list-style: none;
-  margin: 0;
-  /* a pilha pisa na mesma linha que a base do notebook */
-  padding: 0 0 3cqw;
-  perspective: 1500px;
-  perspective: 300cqw;
-  perspective-origin: -160% -70%;
+  margin: 0 0 calc(var(--wide) * 0.1836);
+  padding: 0;
   font-family: var(--mono);
-  font-size: clamp(0.68rem, 2.6cqw, 0.85rem);
+  font-size: clamp(0.875rem, 2.4cqw, 1rem);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.05;
+  transform-origin: 50% 100%;
+  transform: rotateX(-15deg) translateZ(calc(var(--brick) * 0.75));
 }
 
 .pile,
@@ -1205,7 +1312,8 @@ button.talk {
 }
 
 .pile li::before,
-.pile li::after {
+.pile li::after,
+.pile li > .flank {
   content: '';
   position: absolute;
   border-radius: 4px;
@@ -1231,13 +1339,23 @@ button.talk {
   transform: rotateY(-90deg);
 }
 
-/* empilhados à mão: nenhum fica bem alinhado */
+/* a mesa gira para os dois lados: o outro flanco vem de js/mesa.js */
+.pile li > .flank {
+  top: -3px;
+  bottom: -3px;
+  left: calc(100% + 2px);
+  width: var(--deep);
+  background: var(--side);
+  transform-origin: 0 50%;
+  transform: rotateY(90deg);
+}
+
 .pile li:nth-child(odd) {
-  transform: translateX(-4px) rotateY(6deg);
+  transform: translateX(-3px) rotateY(5deg);
 }
 
 .pile li:nth-child(even) {
-  transform: rotateY(2deg);
+  transform: translateX(2px) rotateY(-3deg);
 }
 
 .pile img {
@@ -1247,52 +1365,12 @@ button.talk {
 }
 
 .pile .tongue img {
-  width: calc(var(--brick) * 0.27);
-  height: calc(var(--brick) * 0.2);
-}
-
-.pile .tongue [aria-hidden] {
-  flex-basis: 100%;
-}
-
-/* um projeto sim, outro não, a pilha fica à esquerda, e se vê o outro lado dela */
-.entry:nth-child(even) .desk {
-  grid-template-columns: var(--brick) minmax(0, 1fr);
-}
-
-.entry:nth-child(even) .pile {
-  grid-area: 1 / 1;
-  perspective-origin: 260% -70%;
-}
-
-.entry:nth-child(even) .laptop {
-  grid-area: 1 / 2;
-}
-
-.entry:nth-child(even) .pile li::after {
-  right: auto;
-  left: calc(100% + 2px);
-  transform-origin: 0 50%;
-  transform: rotateY(90deg);
-}
-
-.entry:nth-child(even) .pile li:nth-child(odd) {
-  transform: translateX(4px) rotateY(-6deg);
-}
-
-.entry:nth-child(even) .pile li:nth-child(even) {
-  transform: rotateY(-2deg);
-}
-
-/* lado a lado, os notebooks se alinham mesmo com pilhas de alturas diferentes */
-@media screen and (min-width: 38.8125em) {
-  .desk {
-    min-height: calc(var(--brick) * 0.62 * 5 + 3cqw);
-  }
+  width: calc(var(--brick) * 0.3);
+  height: calc(var(--brick) * 0.22);
 }
 
 /* à frente da face: no mesmo plano, o navegador fatiaria o desenho */
-.pile li > * {
+.pile li > :not(.flank) {
   transform: translateZ(1px);
 }
 
@@ -1369,20 +1447,6 @@ button.talk {
   min-height: 44px;
   font-weight: 700;
   color: var(--ink);
-}
-
-.entry.soon {
-  border-top-style: dashed;
-  border-top-color: var(--muted);
-}
-
-.entry.soon h3 {
-  color: var(--muted);
-  padding-right: 0;
-}
-
-.entry.soon:hover {
-  transform: none;
 }
 
 /* ---------- artigo ---------- */
@@ -1465,7 +1529,7 @@ button.talk {
 
 .print .venue {
   font-family: var(--mono);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   color: var(--muted);
   letter-spacing: 0.02em;
   max-width: none;
@@ -1557,7 +1621,7 @@ button.talk {
   display: block;
   margin-top: 2px;
   font-family: var(--mono);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
@@ -1749,7 +1813,6 @@ button.talk {
 
 .robot-photos {
   --gap: clamp(18px, 5vw, 56px);
-  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -1765,26 +1828,6 @@ button.talk {
    vem no HTML e js/robot.js a retira */
 .robot-stage.no-3d {
   display: none;
-}
-
-.entry .snapshot {
-  margin: 14px 0 28px;
-}
-
-/* em duas colunas largas, a foto tem a altura do notebook ao lado */
-@media (min-width: 62.5em) {
-  .entry .snapshot {
-    display: flex;
-    flex-direction: column;
-    aspect-ratio: 1 / 0.7;
-    margin: 6px 0 28px;
-  }
-
-  .entry .snapshot img {
-    flex: 1;
-    min-height: 0;
-    object-fit: cover;
-  }
 }
 
 /* ---------- sobre e tecnologias ---------- */
@@ -1855,250 +1898,40 @@ button.talk {
   margin-bottom: 0;
 }
 
-/* legenda das estrelas; com JavaScript cada nota vira um botão que filtra */
-.scale {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0 0 14px;
+/* o que cada nota quer dizer */
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  margin: 0 0 6px;
   padding: 0;
   list-style: none;
 }
 
-.scale li,
-.scale button {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 0.95rem;
-  line-height: 1.35;
-}
-
-.scale button {
-  width: 100%;
-  flex: 1;
-  padding: 12px 14px;
-  font-family: inherit;
-  color: var(--text);
-  text-align: left;
-  background: var(--paper);
-  border: 2px solid var(--rule-major);
-  border-radius: 10px;
-  cursor: pointer;
-}
-
-.scale button:hover {
-  border-color: var(--ink);
-}
-
-.scale button[aria-pressed='true'] {
-  background: var(--print);
-  border-color: var(--red);
-}
-
-.scale-hint {
-  margin: 0 0 36px;
-  color: var(--muted);
-}
-
-/* estrelas de caneta vermelha: contorno para as cinco, tinta até a nota */
-.stars {
-  --size: 17px;
-  position: relative;
-  display: block;
-  flex: none;
-  width: calc(var(--size) * 5);
-  height: var(--size);
-  margin-block: 2px 3px;
-}
-
-.stars::before,
-.stars::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--red);
-  -webkit-mask: var(--shape) 0 0 / var(--size) var(--size) repeat-x;
-  mask: var(--shape) 0 0 / var(--size) var(--size) repeat-x;
-}
-
-.stars::before {
-  --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round' d='M10.2 1.9 12.5 7.4l5.8.6-4.4 3.9 1.4 5.9-5.2-3.2-5 3 1.2-5.8L1.8 7.9l6-.5Z'/%3E%3C/svg%3E");
-}
-
-.stars::after {
-  --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath  d='M10.2 1.9 12.5 7.4l5.8.6-4.4 3.9 1.4 5.9-5.2-3.2-5 3 1.2-5.8L1.8 7.9l6-.5Z'/%3E%3C/svg%3E");
-  right: auto;
-  width: calc(var(--size) * var(--n));
-}
-
-/* as notas são riscadas quando a lista aparece */
-.js .tech .stars::after {
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 0.9s var(--ease) 0.25s;
-}
-
-.js .tech.in .stars::after {
-  clip-path: inset(0);
-}
-
-/* blocos em 3D, uma coluna embaixo de cada nota da legenda */
-.blocks {
-  container-type: inline-size;
-  margin: 0 0 40px;
-}
-
-.blocks.no-3d {
-  display: none;
-}
-
-.blocks-stage {
-  position: relative;
-  height: 340px;
-  /* puxar para os lados tira o bloco; na vertical, a página rola */
-  touch-action: pan-y pinch-zoom;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-/* mesma largura em que js/blocks.js passa a pilhas de um bloco só */
-@container (max-width: 700px) {
-  .blocks-stage {
-    height: 530px;
-  }
-}
-
-.blocks-stage canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  /* quem cai do alto surge aos poucos, sem corte na borda */
-  -webkit-mask-image: linear-gradient(transparent, #000 56px);
-  mask-image: linear-gradient(transparent, #000 56px);
-}
-
-.block-tag {
-  position: absolute;
-  top: 0;
-  left: 0;
-  margin: 0;
-  padding: 6px 12px;
-  font-weight: 600;
-  line-height: 1.3;
-  white-space: nowrap;
-  color: var(--text);
-  background: var(--print);
-  border: 2px solid var(--ink);
-  border-radius: 10px;
-  pointer-events: none;
-  visibility: hidden;
-}
-
-.block-tag.on {
-  visibility: visible;
-}
-
-.block-tag strong,
-.block-tag small,
-.block-tag button:not([hidden]) {
-  display: block;
-}
-
-.block-tag small[hidden] {
-  display: none;
-}
-
-.block-tag small {
-  margin-top: 4px;
-  font-weight: 500;
-  color: var(--muted);
-}
-
-.block-tag button {
-  min-height: 44px;
-  padding: 0;
-  font: inherit;
+.key b {
+  margin-right: 4px;
+  font-family: var(--mono);
   color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  background: none;
-  border: 0;
-  cursor: pointer;
-  pointer-events: auto;
 }
 
-.blocks-note {
-  margin: 10px 0 0;
-  font-size: 0.95rem;
+.key-hint {
+  margin: 0 0 30px;
   color: var(--muted);
 }
 
-.shelf {
-  display: none;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  justify-items: center;
-  padding-top: 8px;
-  border-top: 2px solid var(--rule-major);
-}
-
-.shelf .stars {
-  --size: 11px;
-}
-
-/* aviso no alto dos projetos quando há filtro */
-.filter {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 10px;
-  margin: -20px 0 32px;
-}
-
-.filter[hidden] {
-  display: none;
-}
-
-.filter button {
-  margin-left: 10px;
-  padding: 9px 16px;
-  font: inherit;
-  font-weight: 700;
-  color: var(--on-ink);
-  background: var(--ink);
-  border: 0;
-  border-radius: 10px;
-  cursor: pointer;
-}
-
-.filter a {
-  padding-block: 9px;
-  font-weight: 700;
-}
-
-/* na impressão os filtros não valem */
+/* fora da tecnologia escolhida; na impressão os filtros não valem */
 @media screen {
   .off {
     display: none !important;
   }
 }
 
+/* gráfico de barras de blocos, uma área por quadro */
 .tech {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 44px 36px;
-}
-
-/* título e lista em trilhas compartilhadas: listas vizinhas começam juntas */
-.tech > div {
-  display: grid;
-  grid-row: span 2;
-  grid-template-rows: subgrid;
-  row-gap: 0;
-}
-
-.tech h3 {
-  align-self: end;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px 56px;
+  align-items: start;
 }
 
 .tech h3 {
@@ -2114,28 +1947,45 @@ button.talk {
 }
 
 .tech li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 42px;
-  padding-block: 8px;
   border-bottom: 1px solid var(--rule-major);
 }
 
+.tech li:not(:has(button)),
 .tech button {
-  display: flex;
-  flex: 1;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
-  margin: -8px;
-  padding: 8px;
+  gap: 2px 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 0;
+}
+
+.tech button {
   font: inherit;
   color: inherit;
   text-align: left;
   background: none;
   border: 0;
-  border-radius: 10px;
+  border-radius: 8px;
   cursor: pointer;
+}
+
+.tech strong,
+.tech small {
+  display: block;
+}
+
+.tech strong {
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* projetos em que a tecnologia aparece */
+.tech small {
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: var(--muted);
 }
 
 .tech button:hover small,
@@ -2145,21 +1995,171 @@ button.talk {
   text-underline-offset: 0.2em;
 }
 
-.tech strong,
-.tech small {
-  display: block;
+.uses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 2px 0 14px 46px;
 }
 
-.tech strong {
-  font-weight: 600;
-  line-height: 1.3;
+.uses[hidden] {
+  display: none;
 }
 
-/* projetos em que a tecnologia aparece */
-.tech small {
-  font-size: 0.875rem;
-  line-height: 1.35;
-  color: var(--muted);
+.uses a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 14px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--rule-major);
+  border-radius: 10px;
+}
+
+.uses a:hover {
+  border-color: var(--ink);
+}
+
+/* cinco blocos encaixados; os que faltam ficam só no contorno */
+.bar {
+  --w: 26px;
+  display: flex;
+  align-items: center;
+  width: calc(var(--w) * 5 + 3.9rem);
+  padding-top: 7px;
+}
+
+.bar i {
+  position: relative;
+  z-index: 1;
+  width: var(--w);
+  height: 20px;
+  background: #a3b8ff;
+  border: 2px solid #1d3fbf;
+  border-right-width: 0;
+}
+
+.bar i::before {
+  content: '';
+  position: absolute;
+  left: -2px;
+  bottom: calc(100% + 2px);
+  width: var(--w);
+  height: 8px;
+  background: #dbe3ff;
+  border: 2px solid #1d3fbf;
+  border-width: 2px 0 2px 2px;
+  transform: skewX(-45deg);
+  transform-origin: 0 100%;
+}
+
+/* o último bloco cheio mostra o lado */
+.bar i::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 100%;
+  bottom: -2px;
+  width: 8px;
+  height: 20px;
+  background: #5f77cf;
+  border: 2px solid #1d3fbf;
+  transform: skewY(-45deg);
+  transform-origin: 0 100%;
+}
+
+:is(
+  .l1 i:nth-child(n + 2),
+  .l2 i:nth-child(n + 3),
+  .l3 i:nth-child(n + 4),
+  .l4 i:nth-child(5)
+) {
+  z-index: 0;
+  background: none;
+  border-color: var(--rule-major);
+  border-right-width: 2px;
+  margin-left: -2px;
+}
+
+:is(
+  .l1 i:nth-child(n + 2),
+  .l2 i:nth-child(n + 3),
+  .l3 i:nth-child(n + 4),
+  .l4 i:nth-child(5)
+)::before,
+:is(
+  .l1 i:nth-child(n + 2),
+  .l2 i:nth-child(n + 3),
+  .l3 i:nth-child(n + 4),
+  .l4 i:nth-child(5)
+)::after {
+  content: none;
+}
+
+.bar b {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+/* a barra se monta bloco a bloco, e os blocos pulam sob o dedo */
+.js .bar i {
+  opacity: 0;
+  translate: 0 -22px;
+}
+
+.js .in .bar i {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    translate 0.4s cubic-bezier(0.34, 1.4, 0.64, 1),
+    opacity 0.12s linear;
+}
+
+.bar i:nth-child(2) {
+  transition-delay: 0.08s !important;
+}
+
+.bar i:nth-child(3) {
+  transition-delay: 0.16s !important;
+}
+
+.bar i:nth-child(4) {
+  transition-delay: 0.24s !important;
+}
+
+.bar i:nth-child(5) {
+  transition-delay: 0.32s !important;
+}
+
+@media (hover: hover) {
+  .tech button:hover .bar i {
+    animation: hop 0.45s var(--ease) both;
+  }
+
+  .tech button:hover .bar i:nth-child(2) {
+    animation-delay: 0.05s;
+  }
+
+  .tech button:hover .bar i:nth-child(3) {
+    animation-delay: 0.1s;
+  }
+
+  .tech button:hover .bar i:nth-child(4) {
+    animation-delay: 0.15s;
+  }
+
+  .tech button:hover .bar i:nth-child(5) {
+    animation-delay: 0.2s;
+  }
+}
+
+@keyframes hop {
+  40% {
+    translate: 0 -7px;
+  }
 }
 
 .more-tech {
@@ -2203,7 +2203,7 @@ button.talk {
   border-radius: 8px;
 }
 
-.tech li span {
+.what {
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -2293,31 +2293,14 @@ button.talk {
 
 @media (max-width: 60em) {
   .tech {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
   }
   .more-tech {
     grid-template-columns: minmax(0, 1fr);
   }
-  .scale {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-  }
-  .shelf {
-    display: grid;
-  }
-  .scale li,
-  .scale button {
-    flex-direction: row;
-    align-items: center;
-    gap: 14px;
-  }
   .awards {
     grid-template-columns: 1fr;
     gap: 28px;
-  }
-  .entry,
-  .entry.soon {
-    grid-column: span 6;
   }
   .robot {
     grid-template-columns: minmax(0, 1fr);
@@ -2440,7 +2423,7 @@ button.talk {
 }
 
 /* sem espaço para o rótulo ao lado do ícone; o nome continua para leitores de tela */
-@media (max-width: 24em) {
+@media (max-width: 30em) {
   .menu-label {
     position: absolute;
     width: 1px;
@@ -2452,15 +2435,6 @@ button.talk {
   .menu-btn {
     min-width: 44px;
     justify-content: center;
-  }
-}
-
-/* no tablet os links do PyleTree ocupam duas linhas: o cartão ao lado
-   reserva a mesma altura, para os botões continuarem alinhados */
-@media screen and (min-width: 38.8125em) and (max-width: 51.875em) {
-  .entry.wide:nth-child(-n + 3) .links {
-    align-content: flex-start;
-    min-height: 99px;
   }
 }
 
@@ -2542,27 +2516,79 @@ button.talk {
   .menu-btn {
     padding: 0 10px;
   }
-  .lang button {
-    min-width: 36px;
-  }
   .hero {
     padding-block: 40px 40px;
   }
   .entries {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 44px 0;
+    padding-left: var(--gutter);
   }
-  .entry,
-  .entry.wide,
-  .entry.soon {
-    grid-column: auto;
+  .turning:not(.listed) .entries {
+    --slide: clamp(280px, (100svh - 330px) * 1.3, 90vw);
   }
-  .tech {
-    grid-template-columns: 1fr;
+  .turning:not(.listed) .card {
+    width: auto;
+    margin-inline: calc(var(--gutter) + 20px - 5vw) 0;
+  }
+  .steer {
+    order: -1;
+    width: 100%;
+  }
+  .steer .pick {
+    flex: 1;
+    min-width: 0;
+  }
+  .tools:not([hidden]) {
+    gap: 10px 16px;
+  }
+  .tools > .pick {
+    flex: 1 1 8rem;
+  }
+  .pick select {
+    max-width: none;
+  }
+  .tech li:not(:has(button)),
+  .tech button {
+    column-gap: 10px;
+  }
+  .bar {
+    --w: 19px;
+    grid-area: 1 / 3;
+  }
+  .what {
+    display: contents;
+  }
+  .tech li img,
+  #skills .tech .no-icon {
+    grid-row: 1 / span 2;
+  }
+  .tech strong:only-child {
+    grid-row: 1 / span 2;
+  }
+  .tech li:not(:has(small)) .bar {
+    grid-row: 1 / span 2;
+  }
+  .tech small {
+    grid-column: 2 / -1;
+  }
+  .uses {
+    padding-left: 0;
   }
 }
 
 @media (max-width: 22.4375em) {
+  .lang button {
+    min-width: 40px;
+  }
+  .bar {
+    grid-area: 3 / 2 / auto / -1;
+    width: auto;
+  }
+  .tech li:not(:has(small)) .bar {
+    grid-row: 2;
+  }
+  .tech strong {
+    grid-column: 2 / -1;
+  }
   .circled {
     padding-inline: 31px 20px;
     font-size: 1.05rem;
@@ -2575,9 +2601,6 @@ button.talk {
   }
   .menu-btn {
     padding: 0 6px;
-  }
-  .lang button {
-    min-width: 30px;
   }
 }
 
@@ -2601,14 +2624,18 @@ button.talk {
     padding-inline: 5px;
   }
 
-  .tech > div,
-  .tech ul {
-    grid-template-columns: minmax(0, 1fr);
+  .tech li:not(:has(button)),
+  .tech button {
+    grid-template-columns: 34px minmax(0, 1fr);
+  }
+
+  .bar {
+    grid-area: 3 / 1 / auto / -1;
   }
 }
 
 /* sem JavaScript os botões não fariam nada, e a lista de seções fica aberta */
-html:not(.js) :is(.menu-btn, .theme-btn, .lang, .scale-hint) {
+html:not(.js) :is(.menu-btn, .theme-btn, .lang, .key-hint) {
   display: none;
 }
 
@@ -2630,7 +2657,7 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .scale-hint) {
 /* alto contraste do sistema: logos claros mantêm o ladrilho escuro, e a aba e
    o idioma ativos continuam marcados */
 @media (forced-colors: active) {
-  .stars,
+  .bar i,
   .pile li,
   .tech li img,
   .more-tech img,
@@ -2674,7 +2701,8 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .scale-hint) {
   .js .hl {
     background-size: 100% 100%;
   }
-  .js .pile li {
+  .js .pile li,
+  .js .bar i {
     opacity: 1;
     translate: none;
   }
@@ -2687,6 +2715,17 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .scale-hint) {
 
 #projects {
   padding-top: clamp(16px, 3vw, 40px);
+}
+
+#projects .sec-title {
+  margin-bottom: 20px;
+}
+
+/* letra muito ampliada ou tela muito baixa: o cabeçalho não fica por cima */
+@media (max-height: 26em) {
+  .tabs {
+    position: static;
+  }
 }
 
 /* ---------- impressão ---------- */
@@ -2742,12 +2781,13 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .scale-hint) {
   /* os contatos já estão no topo, e estes projetos, numa linha só */
   .contact,
   .links a[href^='#'],
-  .entry[data-project='letrimax'],
-  .entry[data-project='youtube-downloader'],
-  .entry[data-project='bisca'],
-  .entry[data-project='ppr'],
-  .entry[data-project^='minicurso'],
-  .tech li:not([data-uses]) small[data-en^='No project'],
+  .tools,
+  .outro,
+  .story,
+  .key-hint,
+  .uses,
+  .bar i,
+  .scene canvas,
   .desk,
   .snapshot,
   .stamp,
@@ -2758,7 +2798,6 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .scale-hint) {
   .more-tech img,
   .gh img,
   .no-icon,
-  .soon,
   .print::before,
   .print::after {
     display: none !important;
@@ -2859,23 +2898,31 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .scale-hint) {
   }
 
   h3,
-  .entry.full h3,
-  .entry.wide h3,
+  .entry h3,
   .print h3 {
     font-size: 1.25rem !important;
     margin: 0 0 3px !important;
     padding: 0 !important;
   }
 
-  /* colunas, e não grade: a grade às vezes pulava inteira para a página 2 */
-  .entries {
+  /* colunas, e não grade: a grade às vezes pulava inteira para a página 2.
+     Vale também para a mesa, que na tela rola para o lado */
+  .entries,
+  .turning:not(.listed) .entries {
     display: block;
+    width: auto;
+    height: auto !important;
+    padding: 0;
+    overflow: visible;
     columns: 2;
     column-gap: 26px;
   }
 
-  .entry.full {
-    column-span: all;
+  .turning:not(.listed) .card {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    opacity: 1 !important;
   }
 
   .awards {
@@ -2884,14 +2931,21 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .scale-hint) {
     margin-bottom: 0;
   }
 
-  .entry,
-  .entry.wide,
-  .entry.soon {
-    grid-column: auto;
+  .entry {
     container-type: normal;
-    margin-bottom: 8px;
+    margin-bottom: 5px;
     padding-top: 4px;
-    border-top-width: 1px;
+    border-top: 1px solid var(--ink);
+  }
+
+  /* no papel não dá para tocar: o endereço aparece escrito */
+  .entry .links a {
+    font-size: 0;
+  }
+
+  .entry .links a::after {
+    content: attr(href);
+    font-size: 0.92rem;
   }
 
   .entry p,
@@ -2950,9 +3004,14 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .scale-hint) {
     display: block;
   }
 
-  .about-grid,
+  .about-grid {
+    display: block;
+  }
+
   .tech {
     display: block;
+    columns: 2;
+    column-gap: 26px;
   }
 
   .about-text {
@@ -2976,37 +3035,30 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .scale-hint) {
   }
 
   .tech li {
-    min-height: 0;
-    padding: 0;
     border: 0;
   }
 
+  .tech li:not(:has(button)),
+  .tech button {
+    display: inline-block;
+    width: auto;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .tech .what,
   .tech strong,
-  .tech small {
+  .tech small,
+  .bar {
     display: inline;
   }
 
-  .scale,
-  .scale-hint,
-  .blocks,
-  .filter {
-    display: none;
-  }
-
-  .stars {
-    --size: 9px;
-    display: inline-block;
-    margin: 0 4px;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  .js .tech .stars::after {
-    clip-path: none;
+  .bar b {
+    margin-left: 4px;
   }
 
   .tech small::before {
-    content: '(';
+    content: ' (';
   }
 
   .tech small::after {
@@ -3033,7 +3085,8 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .scale-hint) {
 
   h2,
   h3,
-  .sec-note {
+  .sec-note,
+  .key {
     break-after: avoid;
   }
 }
