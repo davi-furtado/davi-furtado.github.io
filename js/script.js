@@ -310,6 +310,13 @@ projectFilter.querySelector('button').addEventListener('click', () => {
   document.querySelector('.entry .links a').focus({ preventScroll: true })
 })
 
+/* ---------- salvar em PDF ---------- */
+
+// a janela de impressão do navegador tem a opção de salvar em PDF
+const savePdf = document.getElementById('savePdf')
+savePdf.hidden = typeof window.print !== 'function'
+savePdf.addEventListener('click', () => window.print())
+
 /* ---------- linha de tinta ---------- */
 
 const sheet = document.getElementById('sheet')

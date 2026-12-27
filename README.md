@@ -64,7 +64,8 @@ Os ícones do GitHub Actions e do pytest vêm do [Devicon](https://github.com/de
 2. Escolha o carimbo: "No ar" para projeto com site, "Código" para os demais.
 3. Guarde em `assets/previews/` a tela do notebook, com 960 × 558, em `.jxl` e `.webp`: o site do projeto ou, se for só código, o README no GitHub.
 4. Dê ao card um nome curto em `data-project` e acrescente esse nome ao `data-uses` das tecnologias que o projeto usa, na seção `#skills`: é o que liga a tecnologia ao projeto. Atualize também a linha com os nomes dos projetos.
-5. Rode as verificações abaixo.
+5. A impressão tem de caber em 2 páginas: os projetos menores saem dos cards (`@media print` em `css/style.css`) e entram na linha `.paper-more`. Confira pelo botão "Salvar em PDF".
+6. Rode as verificações abaixo.
 
 ## Verificações
 
