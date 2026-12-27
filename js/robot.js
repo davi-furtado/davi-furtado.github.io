@@ -94,105 +94,121 @@ async function start() {
   // tamanho do robô. `a` e `b` são as metades da largura e do fundo, `z`, o meio
   // do fundo, `slope`, quanto o chão visível se estreita para a frente, e `skew`,
   // quanto ele corre para o lado com a folha inclinada
-  const area = { a: 10, b: 9, z: 0, slope: 0, skew: 0 }
+  const area = { a: 10, b: 9, z: 0, slope: 0, skew: 0, x: 0 }
+  // o meio dessa área, a cada distância do fundo
+  const midway = (z) => area.x + area.skew * z
   // distância de descanso da câmera e onde fica a dobra do fundo
   let rest = 90
   let back = 30
 
-  // a folha é dobrada na diagonal: o vinco desce `drop` pixels até a direita
-  // (negativo, sobe). `focal` são os pixels da lente, `tilt`, o ângulo do vinco,
-  // e `aside`, quanto a câmera vai para o lado mais baixo
-  const paper = { width: 1, height: 1, drop: 0, tilt: 0, focal: 1, aside: 0 }
+  // `slope` é a queda do vinco na tela, em pixels por pixel: é o que se vê ao
+  // olhar a folha de lado, com o canto mais perto embaixo. `focal` são os pixels
+  // da lente e `across`, a meia largura do quadro em unidades de distância
+  const paper = { width: 1, height: 1, focal: 1, across: 1, slope: 0 }
   const slider = document.getElementById('foldTilt')
-  // quanto do chão aparece à frente do centro, para cada unidade de distância
-  const ahead = (pitch) =>
-    Math.cos(pitch) - Math.sin(pitch) / Math.tan(pitch + LENS)
+  // quanto a câmera anda em volta da folha para o vinco ter essa queda; de cima,
+  // o mesmo passo inclina mais
+  const aside = (pitch) =>
+    Math.atan(paper.slope / Math.sin(Math.max(pitch, HOME)))
+  // até onde o chão aparece, para cada unidade de distância: no canto de baixo
+  // que está mais perto (-1) ou no de cima que está mais longe (1)
+  function reach(pitch, up) {
+    const turn = aside(pitch)
+    const u = -up * Math.sign(paper.slope) * paper.across
+    const v = up * Math.tan(LENS)
+    const fall = Math.sin(pitch) - v * Math.cos(pitch)
+    if (fall <= 0) return Infinity
+    const far =
+      Math.cos(turn) * Math.cos(pitch) +
+      u * Math.sin(turn) +
+      v * Math.cos(turn) * Math.sin(pitch)
+    const z = Math.cos(turn) * Math.cos(pitch) - (Math.sin(pitch) / fall) * far
+    return -up * z
+  }
 
   // escolhe a distância e a área do robô para o tamanho do quadro
   function frameFloor(width, height) {
-    // no zero, a folha fica reta e é vista de frente
+    // no zero, a folha é vista de frente
     const amount = slider.value / 45
     const drop = amount * Math.min(110, Math.max(44, width * 0.075))
-    const tilt = Math.atan(drop / width)
-    const span = (height - Math.abs(drop)) * Math.cos(tilt)
-    const focal = span / 2 / Math.tan(LENS)
+    const focal = height / 2 / Math.tan(LENS)
     const across = width / 2 / focal
-    // numa tela estreita, a câmera vai menos para o lado
-    const aside = 0.4 * Math.tanh(amount * 0.87) * Math.min(1, across / 0.4)
-    Object.assign(paper, { width, height, drop, tilt, focal, aside })
+    Object.assign(paper, { width, height, focal, across, slope: drop / width })
+    const turn = aside(HOME)
     slider.setAttribute(
       'aria-valuetext',
-      `${Math.round((tilt * 180) / Math.PI)}°`
+      `${Math.round((turn * 180) / Math.PI)}°`
     )
     camera.aspect = width / height
-    camera.fov = (Math.atan(height / 2 / focal) * 360) / Math.PI
+    camera.fov = (LENS * 360) / Math.PI
     camera.updateProjectionMatrix()
     const along = Math.cos(HOME)
     rest = Math.max(
-      (GIRTH + 17) / ahead(HOME),
+      (GIRTH + 17) / reach(HOME, -1),
       (GIRTH + 12) / across + 10 * along
     )
     // no ângulo inicial, a parede ocupa o quarto de cima do quadro
     const down = HOME - Math.atan(0.5 * Math.tan(LENS))
     back = rest * (Math.sin(HOME) / Math.tan(down) - along)
-    const edge = rest * ahead(HOME)
+    back = Math.min(back, rest * reach(HOME, 1))
     const far = back - GIRTH - 1
-    const near = edge - GIRTH - 1
+    const near = rest * reach(HOME, -1) - GIRTH - 1
     area.b = (far + near) / 2
     area.z = (near - far) / 2
-    area.slope = along * across
-    area.a = rest * across - area.slope * area.z - GIRTH - 1
-    area.skew = (aside * rest * along) / (rest - edge * along)
+    // os lados do quadro, riscados no chão: x = start + tilt * z
+    const [left, right] = [-1, 1].map((side) => {
+      const size = Math.cos(turn) + side * across * along * Math.sin(turn)
+      return {
+        start: (side * (across * rest - GIRTH - 1)) / size,
+        tilt: (Math.sin(turn) - side * across * along * Math.cos(turn)) / size
+      }
+    })
+    area.x = (left.start + right.start) / 2
+    area.skew = (left.tilt + right.tilt) / 2
+    area.slope = (left.tilt - right.tilt) / 2
+    area.a = (right.start - left.start) / 2 - area.slope * area.z
   }
 
   function placeCamera() {
     const { pitch } = view
     // vista mais de cima, a câmera se afasta para a frente do chão caber
     const front = area.z + area.b + GIRTH + 1
-    const distance = Math.max(rest, front / ahead(pitch))
+    const distance = Math.max(rest, front / reach(pitch, -1))
+    const turn = aside(pitch)
     const along = distance * Math.cos(pitch)
-    const aside = distance * paper.aside
-    camera.position.set(aside, distance * Math.sin(pitch), along)
-    camera.lookAt(aside, 0, 0)
-    camera.rotateZ(paper.tilt)
-
-    // o chão é a folha desenrolada: no vinco da frente, um pixel dele é um
-    // pixel da página em qualquer altura da câmera
-    const edge = distance * ahead(pitch)
-    const depth = distance - edge * Math.cos(pitch)
-    // a lente desliza de volta, sem girar: o vinco da frente fica no lugar, e
-    // só o que está atrás dele corre para o lado
-    const { elements } = camera.projectionMatrix
-    const slide = aside / depth
-    elements[8] = -slide * Math.cos(paper.tilt) * elements[0]
-    elements[9] = slide * Math.sin(paper.tilt) * elements[5]
-    actors.position.x = aside * (1 - distance / depth)
-
-    // muito de cima, o vinco do fundo para no alto do quadro
-    const reach = Math.sin(pitch) - Math.tan(LENS) * Math.cos(pitch)
-    const end =
-      reach > 0 ? Math.min(back, (Math.tan(LENS) * distance) / reach) : back
-    const rise =
-      (paper.focal * end * Math.sin(pitch)) / (distance + end * Math.cos(pitch))
-    floor.fit({ ...paper, edge, unit: depth / paper.focal, back: end, rise })
+    camera.position.set(
+      along * Math.sin(turn),
+      distance * Math.sin(pitch),
+      along * Math.cos(turn)
+    )
+    camera.lookAt(0, 0, 0)
+    // o chão vai do canto de baixo mais perto até o vinco do fundo; muito de
+    // cima, esse vinco para no alto do quadro
+    floor.fit({
+      ...paper,
+      pitch,
+      turn,
+      distance,
+      edge: distance * reach(pitch, -1),
+      back: Math.min(back, distance * reach(pitch, 1))
+    })
     camera.updateMatrixWorld()
     placeLens()
   }
 
-  // A câmera do chão desenha a folha de lado e com muita abertura, o que
-  // entortaria o robô. A dele fica no mesmo lugar, mas aponta para ele: a imagem
+  // A câmera do chão tem muita abertura, o que entortaria o robô perto das
+  // bordas. A dele fica no mesmo lugar, mas aponta para ele: a imagem
   // sai sem distorção e é só levada para o ponto certo do quadro.
   const lens = new THREE.PerspectiveCamera(26, 1, 1, 700)
   const HEIGHT = 5
   function placeLens() {
     const { x, z } = spot()
-    const center = new THREE.Vector3(x + actors.position.x, HEIGHT, z)
+    const center = new THREE.Vector3(x, HEIGHT, z)
     const away = center.distanceTo(camera.position)
     const depth = camera.position.clone().sub(center)
     const ahead = depth.dot(camera.getWorldDirection(new THREE.Vector3()))
     lens.position.copy(camera.position)
     lens.lookAt(center)
-    lens.rotateZ(paper.tilt)
     lens.fov = camera.fov
     lens.aspect = camera.aspect
     // do mesmo tamanho que teria no quadro do chão
@@ -257,7 +273,7 @@ async function start() {
   const level = ({ x, z }) => {
     const deep = z - area.z
     const wide = Math.max(1, area.a - area.slope * deep)
-    return (((x - area.skew * z) / wide) ** 4 + (deep / area.b) ** 4) ** 0.25
+    return (((x - midway(z)) / wide) ** 4 + (deep / area.b) ** 4) ** 0.25
   }
   // quanto falta girar para apontar para um lugar, pelo lado mais curto
   const aim = ({ x, z }) => {
@@ -294,7 +310,7 @@ async function start() {
     const free = room(way)
     // sem espaço, antes se vira para o centro
     if (free < Math.min(area.a, area.b) * 0.8) {
-      const turn = aim({ x: area.skew * area.z, z: area.z })
+      const turn = aim({ x: midway(area.z), z: area.z })
       deck.push(way > 0 ? 'front' : 'back')
       return spin(way > 0 ? turn : turn - Math.sign(turn || 1) * Math.PI)
     }
@@ -359,7 +375,7 @@ async function start() {
     const { a, b, skew } = area
     const { x, z } = spot()
     const deep = z - area.z
-    const wide = x - skew * z
+    const wide = x - midway(z)
     const angle = Math.atan2(-deep / b, wide / a)
     const far = Math.hypot(wide / a, deep / b)
     const passed = angle - (act.angle ?? angle)
@@ -498,7 +514,7 @@ async function start() {
     const { x, z } = spot()
     const out = Math.max(1, level({ x, z }))
     const to = (z - area.z) / out + area.z
-    pose.x += (x - area.skew * z) / out + area.skew * to - x
+    pose.x += (x - midway(z)) / out + midway(to) - x
     pose.z += to - z
   }
 
@@ -629,8 +645,8 @@ function buildFloor(THREE) {
     square: { value: 28 },
     // leva um ponto do chão para o pixel da página: x, y e unidades por pixel
     sheet: { value: new THREE.Vector3(0, 0, 1) },
-    // direção do vinco na página
-    crease: { value: new THREE.Vector2(1, 0) },
+    // no vinco, x do chão vira x da página: (a·x + b) / (1 - c·x) + d
+    crease: { value: [1, 0, 0, 0] },
     // onde o chão acaba, no vinco da frente
     front: { value: 0 }
   }
@@ -649,7 +665,7 @@ function buildFloor(THREE) {
         }`,
       fragmentShader: `
         uniform vec3 rule, major, sheet;
-        uniform vec2 crease;
+        uniform vec4 crease;
         uniform float square, front;
         varying vec2 ground;
         // quanto de uma linha de 1 px, repetida a cada 'every', cobre o pixel
@@ -663,8 +679,10 @@ function buildFloor(THREE) {
             * (1.0 - clamp(cover.y, 0.0, 1.0));
         }
         void main() {
-          vec2 at = sheet.xy + (crease * ground.x
-            + vec2(-crease.y, crease.x) * ground.y) / sheet.z;
+          // cada linha sai do ponto do vinco onde a da página chega
+          float across = (crease.x * ground.x + crease.y)
+            / max(1.0 - crease.z * ground.x, 0.05) + crease.w;
+          vec2 at = vec2(across, sheet.y + (ground.y - front) / sheet.z);
           vec2 wide = max(fwidth(at), 1e-3);
           float thin = lines(at, wide, square);
           float bold = lines(at, wide, square * 5.0);
@@ -687,6 +705,8 @@ function buildFloor(THREE) {
   const ink = stage.querySelector('.floor-ink g')
   const wall = stage.querySelector('.fold-wall')
   const next = stage.querySelector('.fold-next')
+  const wallFade = document.getElementById('wallFade')
+  const nextFade = document.getElementById('nextFade')
   const root = document.documentElement
   const floor = {
     grid,
@@ -704,48 +724,76 @@ function buildFloor(THREE) {
       shade.material.opacity = root.dataset.theme === 'light' ? 0.3 : 0.4
     },
     // a página pode crescer acima do palco: as linhas são acertadas sempre
-    fit({ width, height, drop, tilt, focal, edge, unit, back, rise }) {
+    fit({ width, height, focal, pitch, turn, distance, edge, back }) {
       const box = stage.getBoundingClientRect()
-      const x = Math.cos(tilt)
-      const y = Math.sin(tilt)
-      // do meio do quadro até a origem do chão, na perpendicular ao vinco
-      const down = focal * Math.tan(LENS) - edge / unit
-      uniforms.crease.value.set(x, y)
+      const [cos, sin] = [Math.cos(turn), Math.sin(turn)]
+      const [flat, steep] = [Math.cos(pitch), Math.sin(pitch)]
+      // ponto do chão para pixel do quadro
+      const at = (x, z) => {
+        const deep = distance - (x * sin + z * cos) * flat
+        const side = x * cos - z * sin
+        const up = -(x * sin + z * cos) * steep
+        return [
+          width / 2 + (focal * side) / deep,
+          height / 2 - (focal * up) / deep
+        ]
+      }
+      // altura de uma linha do chão nos dois lados do quadro
+      const sides = (z) => {
+        const [a, b] = [at(-5, z), at(5, z)]
+        const slope = (b[1] - a[1]) / (b[0] - a[0])
+        return [0, width].map((x) => a[1] + (x - a[0]) * slope)
+      }
+      const depth = distance - edge * cos * flat
+      uniforms.crease.value = [
+        (focal * cos) / depth,
+        (-focal * edge * sin) / depth,
+        (sin * flat) / depth,
+        box.left + width / 2
+      ]
       uniforms.sheet.value.set(
-        box.left + width / 2 - y * down,
-        box.top + window.scrollY + height / 2 + x * down,
-        unit
+        0,
+        box.top + window.scrollY + at(0, edge)[1],
+        depth / focal
       )
       uniforms.front.value = edge
       grid.position.z = SIZE / 2 - back
       shade.position.z = grid.position.z
       // recorte do papel, de vinco a vinco
-      const fall = Math.abs(drop) / 2
-      const top = Math.max(fall, height / 2 - rise / x) - drop / 2
-      const low = height - fall - drop / 2
-      const corners = [
-        [0, top],
-        [width, top + drop],
-        [width, low + drop],
-        [0, low]
-      ]
+      const [backLeft, backRight] = sides(-back)
+      const [frontLeft, frontRight] = sides(edge)
+      const shape = (...corners) =>
+        corners.map(([a, b]) => `${a}px ${b}px`).join()
       stage.style.setProperty(
         '--floor-shape',
-        `polygon(${corners.map(([a, b]) => `${a}px ${b}px`).join()})`
+        `polygon(${shape([0, backLeft], [width, backRight], [width, frontRight], [0, frontLeft])})`
       )
-      // as paredes vão dos vincos até onde a figura começa e acaba; o degradê,
-      // no CSS, as funde com o resto da página
-      const [backLeft, backRight, frontRight, frontLeft] = corners
+      // as paredes vão dos vincos até onde a figura começa e acaba. O degradê
+      // acompanha o vinco: some na mesma distância dele, de ponta a ponta
       const above = -stage.offsetTop - 48
       const below = stage.parentElement.offsetHeight - stage.offsetTop
-      wall.setAttribute(
-        'points',
-        [[0, above], [width, above], backRight, backLeft].join(' ')
-      )
-      next.setAttribute(
-        'points',
-        [frontLeft, frontRight, [width, below], [0, below]].join(' ')
-      )
+      const paint = (wall, fade, left, right, end) => {
+        wall.setAttribute(
+          'points',
+          [
+            [0, end],
+            [width, end],
+            [width, right],
+            [0, left]
+          ].join(' ')
+        )
+        const slope = (right - left) / width
+        const length =
+          end < left ? end - Math.min(left, right) : end - Math.max(left, right)
+        // de um ponto do vinco, na perpendicular a ele
+        const size = 1 + slope * slope
+        fade.setAttribute('x1', 0)
+        fade.setAttribute('y1', left)
+        fade.setAttribute('x2', (-slope * length) / size)
+        fade.setAttribute('y2', left + length / size)
+      }
+      paint(wall, wallFade, backLeft, backRight, above)
+      paint(next, nextFade, frontLeft, frontRight, below)
       const sheet = document.getElementById('sheet').getBoundingClientRect()
       ink.setAttribute(
         'transform',
