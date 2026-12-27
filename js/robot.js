@@ -494,7 +494,7 @@ async function start() {
   let held = false
   let speed = 0
   let timer = 0
-  const REST = 2000
+  const REST = 2500
   const EASE = 0.35
   const moving = () => !still.matches && seen && !held && assembly.done()
   // só na primeira vez que o robô aparece; sem animação, já vem montado
@@ -880,7 +880,7 @@ async function loadRobot(THREE, search) {
 
 /* ---------- montagem ---------- */
 
-const BUILD = 2 // segundos até a última peça encaixar
+const BUILD = 2.5 // segundos até a última peça encaixar
 const FLIGHT = 0.5 // tempo de voo de cada peça
 
 // Cada vértice do modelo traz o número da sua peça, na ordem de montagem: corpo
