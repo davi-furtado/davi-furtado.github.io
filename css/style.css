@@ -39,6 +39,7 @@
   --print-edge: #34406f;
   --stamp-bg: rgba(16, 22, 47, 0.82);
   --tile: #060918;
+  --wall: rgb(120 145 255 / 34%);
   --floor: #a9b6dc;
   --floor-rule: #98a6d0;
   --floor-major: #8191c1;
@@ -76,7 +77,8 @@
   --tile: #141b3a;
   --clip: #4d5876;
   --lift: rgba(20, 42, 133, 0.5);
-  --floor: #cddaf3;
+  --wall: rgb(29 63 191 / 56%);
+  --floor: #d6e1f7;
   --floor-rule: #b9caec;
   --floor-major: #9db4e0;
   --floor-ink: #1d3fbf;
@@ -1483,7 +1485,7 @@ button.talk {
 .stage {
   position: relative;
   width: 100%;
-  height: clamp(420px, 48vw, 680px);
+  height: clamp(460px, 54vw, 760px);
   cursor: grab;
   /* arrastar gira a câmera; no limite de altura, rola a página (js/robot.js) */
   touch-action: pan-y pinch-zoom;
@@ -1513,12 +1515,30 @@ button.talk {
   content: '';
   position: absolute;
   inset: 0;
-  /* de vinco a vinco, na diagonal; js/robot.js acerta a cada quadro */
+  /* de vinco a vinco; js/robot.js acerta a cada quadro */
   clip-path: var(--floor-shape, inset(20% 0 0));
 }
 
 .stage::before {
   background: var(--floor);
+}
+
+/* paredes acima e abaixo do chão: fortes no vinco, somem aos poucos na página */
+.fold {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.fold stop {
+  stop-color: var(--wall);
+}
+
+.fold .fade {
+  stop-opacity: 0;
 }
 
 /* a linha de tinta da página, na cor que se lê sobre o chão */
@@ -1549,11 +1569,11 @@ button.talk {
   display: grid;
   justify-items: center;
   width: min(340px, 100% - 88px);
-  margin: 10px auto 0;
+  margin: 36px auto 0;
   font-family: var(--hand);
   font-weight: 700;
   font-size: 1.15rem;
-  color: var(--muted);
+  color: var(--text);
 }
 
 .fold-tilt input {
