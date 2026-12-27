@@ -585,6 +585,14 @@ main a,
   margin: 0 0 22px;
 }
 
+.status span {
+  display: block;
+}
+
+.status span + span {
+  margin-top: 4px;
+}
+
 .lead {
   font-size: clamp(1.1rem, 1.6vw, 1.3rem);
   font-weight: 500;
@@ -592,9 +600,23 @@ main a,
   margin: 0 0 34px;
 }
 
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 32px;
+}
+
+.talk {
+  padding-block: 12px;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
 .circled {
   position: relative;
-  margin-bottom: 24px;
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -1927,7 +1949,7 @@ main a,
   .hero-grid h1,
   .underline,
   .lead,
-  .circled {
+  .hero-actions {
     grid-column: 1 / -1;
   }
   .greeting,
@@ -1936,9 +1958,6 @@ main a,
   }
   .greeting {
     font-size: 1.45rem;
-  }
-  .circled {
-    justify-self: start;
   }
   .portrait {
     grid-column: 2;
@@ -2154,7 +2173,7 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang) {
   .skip-link,
   .ink,
   .greeting,
-  .circled,
+  .hero-actions,
   .laptop,
   .snapshot,
   .notes,
