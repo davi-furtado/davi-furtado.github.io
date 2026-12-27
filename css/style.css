@@ -1143,7 +1143,7 @@ button.talk {
   transform-style: preserve-3d;
   transform-origin: 50% var(--hinge, 60%);
   margin: 0;
-  padding-top: 26px;
+  padding-top: 10px;
   cursor: grab;
 }
 
@@ -2625,7 +2625,27 @@ button.talk {
   }
 }
 
+/* celular baixo: nome e botões ainda cabem na primeira tela */
+@media (max-width: 37.5em) and (max-height: 42em) {
+  .turning:not(.listed) .card {
+    padding-top: 6px;
+  }
+  .turning:not(.listed) .entry h3 {
+    font-size: 1.4rem;
+  }
+}
+
 @media (max-width: 22.4375em) {
+  .steer {
+    gap: 6px;
+  }
+  .step {
+    width: 44px;
+  }
+  .steer select {
+    padding-inline: 6px 2px;
+    font-size: 0.9rem;
+  }
   .lang button {
     min-width: 40px;
   }
@@ -3000,13 +3020,13 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .key-hint) {
 
   a[href^='assets/certificados/']::after,
   .print a[href*='sol.sbc']::after {
-    content: ' (' attr(href) ')';
+    content: '\00a0(' attr(href) ')';
     font-weight: 400;
     font-size: 0.92rem;
   }
 
   a[href^='assets/certificados/']::after {
-    content: ' (https://davi-furtado.github.io/' attr(href) ')';
+    content: '\00a0(https://davi-furtado.github.io/' attr(href) ')';
   }
 
   .entry .links a[href^='assets/']::after {

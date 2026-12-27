@@ -244,16 +244,20 @@
   }
 
   // o filtro fica no endereço (?tech=react): dá para recarregar e mandar o link
-  const slug = (item) =>
-    item
-      .querySelector('strong')
-      .textContent.trim()
+  // sempre o nome em português: o link vale nos dois idiomas
+  const slug = (item) => {
+    const name = item.querySelector('strong')
+    return (name.dataset.pt || name.textContent)
+      .trim()
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
+  }
   function keepFilter() {
     const url = new URL(window.location)
     if (filter.value === '') url.searchParams.delete('tech')
     else url.searchParams.set('tech', slug(techs[filter.value]))
+    // o projeto do endereço acompanha o que ficou na frente
+    if (isProject(url.hash)) url.hash = shown[now].id
     window.history.replaceState(null, '', url)
   }
 
