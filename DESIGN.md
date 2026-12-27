@@ -196,7 +196,7 @@ Carimbo vermelho em mono maiúscula, caixa de 2px, 4px de raio, girado -5°. Ent
 
 ### Project Entry
 
-Entrada sem caixa: linha de tinta de 2px no topo, título manuscrito, descrição, idioma do projeto numa linha própria com a bandeira do país, logos das tecnologias em ladrilhos escuros de 34px (o que não tem logo, como REST, fica em texto com um traço vermelho de 18px) e botões. No hover sobe 4px.
+Entrada sem caixa: linha de tinta de 2px no topo, título manuscrito, notebook com a pilha de blocos ao lado, descrição e botões. Cada bloco (`.pile li`) é uma caixa em 3D no CSS, sem marca de brinquedo: um por tecnologia, com o logo (o que não tem logo, como REST, vai em texto), e o do idioma no topo, em cores trocadas, com a bandeira e a sigla (a frase inteira fica para leitores de tela). A pilha alterna de lado a cada projeto e cai bloco a bloco quando ele aparece; com `prefers-reduced-motion`, já vem montada. No hover sobe 4px.
 
 ### Snapshot (sobre mim, Algoritmo Físico, robótica e minicursos)
 

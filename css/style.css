@@ -928,8 +928,10 @@ button.talk {
     grid-row: 5;
   }
 
-  .entry.full .notes {
-    margin-top: 4px;
+  .entry.full .desk {
+    /* aqui a mesa é só metade da largura do projeto */
+    --brick: clamp(62px, 8.5cqw, 92px);
+    align-self: end;
   }
 
   .entry.full .links {
@@ -1139,59 +1141,195 @@ button.talk {
   }
 }
 
-.notes {
+/* na mesa: o notebook e, ao lado, a pilha de blocos do projeto */
+.desk {
+  --brick: clamp(62px, 17cqw, 92px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--brick);
+  column-gap: clamp(8px, 3cqw, 18px);
+  align-items: end;
+  margin-bottom: 26px;
+}
+
+.desk .laptop {
+  margin: 0;
+}
+
+/* blocos de verdade, com frente, topo e lado, vistos do mesmo ângulo da mesa */
+.pile {
   list-style: none;
-  /* anotações e botões assentam na base: alinham entre entradas vizinhas */
-  margin: auto 0 18px;
-  padding: 0;
+  margin: 0;
+  /* a pilha pisa na mesma linha que a base do notebook */
+  padding: 0 0 3cqw;
+  perspective: 1500px;
+  perspective: 300cqw;
+  perspective-origin: -160% -70%;
+  font-family: var(--mono);
+  font-size: clamp(0.68rem, 2.6cqw, 0.85rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.pile,
+.pile li {
+  transform-style: preserve-3d;
+}
+
+.pile li {
+  --face: #0d1433;
+  --edge: #a3b8ff;
+  --top: #dbe3ff;
+  --side: #7288d8;
+  --deep: calc(var(--brick) * 0.62);
+  position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-.notes li {
-  display: flex;
   align-items: center;
-  gap: 8px;
+  align-content: center;
+  justify-content: center;
+  gap: 2px 3px;
+  height: calc(var(--brick) * 0.62);
+  text-align: center;
+  color: #e8ecfb;
+  background: var(--face);
+  border: 3px solid var(--edge);
+  border-radius: 5px;
 }
 
-.notes li::before {
+/* o bloco do idioma tem as cores trocadas */
+.pile .tongue {
+  --face: #a3b8ff;
+  --edge: #dbe3ff;
+  --top: #f3f6ff;
+  color: #0d1433;
+}
+
+.pile li::before,
+.pile li::after {
   content: '';
-  width: 18px;
-  height: 0;
-  border-top: 2px solid var(--red);
+  position: absolute;
+  border-radius: 4px;
 }
 
-/* idioma do projeto: linha própria, sem o traço das tecnologias */
-.notes .tongue {
-  flex-basis: 100%;
-  color: var(--ink);
+.pile li::before {
+  left: -3px;
+  right: -3px;
+  bottom: calc(100% + 2px);
+  height: var(--deep);
+  background: var(--top);
+  transform-origin: 50% 100%;
+  transform: rotateX(90deg);
 }
 
-.notes .tongue::before,
-.notes .logo::before {
-  content: none;
+.pile li::after {
+  top: -3px;
+  bottom: -3px;
+  right: calc(100% + 2px);
+  width: var(--deep);
+  background: var(--side);
+  transform-origin: 100% 50%;
+  transform: rotateY(-90deg);
 }
 
-.notes .tongue img {
-  width: 24px;
-  height: 24px;
+/* empilhados à mão: nenhum fica bem alinhado */
+.pile li:nth-child(odd) {
+  transform: translateX(-4px) rotateY(6deg);
 }
 
-/* logos das tecnologias, no mesmo ladrilho escuro da lista de tecnologias */
-.notes .logo img {
-  width: 34px;
-  height: 34px;
-  padding: 5px;
+.pile li:nth-child(even) {
+  transform: rotateY(2deg);
+}
+
+.pile img {
+  width: calc(var(--brick) * 0.36);
+  height: calc(var(--brick) * 0.36);
   object-fit: contain;
-  background: var(--tile);
-  border-radius: 8px;
+}
+
+.pile .tongue img {
+  width: calc(var(--brick) * 0.27);
+  height: calc(var(--brick) * 0.2);
+}
+
+.pile .tongue [aria-hidden] {
+  flex-basis: 100%;
+}
+
+/* um projeto sim, outro não, a pilha fica à esquerda, e se vê o outro lado dela */
+.entry:nth-child(even) .desk {
+  grid-template-columns: var(--brick) minmax(0, 1fr);
+}
+
+.entry:nth-child(even) .pile {
+  grid-area: 1 / 1;
+  perspective-origin: 260% -70%;
+}
+
+.entry:nth-child(even) .laptop {
+  grid-area: 1 / 2;
+}
+
+.entry:nth-child(even) .pile li::after {
+  right: auto;
+  left: calc(100% + 2px);
+  transform-origin: 0 50%;
+  transform: rotateY(90deg);
+}
+
+.entry:nth-child(even) .pile li:nth-child(odd) {
+  transform: translateX(4px) rotateY(-6deg);
+}
+
+.entry:nth-child(even) .pile li:nth-child(even) {
+  transform: rotateY(-2deg);
+}
+
+/* lado a lado, os notebooks se alinham mesmo com pilhas de alturas diferentes */
+@media screen and (min-width: 38.8125em) {
+  .desk {
+    min-height: calc(var(--brick) * 0.62 * 5 + 3cqw);
+  }
+}
+
+/* à frente da face: no mesmo plano, o navegador fatiaria o desenho */
+.pile li > * {
+  transform: translateZ(1px);
+}
+
+/* os blocos caem um a um, de baixo para cima, quando o projeto aparece */
+.js .pile li {
+  opacity: 0;
+  translate: 0 -120px;
+}
+
+.js .in .pile li {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    translate 0.5s cubic-bezier(0.34, 1.3, 0.64, 1),
+    opacity 0.15s linear;
+  transition-delay: calc(0.12s * var(--from-bottom, 0));
+}
+
+.pile li:nth-last-child(2) {
+  --from-bottom: 1;
+}
+
+.pile li:nth-last-child(3) {
+  --from-bottom: 2;
+}
+
+.pile li:nth-last-child(4) {
+  --from-bottom: 3;
+}
+
+.pile li:nth-last-child(5) {
+  --from-bottom: 4;
 }
 
 .links {
+  /* os botões assentam na base: alinham entre projetos vizinhos */
+  margin-top: auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -2493,7 +2631,7 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .scale-hint) {
    o idioma ativos continuam marcados */
 @media (forced-colors: active) {
   .stars,
-  .notes .logo img,
+  .pile li,
   .tech li img,
   .more-tech img,
   .gh img {
@@ -2535,6 +2673,10 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .scale-hint) {
   }
   .js .hl {
     background-size: 100% 100%;
+  }
+  .js .pile li {
+    opacity: 1;
+    translate: none;
   }
   .js .entry .stamp,
   .js .print .stamp {
@@ -2606,9 +2748,8 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .scale-hint) {
   .entry[data-project='ppr'],
   .entry[data-project^='minicurso'],
   .tech li:not([data-uses]) small[data-en^='No project'],
-  .laptop,
+  .desk,
   .snapshot,
-  .notes,
   .stamp,
   .plot,
   .robot-stage,
