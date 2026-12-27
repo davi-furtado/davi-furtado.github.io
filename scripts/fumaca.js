@@ -113,6 +113,11 @@ for (const width of [320, 390, 768, 1280, 1920]) {
   await page.selectOption('#techFilter', '')
   expect(await page.isVisible('#minicurso-fastapi h3'), 'a lista não abriu')
   await page.click('#listButton')
+  // com muitos ou poucos blocos, todos os notebooks ficam na mesma linha
+  const rows = await page.$$eval('.entry .laptop', (laptops) => [
+    ...new Set(laptops.map((laptop) => laptop.offsetTop))
+  ])
+  expect(rows.length === 1, `notebooks em alturas diferentes: ${rows}`)
   // no gráfico das tecnologias, a barra não cobre o nome nem os projetos
   const covered = await page.$$eval('.tech li', (items) =>
     items
