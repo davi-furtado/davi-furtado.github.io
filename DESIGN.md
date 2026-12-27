@@ -236,7 +236,7 @@ Folha presa por um clipe cinza, reta e na largura da coluna, com o texto à esqu
 
 ### Tech Tile
 
-Ícones de tecnologia ficam sobre ladrilhos escuros de 30px (8px de raio), porque vários ícones do projeto são brancos e somem no papel.
+Ícones de tecnologia ficam sobre ladrilhos escuros de 30px (8px de raio), porque vários ícones do projeto são brancos e somem no papel. Cada tecnologia traz embaixo os projetos em que aparece; as que não aparecem em nenhum ficam numa lista à parte.
 
 ## Do's and Don'ts
 

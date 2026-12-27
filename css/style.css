@@ -1623,11 +1623,58 @@ main a,
   align-items: center;
   gap: 12px;
   min-height: 42px;
+  padding-block: 8px;
   border-bottom: 1px solid var(--rule-major);
+}
+
+.tech strong,
+.tech small {
+  display: block;
+}
+
+.tech strong {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* projetos em que a tecnologia aparece */
+.tech small {
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.more-tech {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 36px;
+  margin-top: 44px;
+}
+
+.more-tech h3 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.more-tech ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.more-tech li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-weight: 500;
 }
 
 .tech li img,
+.more-tech img,
 .gh img {
   flex: none;
   width: 30px;
@@ -1644,7 +1691,7 @@ main a,
   overflow-wrap: anywhere;
 }
 
-.tech li .no-icon {
+.more-tech .no-icon {
   flex: none;
   display: grid;
   place-items: center;
@@ -1657,7 +1704,7 @@ main a,
   color: var(--muted);
 }
 
-.tech li .no-icon::after {
+.more-tech .no-icon::after {
   content: attr(data-tag);
 }
 
@@ -1941,7 +1988,6 @@ main a,
     font-size: 1rem;
   }
   /* nomes curtos: duas colunas encurtam a rolagem */
-  .tech ul,
   .todo ul {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2026,6 +2072,7 @@ main a,
     grid-column: auto;
   }
   .tech,
+  .more-tech,
   .todo {
     grid-template-columns: 1fr;
   }
@@ -2103,6 +2150,7 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang) {
 @media (forced-colors: active) {
   .notes .logo img,
   .tech li img,
+  .more-tech img,
   .gh img {
     forced-color-adjust: none;
   }
@@ -2200,6 +2248,7 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang) {
   .robot-stage,
   .robot-photos,
   .tech img,
+  .more-tech img,
   .gh img,
   .no-icon,
   .soon,
@@ -2382,7 +2431,30 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang) {
   .tech li,
   .todo li {
     min-height: 0;
+    padding: 0;
     border: 0;
+  }
+
+  .tech strong,
+  .tech small {
+    display: inline;
+  }
+
+  .tech small::before {
+    content: '(';
+  }
+
+  .tech small::after {
+    content: ')';
+  }
+
+  .more-tech {
+    gap: 12px;
+    margin-block: 6px 10px;
+  }
+
+  .more-tech ul {
+    gap: 0 14px;
   }
 
   .todo li::before {
@@ -2397,6 +2469,7 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang) {
   .print,
   .awards li,
   .tech > div,
+  .more-tech > div,
   .todo > div,
   .contact {
     break-inside: avoid;
