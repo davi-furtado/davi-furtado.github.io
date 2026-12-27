@@ -606,6 +606,15 @@ main a,
   gap: 0 32px;
 }
 
+button.talk {
+  padding-inline: 0;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: inherit;
+  cursor: pointer;
+}
 .talk {
   padding-block: 12px;
   font-family: var(--hand);
@@ -2388,6 +2397,17 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .scale-hint) {
 /* ---------- impressão ---------- */
 
 /* o tema escuro sairia com letra clara no papel branco */
+/* só aparece no papel e no PDF */
+@media not print {
+  .paper {
+    display: none;
+  }
+}
+
+@page {
+  margin: 11mm 13mm;
+}
+
 @media print {
   :root,
   :root[data-theme='light'] {
@@ -2423,6 +2443,16 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .scale-hint) {
   .ink,
   .greeting,
   .hero-actions,
+  .underline,
+  /* os contatos já estão no topo, e estes projetos, numa linha só */
+  .contact,
+  .links a[href^='#'],
+  .entry[data-project='letrimax'],
+  .entry[data-project='youtube-downloader'],
+  .entry[data-project='bisca'],
+  .entry[data-project='ppr'],
+  .entry[data-project^='minicurso'],
+  .tech li:not([data-uses]) small[data-en^='No project'],
   .laptop,
   .snapshot,
   .notes,
@@ -2440,9 +2470,11 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .scale-hint) {
     display: none !important;
   }
 
+  /* termina na hora; com `none`, ela recomeçaria na tela depois de imprimir */
   .js .write,
   .js .portrait {
-    animation: none;
+    animation-duration: 1ms;
+    animation-delay: 0s;
   }
 
   .wrap {
@@ -2472,21 +2504,52 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .scale-hint) {
   }
 
   .sec,
-  .hero,
-  .contact {
+  .hero {
     padding-block: 9px;
   }
 
   .hero {
     min-height: 0;
+    padding-top: 0;
+  }
+
+  .hero h1 {
+    margin: 0 0 4px;
+    font-size: 3.4rem;
+    line-height: 1.1;
+  }
+
+  .hero .status,
+  .hero .lead {
+    max-width: none;
+    margin: 0 0 4px;
+  }
+
+  .paper a {
+    margin-right: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+
+  .paper-contact {
+    margin: 0 0 4px;
+    font-size: 1.1rem;
+  }
+
+  .paper-more {
+    margin: 0;
+  }
+
+  .paper-more strong {
+    margin-right: 8px;
   }
 
   #projects {
     padding-top: 9px;
   }
 
-  .sec-title,
-  .contact h2 {
+  .sec-title {
     font-size: 1.7rem;
     margin: 0 0 8px;
   }
@@ -2496,7 +2559,9 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .scale-hint) {
   }
 
   .sec-note {
-    margin: 0 0 6px;
+    max-width: none;
+    text-wrap: wrap;
+    margin: 0 0 4px;
   }
 
   h3,
@@ -2521,7 +2586,8 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .scale-hint) {
 
   .awards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 26px;
+    gap: 8px 26px;
+    margin-bottom: 0;
   }
 
   .entry,
@@ -2529,8 +2595,8 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .scale-hint) {
   .entry.soon {
     grid-column: auto;
     container-type: normal;
-    margin-bottom: 12px;
-    padding-top: 6px;
+    margin-bottom: 8px;
+    padding-top: 4px;
     border-top-width: 1px;
   }
 
@@ -2570,7 +2636,14 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .scale-hint) {
   }
 
   .awards li {
-    padding: 4px 0;
+    padding: 2px 0;
+  }
+
+  .awards .more {
+    display: inline;
+    margin: 0 0 0 6px;
+    padding: 0;
+    font-size: 1rem;
   }
 
   .awards .when {
@@ -2656,16 +2729,11 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .scale-hint) {
     gap: 0 14px;
   }
 
-  .mail {
-    font-size: 1.4rem;
-  }
-
   .entry,
   .print,
   .awards li,
   .tech > div,
-  .more-tech > div,
-  .contact {
+  .more-tech > div {
     break-inside: avoid;
   }
 
