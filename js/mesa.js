@@ -11,6 +11,7 @@
     table.querySelector(name)
   )
   const pick = document.getElementById('projectPick')
+  const seatNumber = document.getElementById('projectSeat')
   const filter = document.getElementById('techFilter')
   const status = document.getElementById('tableStatus')
   const listButton = document.getElementById('listButton')
@@ -27,6 +28,7 @@
   let press = null
   let moved = false
   let walking = false
+  let goal = null // para onde a mesa está girando
 
   const english = () => document.documentElement.lang === 'en'
   const listed = () => table.classList.contains('listed')
@@ -123,28 +125,45 @@
     pen.stroke()
   }
 
-  // a tampa acompanha a rolagem da página: abre quando o notebook entra na tela
-  function lidOpen(bottom) {
-    if (reduceMotion.matches) return 1
-    return clamp((innerHeight * 1.02 - bottom) / (innerHeight * 0.3), 0, 1)
+  // cada notebook abre uma vez por visita, quando a pessoa chega nele, e
+  // continua aberto
+  const opened = new Set()
+  // deitada, a tampa mostra a capa; aberta, é uma folha só, sem fatias em 3D
+  function setLid(entry, open) {
+    const laptop = entry.querySelector('.laptop')
+    laptop.style.setProperty('--open', open.toFixed(3))
+    laptop.classList.toggle('shut', open < 0.15)
   }
+  function openLid(entry) {
+    if (opened.has(entry)) return
+    opened.add(entry)
+    if (reduceMotion.matches) return setLid(entry, 1)
+    let start = null
+    const lift = (time) => {
+      start ??= time
+      const part = clamp((time - start) / 1000, 0, 1)
+      setLid(entry, 1 - (1 - part) ** 3)
+      if (part < 1) requestAnimationFrame(lift)
+    }
+    requestAnimationFrame(lift)
+  }
+  // a dobradiça já entrou na tela e ainda não passou do topo
+  const inView = (y) => y > 80 && y < innerHeight * 0.92
 
   function paint() {
     if (listed()) {
-      const bottoms = shown.map(
-        (entry) => entry.querySelector('.laptop').getBoundingClientRect().bottom
-      )
-      shown.forEach((entry, index) => {
-        entry
+      shown.forEach((entry) => {
+        if (opened.has(entry)) return
+        const { top, height } = entry
           .querySelector('.laptop')
-          .style.setProperty('--open', lidOpen(bottoms[index]).toFixed(3))
+          .getBoundingClientRect()
+        if (inView(top + height * 0.75)) openLid(entry)
       })
       return
     }
     if (!size) return
     const { slide, radius, lens, hinge } = size
     const here = current()
-    const lit = lidOpen(track.getBoundingClientRect().top + hinge)
     const close = clamp(Math.round(here), 0, shown.length - 1)
     shown.forEach((entry, index) => {
       const desk = entry.querySelector('.desk')
@@ -162,12 +181,12 @@
       desk.style.visibility = Math.abs(angle) > 1.5 ? 'hidden' : ''
       entry.style.zIndex = 50 - Math.round(Math.abs(away) * 2)
       entry.querySelector('.card').style.opacity = 1 - near
-      entry
-        .querySelector('.laptop')
-        .style.setProperty('--open', (lit * (1 - near * 0.3)).toFixed(3))
+      entry.classList.toggle('side', index !== close)
     })
     paintTop(-here * STEP)
     track.style.height = `${shown[close].offsetHeight}px`
+    if (inView(track.getBoundingClientRect().top + hinge)) openLid(shown[close])
+    if (goal !== null && Math.abs(here - goal) < 0.02) goal = null
     if (close !== now) arrive(close)
   }
 
@@ -183,6 +202,7 @@
 
   function label() {
     pick.value = shown[now].id
+    seatNumber.textContent = `${now + 1}/${shown.length}`
     prev.setAttribute('aria-disabled', String(now === 0))
     next.setAttribute('aria-disabled', String(now === shown.length - 1))
   }
@@ -190,20 +210,21 @@
   function go(index, behavior) {
     const to = clamp(index, 0, shown.length - 1)
     walking = true
+    goal = to
     track.scrollTo({
       left: to * shown[0].offsetWidth,
       behavior: behavior || (reduceMotion.matches ? 'instant' : 'smooth')
     })
   }
 
+  // toques seguidos somam a partir do destino, não de onde a mesa está passando
+  const step = (by) => go((goal ?? now) + by)
+
   /* ---------- escolhas: projeto, tecnologia e lista ---------- */
 
   function fillPick() {
     pick.replaceChildren(
-      ...shown.map(
-        (entry, index) =>
-          new Option(`${index + 1}/${shown.length} ${nameOf(entry)}`, entry.id)
-      )
+      ...shown.map((entry) => new Option(nameOf(entry), entry.id))
     )
     label()
   }
@@ -220,6 +241,20 @@
       })
     )
     filter.value = value
+  }
+
+  // o filtro fica no endereço (?tech=react): dá para recarregar e mandar o link
+  const slug = (item) =>
+    item
+      .querySelector('strong')
+      .textContent.trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+  function keepFilter() {
+    const url = new URL(window.location)
+    if (filter.value === '') url.searchParams.delete('tech')
+    else url.searchParams.set('tech', slug(techs[filter.value]))
+    window.history.replaceState(null, '', url)
   }
 
   function applyFilter(value) {
@@ -239,7 +274,10 @@
 
   function show(id) {
     const entry = document.getElementById(id)
-    if (!shown.includes(entry)) applyFilter('')
+    if (!shown.includes(entry)) {
+      applyFilter('')
+      keepFilter()
+    }
     if (listed()) entry.scrollIntoView({ block: 'start' })
     else {
       go(shown.indexOf(entry), 'instant')
@@ -265,6 +303,7 @@
 
   filter.addEventListener('change', () => {
     applyFilter(filter.value)
+    keepFilter()
     status.textContent = english()
       ? `Projects shown: ${shown.length}`
       : `Projetos à mostra: ${shown.length}`
@@ -274,8 +313,8 @@
     if (listed()) shown[index].scrollIntoView({ block: 'start' })
     else go(index)
   })
-  prev.addEventListener('click', () => go(now - 1))
-  next.addEventListener('click', () => go(now + 1))
+  prev.addEventListener('click', () => step(-1))
+  next.addEventListener('click', () => step(1))
   listButton.addEventListener('click', () => {
     const on = table.classList.toggle('listed')
     const text = listButton.firstElementChild
@@ -284,6 +323,7 @@
     text.textContent = english() ? text.dataset.en : text.dataset.pt
     all.forEach((entry) => {
       entry.style.zIndex = ''
+      entry.classList.remove('side')
       entry.querySelector('.card').style.opacity = ''
       entry.querySelector('.desk').style.transform = ''
       entry.querySelector('.desk').style.visibility = ''
@@ -313,15 +353,15 @@
   }
   track.addEventListener('keydown', (event) => {
     if (listed() || event.ctrlKey || event.altKey || event.metaKey) return
-    const to = {
-      ArrowRight: now + 1,
-      ArrowLeft: now - 1,
-      Home: 0,
-      End: shown.length - 1
+    const move = {
+      ArrowRight: () => step(1),
+      ArrowLeft: () => step(-1),
+      Home: () => go(0),
+      End: () => go(shown.length - 1)
     }[event.key]
-    if (to === undefined) return
+    if (!move) return
     event.preventDefault()
-    go(to)
+    move()
   })
   // o foco que entra num projeto ao lado traz ele para a frente
   all.forEach((entry) =>
@@ -337,6 +377,7 @@
   track.addEventListener('pointerdown', (event) => {
     moved = false
     walking = true
+    goal = null
     if (listed() || event.pointerType !== 'mouse' || event.button) return
     if (!event.target.closest('.desk')) return
     press = { x: event.clientX, left: track.scrollLeft, from: now }
@@ -388,6 +429,7 @@
     })
   }
   track.addEventListener('scroll', repaint, { passive: true })
+  track.addEventListener('wheel', () => (goal = null), { passive: true })
   window.addEventListener('scroll', repaint, { passive: true })
   reduceMotion.addEventListener('change', repaint)
   new MutationObserver((changes) => {
@@ -407,6 +449,7 @@
     flank.ariaHidden = 'true'
     block.append(flank)
   })
+  all.forEach((entry) => setLid(entry, 0))
   table.classList.add('turning')
   table.querySelector('.tools').hidden = false
   fillFilter()
@@ -418,6 +461,9 @@
     (element) => sizer.observe(element)
   )
   measure()
+  const asked = new URLSearchParams(window.location.search).get('tech')
+  const wanted = asked ? techs.findIndex((item) => slug(item) === asked) : -1
+  if (wanted >= 0) applyFilter(String(wanted))
   if (isProject(window.location.hash)) {
     addEventListener('load', () => show(window.location.hash.slice(1)))
   }
