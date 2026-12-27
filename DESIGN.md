@@ -236,7 +236,7 @@ Folha presa por um clipe cinza, reta e na largura da coluna, com o texto à esqu
 
 ### Tech Tile
 
-Gráfico de barras de blocos, uma lista por área: logo, nome, projetos, barra de 1 a 5 blocos e a nota em número (autoavaliação). Os blocos que faltam ficam só no contorno. A barra se monta quando aparece e pula sob o ponteiro. Tocar na tecnologia abre, ali mesmo, os links dos projetos dela. Ícones ficam sobre ladrilhos escuros de 30px (8px de raio), porque vários são brancos e somem no papel.
+Gráfico de barras de blocos, uma lista por área: logo, nome, projetos, barra de 1 a 5 blocos e a nota em número (autoavaliação). Os blocos que faltam ficam só no contorno. No celular, cada linha empilha nome, barra e projetos. A barra se monta quando aparece e pula sob o ponteiro. Tocar na tecnologia abre, ali mesmo, os links dos projetos dela. Ícones ficam sobre ladrilhos escuros de 30px (8px de raio), porque vários são brancos e somem no papel.
 
 ## Do's and Don'ts
 

@@ -113,6 +113,24 @@ for (const width of [320, 390, 768, 1280, 1920]) {
   await page.selectOption('#techFilter', '')
   expect(await page.isVisible('#minicurso-fastapi h3'), 'a lista não abriu')
   await page.click('#listButton')
+  // no gráfico das tecnologias, a barra não cobre o nome nem os projetos
+  const covered = await page.$$eval('.tech li', (items) =>
+    items
+      .filter((item) => {
+        const bar = item.querySelector('.bar').getBoundingClientRect()
+        return [...item.querySelectorAll('strong, small')].some((text) => {
+          const box = text.getBoundingClientRect()
+          return (
+            box.left < bar.right - 1 &&
+            bar.left < box.right - 1 &&
+            box.top < bar.bottom - 1 &&
+            bar.top < box.bottom - 1
+          )
+        })
+      })
+      .map((item) => item.querySelector('strong').textContent)
+  )
+  expect(!covered.length, `a barra cobre: ${covered.join(', ')}`)
   const chip = page.locator('.tech li[data-uses] >> nth=0')
   await chip.locator('button').click()
   await chip.locator('.uses a >> nth=1').click()
