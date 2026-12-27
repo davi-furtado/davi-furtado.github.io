@@ -50,6 +50,8 @@ function setLanguage(value) {
   } catch {
     /* armazenamento indisponível */
   }
+  const summary = document.querySelector('meta[name="description"]')
+  summary.content = summary.dataset[value === 'pt' ? 'contentPt' : 'contentEn']
   nameFilter()
   // o texto muda de tamanho entre idiomas: refaz a linha de tinta
   requestAnimationFrame(buildInk)
@@ -59,6 +61,11 @@ langButtons.forEach((button) => {
   button.addEventListener('click', () => {
     if (button.getAttribute('aria-pressed') === 'true') return
     setLanguage(button.dataset.language)
+    // o endereço acompanha a troca, para o link copiado abrir no mesmo idioma
+    const url = new URL(window.location.href)
+    if (button.dataset.language === 'en') url.searchParams.set('lang', 'en')
+    else url.searchParams.delete('lang')
+    window.history.replaceState(null, '', url)
     // o texto trocado surge suave, em vez de piscar
     if (!reduceMotion.matches) {
       sheet.animate(
@@ -497,7 +504,9 @@ try {
 } catch {
   /* armazenamento indisponível */
 }
-setLanguage(savedLanguage)
+// `?lang=en` no endereço vale mais que a escolha guardada
+const { searchParams } = new URL(window.location.href)
+setLanguage(searchParams.get('lang') || savedLanguage)
 // duas pinturas depois, as transições do cabeçalho podem começar
 requestAnimationFrame(() =>
   requestAnimationFrame(() => document.documentElement.classList.add('ready'))
