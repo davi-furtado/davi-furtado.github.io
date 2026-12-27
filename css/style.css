@@ -39,12 +39,12 @@
   --print-edge: #34406f;
   --stamp-bg: rgba(16, 22, 47, 0.82);
   --tile: #060918;
-  --wall: rgb(120 145 255 / 34%);
-  --floor: #a9b6dc;
-  --floor-rule: #98a6d0;
-  --floor-major: #8191c1;
-  --floor-ink: #1d3fbf;
-  --floor-red: #c81e32;
+  --wall: rgb(120 145 255 / 24%);
+  --floor: #5a69a6;
+  --floor-rule: #6978b5;
+  --floor-major: #7a89c4;
+  --floor-ink: #dbe3ff;
+  --floor-red: #ffc4c9;
   --clip: #8590b5;
   --lift: rgba(0, 0, 0, 0.7);
   --tape: rgba(246, 226, 140, 0.72);
