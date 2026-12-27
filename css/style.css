@@ -199,7 +199,6 @@ h3 {
    próprio cabeçalho pelo teclado fazia a página rolar sozinha */
 main,
 section[id],
-#learning,
 .contact,
 .hero a,
 main a,
@@ -1592,16 +1591,14 @@ main a,
 }
 
 /* título e lista em trilhas compartilhadas: listas vizinhas começam juntas */
-.tech > div,
-.todo > div {
+.tech > div {
   display: grid;
   grid-row: span 2;
   grid-template-rows: subgrid;
   row-gap: 0;
 }
 
-.tech h3,
-.todo h3 {
+.tech h3 {
   align-self: end;
 }
 
@@ -1611,8 +1608,7 @@ main a,
   margin-bottom: 8px;
 }
 
-.tech ul,
-.todo ul {
+.tech ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1646,7 +1642,7 @@ main a,
 
 .more-tech {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 32px 36px;
   margin-top: 44px;
 }
@@ -1685,8 +1681,7 @@ main a,
   border-radius: 8px;
 }
 
-.tech li span,
-.todo li {
+.tech li span {
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -1706,41 +1701,6 @@ main a,
 
 .more-tech .no-icon::after {
   content: attr(data-tag);
-}
-
-.sec-sub {
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  margin-top: 72px;
-  margin-bottom: 28px;
-}
-
-.todo {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
-  gap: 36px;
-}
-
-.todo h3 {
-  font-size: 1.4rem;
-  margin-bottom: 10px;
-}
-
-.todo li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 38px;
-  font-weight: 500;
-}
-
-.todo li::before {
-  content: '';
-  flex: none;
-  width: 18px;
-  height: 18px;
-  border: 2.5px solid var(--ink);
-  border-radius: 4px;
-  background: var(--paper);
 }
 
 /* ---------- contato ---------- */
@@ -1812,6 +1772,9 @@ main a,
 @media (max-width: 60em) {
   .tech {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .more-tech {
+    grid-template-columns: minmax(0, 1fr);
   }
   .awards {
     grid-template-columns: 1fr;
@@ -1987,18 +1950,6 @@ main a,
   .robot-photos figcaption {
     font-size: 1rem;
   }
-  /* nomes curtos: duas colunas encurtam a rolagem */
-  .todo ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 12px;
-  }
-  .todo ul {
-    grid-template-columns: minmax(50%, max-content) minmax(0, 1fr);
-  }
-  .todo li {
-    gap: 9px;
-  }
   /* a foto ocupa a coluna ao lado da saudação, sem flutuar sobre o texto */
   .hero-grid {
     grid-template-columns: minmax(0, 1fr) 96px;
@@ -2071,9 +2022,7 @@ main a,
   .entry.soon {
     grid-column: auto;
   }
-  .tech,
-  .more-tech,
-  .todo {
+  .tech {
     grid-template-columns: 1fr;
   }
 }
@@ -2118,9 +2067,7 @@ main a,
   }
 
   .tech > div,
-  .todo > div,
-  .tech ul,
-  .todo ul {
+  .tech ul {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -2303,7 +2250,6 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang) {
   }
 
   .sec-title,
-  .sec-sub,
   .contact h2 {
     font-size: 1.7rem;
     margin: 0 0 8px;
@@ -2415,21 +2361,18 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang) {
     margin: 0 0 4px;
   }
 
-  .tech > div,
-  .todo > div {
+  .tech > div {
     display: block;
     margin-bottom: 6px;
   }
 
-  .tech ul,
-  .todo ul {
+  .tech ul {
     display: flex;
     flex-wrap: wrap;
     gap: 0 14px;
   }
 
-  .tech li,
-  .todo li {
+  .tech li {
     min-height: 0;
     padding: 0;
     border: 0;
@@ -2449,16 +2392,13 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang) {
   }
 
   .more-tech {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
     margin-block: 6px 10px;
   }
 
   .more-tech ul {
     gap: 0 14px;
-  }
-
-  .todo li::before {
-    display: none;
   }
 
   .mail {
@@ -2470,7 +2410,6 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang) {
   .awards li,
   .tech > div,
   .more-tech > div,
-  .todo > div,
   .contact {
     break-inside: avoid;
   }
