@@ -104,8 +104,9 @@ async function start() {
 
   /* ---------- percurso ---------- */
 
-  // Sem rota fixa: o robô sorteia o que fazer, como quem procura o adversário.
-  // Acelera e freia aos poucos, então uma ação emenda na outra em curva.
+  // Seis manobras prontas, sorteadas como cartas de um baralho: todas saem uma
+  // vez, em ordem aleatória, antes de embaralhar de novo. O robô acelera e
+  // freia aos poucos, então uma manobra emenda na outra.
   const TRACK = 8.9
   const WHEEL = 3.5
   // até onde o meio do corpo pode ir sem nenhuma ponta passar da borda
@@ -127,60 +128,95 @@ async function start() {
     return Math.atan2(Math.sin(turn), Math.cos(turn))
   }
 
-  const pause = (time) => ({ kind: 'pause', time })
-  // na chegada, fica um instante parado antes de sair
-  let act = pause(1)
-
-  function choose() {
-    const luck = Math.random()
-    if (act.kind !== 'pause' && luck < 0.22) return pause(between(0.25, 0.9))
-    // olha para um lado, sem sair do lugar
-    if (act.kind !== 'look' && luck < 0.4) {
-      const side = Math.random() < 0.5 ? -1 : 1
-      return { kind: 'look', left: side * between(0.4, 1.5), time: 2 }
-    }
-    if (act.kind !== 'back' && luck < 0.52) {
-      const curve = between(-0.5, 0.5)
-      return { kind: 'back', curve, time: between(0.5, 1.1) }
-    }
-    // vai até um ponto qualquer da arena que não fique perto demais; de alguns
-    // sorteados, o que pede a curva mais aberta, para não travar a cada trecho
-    const here = spot()
-    const goals = []
-    while (goals.length < 3) {
-      const far = LIMIT * Math.sqrt(Math.random())
-      const way = between(-Math.PI, Math.PI)
-      const goal = { x: far * Math.cos(way), z: far * Math.sin(way) }
-      if (Math.hypot(goal.x - here.x, goal.z - here.z) > LIMIT * 0.6)
-        goals.push(goal)
-    }
-    const [goal] = goals.sort((a, b) => Math.abs(aim(a)) - Math.abs(aim(b)))
-    const sway = { size: between(0, 0.5), rate: between(1, 2.4), at: 0 }
-    return { kind: 'drive', goal, sway, cruise: between(6, 12), time: 6 }
+  // quanto dá para andar em linha reta, para a frente (1) ou de ré (-1)
+  function room(way) {
+    const { x, z } = spot()
+    const along = way * (x * Math.cos(pose.angle) - z * Math.sin(pose.angle))
+    return (
+      Math.sqrt(Math.max(0, along ** 2 + LIMIT ** 2 - x ** 2 - z ** 2)) - along
+    )
   }
 
-  // velocidade e giro que a ação pede agora; sem resposta, ela acabou
+  // giro para a esquerda é positivo
+  const spin = (left) => ({ kind: 'spin', left, time: 6 })
+  const lap = (side) => ({
+    kind: 'lap',
+    side,
+    left: 2 * Math.PI,
+    cruise: between(8, 11),
+    time: 14
+  })
+  const straight = (way) => {
+    const free = room(way)
+    // sem espaço, antes se vira para o meio da arena
+    if (free < LIMIT * 0.8) {
+      const turn = aim({ x: 0, z: 0 })
+      deck.push(way > 0 ? 'front' : 'back')
+      return spin(way > 0 ? turn : turn - Math.sign(turn || 1) * Math.PI)
+    }
+    const left = free * between(0.75, 1)
+    return { kind: 'straight', way, left, cruise: between(7, 11), time: 5 }
+  }
+  const moves = {
+    lapLeft: () => lap(1),
+    lapRight: () => lap(-1),
+    spinLeft: () => spin(between(0.5, 1) * 2 * Math.PI),
+    spinRight: () => spin(-between(0.5, 1) * 2 * Math.PI),
+    front: () => straight(1),
+    back: () => straight(-1)
+  }
+  const deck = []
+  let recent = ''
+  // na chegada, fica um instante parado antes de sair
+  let act = { kind: 'pause', time: 1 }
+
+  function choose() {
+    // às vezes, um respiro entre duas manobras
+    if (act.kind !== 'pause' && Math.random() < 0.3)
+      return { kind: 'pause', time: between(0.2, 0.6) }
+    if (!deck.length) {
+      deck.push(...Object.keys(moves))
+      for (let i = deck.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1))
+        ;[deck[i], deck[j]] = [deck[j], deck[i]]
+      }
+      // a primeira carta não repete a última do baralho anterior
+      if (deck.at(-1) === recent) deck.unshift(deck.pop())
+    }
+    recent = deck.pop()
+    return moves[recent]()
+  }
+
+  // velocidade e giro que a manobra pede agora; sem resposta, ela acabou
   function wish(slice) {
     act.time -= slice
     if (act.time <= 0) return null
     if (act.kind === 'pause') return { go: 0, spin: 0 }
-    if (act.kind === 'back') return { go: -5, spin: act.curve }
-    if (act.kind === 'look') {
+    if (act.kind === 'spin') {
       act.left -= pace.spin * slice
       if (Math.abs(act.left) < 0.05) return null
-      return { go: 0, spin: clamp(act.left * 3, 1.7) }
+      return { go: 0, spin: clamp(act.left * 3, 2.4) }
     }
-    const here = spot()
-    const far = Math.hypot(act.goal.x - here.x, act.goal.z - here.z)
-    if (far < 2.5) return null
-    act.sway.at += slice * act.sway.rate
-    const turn = aim(act.goal)
-    // de costas para o ponto, primeiro vira; de frente, embala
-    return {
-      go:
-        Math.max(0, Math.cos(turn)) ** 2 * Math.min(act.cruise, 3 + far * 1.5),
-      spin: clamp(turn * 2.2, 1.9) + act.sway.size * Math.sin(act.sway.at)
+    if (act.kind === 'straight') {
+      act.left -= Math.abs(pace.go) * slice
+      if (act.left < 0.3) return null
+      return { go: act.way * Math.min(act.cruise, act.left * 3), spin: 0 }
     }
+    // volta na arena: sai em direção ao círculo e o segue até completar 360°
+    const { x, z } = spot()
+    const angle = Math.atan2(-z, x)
+    const far = Math.hypot(x, z)
+    const ring = LIMIT * 0.85
+    const passed = angle - (act.angle ?? angle)
+    act.angle = angle
+    if (far > ring / 2)
+      act.left -= act.side * Math.atan2(Math.sin(passed), Math.cos(passed))
+    if (act.left <= 0) return null
+    const lean = Math.min(1, Math.max(-0.5, 1 - (ring - far) / (ring * 0.6)))
+    const turn = angle + (act.side * lean * Math.PI) / 2 - pose.angle
+    const miss = Math.atan2(Math.sin(turn), Math.cos(turn))
+    const go = Math.max(0, Math.cos(miss)) ** 2 * act.cruise
+    return { go, spin: (act.side * go) / ring + clamp(miss * 2.5, 2.2) }
   }
 
   function advance(seconds) {
@@ -199,19 +235,19 @@ async function start() {
       const reach = Math.hypot(next.x, next.z)
       if (reach > Math.hypot(now.x, now.z)) {
         want.go *= Math.min(1, Math.max(0, LIMIT + 0.5 - reach))
-        if (act.kind === 'back' && reach > LIMIT) act.time = 0
+        if (act.kind === 'straight' && reach > LIMIT) act.time = 0
       }
       pace.go += clamp(want.go - pace.go, 16 * slice)
       pace.spin += clamp(want.spin - pace.spin, 6 * slice)
       const go = pace.go * slice
-      const spin = pace.spin * slice
-      const heading = pose.angle + spin / 2
+      const turn = pace.spin * slice
+      const heading = pose.angle + turn / 2
       pose.x += go * Math.cos(heading)
       pose.z -= go * Math.sin(heading)
-      pose.angle += spin
+      pose.angle += turn
       // cada roda gira conforme o caminho que percorre no chão
       wheels.forEach(({ mesh, side }) => {
-        mesh.rotation.z -= (go + side * spin * TRACK) / WHEEL
+        mesh.rotation.z -= (go + side * turn * TRACK) / WHEEL
       })
     }
     robot.position.set(pose.x, 0, pose.z)
