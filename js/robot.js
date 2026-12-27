@@ -85,28 +85,35 @@ async function start() {
   // de frente para a folha, com altura regulável: só o robô gira para os lados
   const HOME = 0.52
   const view = { pitch: HOME }
-  // quanto a câmera fica para a direita, para se ver a folha dobrada de lado
-  const ASIDE = 0.28
   // oval em que o meio do corpo anda, do tamanho do que aparece na tela
   const area = { a: 10, b: 9 }
   // distância de descanso da câmera e onde fica a dobra do fundo
   let rest = 90
   let back = 30
 
-  // a folha é dobrada na diagonal: o vinco desce `drop` pixels até a direita.
-  // `focal` são os pixels da lente e `tilt`, o ângulo do vinco
-  const paper = { width: 1, height: 1, drop: 0, tilt: 0, focal: 1 }
+  // a folha é dobrada na diagonal: o vinco desce `drop` pixels até a direita
+  // (negativo, sobe). `focal` são os pixels da lente, `tilt`, o ângulo do vinco,
+  // e `aside`, quanto a câmera vai para o lado mais baixo
+  const paper = { width: 1, height: 1, drop: 0, tilt: 0, focal: 1, aside: 0 }
+  const slider = document.getElementById('foldTilt')
   // quanto do chão aparece à frente do centro, para cada unidade de distância
   const ahead = (pitch) =>
     Math.cos(pitch) - Math.sin(pitch) / Math.tan(pitch + LENS)
 
   // escolhe a distância e a área do robô para o tamanho do quadro
   function frameFloor(width, height) {
-    const drop = Math.min(110, Math.max(44, width * 0.075))
+    // 1 é a inclinação de fábrica
+    const amount = slider.value / slider.defaultValue
+    const drop = amount * Math.min(110, Math.max(44, width * 0.075))
     const tilt = Math.atan(drop / width)
-    const span = (height - drop) * Math.cos(tilt)
+    const span = (height - Math.abs(drop)) * Math.cos(tilt)
     const focal = span / 2 / Math.tan(LENS)
-    Object.assign(paper, { width, height, drop, tilt, focal })
+    const aside = 0.4 * Math.tanh(amount * 0.87)
+    Object.assign(paper, { width, height, drop, tilt, focal, aside })
+    slider.setAttribute(
+      'aria-valuetext',
+      `${Math.round((tilt * 180) / Math.PI)}°`
+    )
     camera.aspect = width / height
     camera.fov = (Math.atan(height / 2 / focal) * 360) / Math.PI
     camera.updateProjectionMatrix()
@@ -118,7 +125,7 @@ async function start() {
     )
     area.b = Math.min(15, rest * ahead(HOME) - GIRTH - 2)
     // vista de lado, a área pende para um canto no fundo e para o outro na frente
-    const lean = ASIDE * area.b * 1.2
+    const lean = Math.abs(aside) * area.b * 1.2
     area.a = (rest - area.b * along) * across - GIRTH - lean
     // no ângulo inicial, a dobra do fundo fica a 80% da altura do quadro
     const down = HOME - Math.atan(0.6 * Math.tan(LENS))
@@ -130,7 +137,7 @@ async function start() {
     // vista mais de cima, a câmera se afasta para a frente do chão caber
     const distance = Math.max(rest, (GIRTH + 11) / ahead(pitch))
     const along = distance * Math.cos(pitch)
-    const aside = distance * ASIDE
+    const aside = distance * paper.aside
     camera.position.set(aside, distance * Math.sin(pitch), along)
     camera.lookAt(aside, 0, 0)
     camera.rotateZ(paper.tilt)
@@ -401,18 +408,22 @@ async function start() {
     if (!frame) frame = requestAnimationFrame(draw)
   }
 
+  function layout() {
+    frameFloor(stage.clientWidth, stage.clientHeight)
+    // se a área encolheu, o robô não pode ficar fora dela
+    const { x, z } = spot()
+    const out = Math.max(1, level({ x, z }))
+    pose.x += x / out - x
+    pose.z += z / out - z
+  }
+
   new ResizeObserver(() => {
     const { clientWidth: width, clientHeight: height } = stage
     if (!width || !height) return
     // aqui, e não só no começo: o zoom e a troca de monitor mudam a densidade
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     renderer.setSize(width, height, false)
-    frameFloor(width, height)
-    // se a área encolheu, o robô não pode ficar fora dela
-    const { x, z } = spot()
-    const out = Math.max(1, level({ x, z }))
-    pose.x += x / out - x
-    pose.z += z / out - z
+    layout()
     request()
   }).observe(stage)
 
@@ -443,6 +454,11 @@ async function start() {
     view.pitch = Math.min(HIGHEST, Math.max(LOWEST, view.pitch + pitch))
     request()
   }
+
+  slider.addEventListener('input', () => {
+    layout()
+    request()
+  })
 
   // o tema troca as cores da folha
   new MutationObserver(() => {
@@ -617,12 +633,14 @@ function buildFloor(THREE) {
       uniforms.front.value = edge
       group.position.z = SIZE / 2 - back
       // recorte do papel, de vinco a vinco
-      const top = Math.max(0, height / 2 - rise / x - drop / 2)
+      const fall = Math.abs(drop) / 2
+      const top = Math.max(fall, height / 2 - rise / x) - drop / 2
+      const low = height - fall - drop / 2
       const corners = [
         [0, top],
         [width, top + drop],
-        [width, height],
-        [0, height - drop]
+        [width, low + drop],
+        [0, low]
       ]
       stage.style.setProperty(
         '--floor-shape',
