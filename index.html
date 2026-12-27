@@ -1009,12 +1009,12 @@
                   ></span>
                 </div>
                 <p
-                  data-pt="Este site, em português e inglês, com modo claro e escuro. Feito com HTML, CSS e JavaScript, sem framework; o robô em 3D das conquistas usa three.js."
-                  data-en="This website, in Portuguese and English, with light and dark modes. Built with HTML, CSS, and JavaScript, no framework; the 3D robot under achievements uses three.js."
+                  data-pt="Este site, em português e inglês, com modo claro e escuro. Feito com HTML, CSS e JavaScript, sem framework; o robô e os blocos em 3D usam three.js."
+                  data-en="This website, in Portuguese and English, with light and dark modes. Built with HTML, CSS, and JavaScript, no framework; the 3D robot and blocks use three.js."
                 >
                   Este site, em português e inglês, com modo claro e escuro.
-                  Feito com HTML, CSS e JavaScript, sem framework; o robô em 3D
-                  das conquistas usa three.js.
+                  Feito com HTML, CSS e JavaScript, sem framework; o robô e os
+                  blocos em 3D usam three.js.
                 </p>
                 <p
                   class="made"
@@ -2223,6 +2223,28 @@
               uma tecnologia para ver os projetos dela.
             </p>
             <p class="visually-hidden" id="scaleStatus" role="status"></p>
+            <div class="blocks no-3d" aria-hidden="true">
+              <div class="blocks-stage">
+                <canvas></canvas>
+                <p class="block-tag">
+                  <span></span><span class="stars"></span>
+                </p>
+              </div>
+              <div class="shelf">
+                <span class="stars" style="--n: 5"></span
+                ><span class="stars" style="--n: 4"></span
+                ><span class="stars" style="--n: 3"></span
+                ><span class="stars" style="--n: 2"></span
+                ><span class="stars" style="--n: 1"></span>
+              </div>
+              <p
+                class="blocks-note"
+                data-pt="Puxe um bloco da pilha ou toque nele para ver o nome."
+                data-en="Pull a block from its stack, or tap it to see its name."
+              >
+                Puxe um bloco da pilha ou toque nele para ver o nome.
+              </p>
+            </div>
             <div class="tech">
               <div>
                 <h3 data-pt="Linguagens" data-en="Languages">Linguagens</h3>
@@ -2889,5 +2911,6 @@
 
     <script src="js/script.js"></script>
     <script type="module" src="js/robot.js"></script>
+    <script type="module" src="js/blocks.js"></script>
   </body>
 </html>

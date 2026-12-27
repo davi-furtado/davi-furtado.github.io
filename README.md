@@ -23,7 +23,7 @@ O site apresenta:
 - HTML5
 - CSS3
 - JavaScript
-- three.js, só no robô em 3D
+- three.js, no robô e nos blocos em 3D
 
 ## Como executar
 

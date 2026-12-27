@@ -55,6 +55,7 @@ jobs:
           grep -F "css/style.css?v=${GITHUB_SHA::8}" _site/index.html
           grep -F "js/script.js?v=${GITHUB_SHA::8}" _site/index.html
           grep -F "js/robot.js?v=${GITHUB_SHA::8}" _site/index.html
+          grep -F "js/blocks.js?v=${GITHUB_SHA::8}" _site/index.html
 
       - name: Smoke test
         run: node scripts/fumaca.js _site

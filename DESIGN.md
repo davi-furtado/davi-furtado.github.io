@@ -236,7 +236,7 @@ Folha presa por um clipe cinza, reta e na largura da coluna, com o texto à esqu
 
 ### Tech Tile
 
-Ícones de tecnologia ficam sobre ladrilhos escuros de 30px (8px de raio), porque vários ícones do projeto são brancos e somem no papel. Cada tecnologia traz de 1 a 5 estrelas de caneta vermelha (autoavaliação, com legenda) e, embaixo, os projetos em que aparece. A legenda filtra por nota, e a tecnologia leva aos projetos dela; sem JavaScript, tudo continua legível como texto.
+Ícones de tecnologia ficam sobre ladrilhos escuros de 30px (8px de raio), porque vários ícones do projeto são brancos e somem no papel. Cada tecnologia traz de 1 a 5 estrelas de caneta vermelha (autoavaliação, com legenda) e, embaixo, os projetos em que aparece. A legenda filtra por nota, e a tecnologia leva aos projetos dela; sem JavaScript, tudo continua legível como texto. Entre a legenda e a lista, blocos em 3D (`js/blocks.js`) formam uma pilha por nota: dá para puxar um bloco, tocar nele para ver o nome e filtrar pela legenda. São um extra, escondidos de leitores de tela e da impressão, porque a lista diz o mesmo em texto.
 
 ## Do's and Don'ts
 
