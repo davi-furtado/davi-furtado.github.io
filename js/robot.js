@@ -104,9 +104,9 @@ async function start() {
 
   /* ---------- percurso ---------- */
 
-  // Seis manobras prontas, sorteadas como cartas de um baralho: todas saem uma
-  // vez, em ordem aleatória, antes de embaralhar de novo. O robô acelera e
-  // freia aos poucos, então uma manobra emenda na outra.
+  // Manobras prontas, sorteadas como cartas de um baralho: todas saem uma vez,
+  // em ordem aleatória, antes de embaralhar de novo. O robô acelera e freia aos
+  // poucos, então uma manobra emenda na outra.
   const TRACK = 8.9
   const WHEEL = 3.5
   // até onde o meio do corpo pode ir sem nenhuma ponta passar da borda
@@ -157,16 +157,34 @@ async function start() {
     const left = free * between(0.75, 1)
     return { kind: 'straight', way, left, cruise: between(7, 11), time: 5 }
   }
+  // tira a carta de cima; vazio, embaralha de novo sem repetir a última
+  function pick(deck, cards) {
+    if (!deck.length) {
+      deck.push(...cards)
+      for (let i = deck.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1))
+        ;[deck[i], deck[j]] = [deck[j], deck[i]]
+      }
+      if (deck.at(-1) === deck.last) deck.unshift(deck.pop())
+    }
+    deck.last = deck.pop()
+    return deck.last
+  }
+  // giros em graus, com um baralho para cada lado
+  const ANGLES = [30, 45, 60, 90, 180, 360]
+  const angles = { left: [], right: [] }
+  const degrees = (side) => (pick(angles[side], ANGLES) * Math.PI) / 180
   const moves = {
     lapLeft: () => lap(1),
     lapRight: () => lap(-1),
-    spinLeft: () => spin(between(0.5, 1) * 2 * Math.PI),
-    spinRight: () => spin(-between(0.5, 1) * 2 * Math.PI),
+    spinLeft: () => spin(degrees('left')),
+    spinRight: () => spin(-degrees('right')),
     front: () => straight(1),
     back: () => straight(-1)
   }
+  // os giros são curtos: entram duas vezes por rodada
+  const CARDS = [...Object.keys(moves), 'spinLeft', 'spinRight']
   const deck = []
-  let recent = ''
   // na chegada, fica um instante parado antes de sair
   let act = { kind: 'pause', time: 1 }
 
@@ -174,17 +192,7 @@ async function start() {
     // às vezes, um respiro entre duas manobras
     if (act.kind !== 'pause' && Math.random() < 0.3)
       return { kind: 'pause', time: between(0.2, 0.6) }
-    if (!deck.length) {
-      deck.push(...Object.keys(moves))
-      for (let i = deck.length - 1; i > 0; i -= 1) {
-        const j = Math.floor(Math.random() * (i + 1))
-        ;[deck[i], deck[j]] = [deck[j], deck[i]]
-      }
-      // a primeira carta não repete a última do baralho anterior
-      if (deck.at(-1) === recent) deck.unshift(deck.pop())
-    }
-    recent = deck.pop()
-    return moves[recent]()
+    return moves[pick(deck, CARDS)]()
   }
 
   // velocidade e giro que a manobra pede agora; sem resposta, ela acabou
@@ -194,8 +202,8 @@ async function start() {
     if (act.kind === 'pause') return { go: 0, spin: 0 }
     if (act.kind === 'spin') {
       act.left -= pace.spin * slice
-      if (Math.abs(act.left) < 0.05) return null
-      return { go: 0, spin: clamp(act.left * 3, 2.4) }
+      if (Math.abs(act.left) < 0.01) return null
+      return { go: 0, spin: clamp(act.left * 4, 2.4) }
     }
     if (act.kind === 'straight') {
       act.left -= Math.abs(pace.go) * slice
