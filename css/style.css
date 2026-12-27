@@ -1623,7 +1623,7 @@ button.talk {
 .stage {
   position: relative;
   width: 100%;
-  height: clamp(460px, 54vw, 760px);
+  height: clamp(400px, 44vw, 610px);
   cursor: grab;
   /* arrastar gira a câmera; no limite de altura, rola a página (js/robot.js) */
   touch-action: pan-y pinch-zoom;
