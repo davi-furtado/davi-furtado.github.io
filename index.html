@@ -372,8 +372,27 @@
                 >Projetos</span
               >
             </h2>
+            <p class="filter" id="projectFilter" tabindex="-1" hidden>
+              <span data-pt="Projetos com" data-en="Projects with"
+                >Projetos com</span
+              >
+              <strong></strong>
+              <button type="button" data-pt="Mostrar todos" data-en="Show all">
+                Mostrar todos
+              </button>
+              <a
+                href="#skills"
+                data-pt="Voltar às tecnologias"
+                data-en="Back to technologies"
+                >Voltar às tecnologias</a
+              >
+            </p>
             <div class="entries">
-              <article class="entry full" data-ink>
+              <article
+                class="entry full"
+                data-project="algoritmo-fisico"
+                data-ink
+              >
                 <span class="stamp" data-pt="Código" data-en="Code"
                   >Código</span
                 >
@@ -515,7 +534,7 @@
                   >
                 </div>
               </article>
-              <article class="entry wide" data-ink>
+              <article class="entry wide" data-project="pyletree" data-ink>
                 <span class="stamp" data-pt="No ar" data-en="Live">No ar</span>
                 <h3>PyleTree</h3>
                 <a
@@ -620,7 +639,7 @@
                   >
                 </div>
               </article>
-              <article class="entry wide" data-ink>
+              <article class="entry wide" data-project="pdfit" data-ink>
                 <span class="stamp" data-pt="No ar" data-en="Live">No ar</span>
                 <h3>PDFit</h3>
                 <a
@@ -728,7 +747,7 @@
                   >
                 </div>
               </article>
-              <article class="entry wide" data-ink>
+              <article class="entry wide" data-project="faltometro" data-ink>
                 <span class="stamp" data-pt="No ar" data-en="Live">No ar</span>
                 <h3 data-pt="Faltômetro" data-en="Attendance Calculator">
                   Faltômetro
@@ -846,7 +865,11 @@
                   >
                 </div>
               </article>
-              <article class="entry wide" data-ink>
+              <article
+                class="entry wide"
+                data-project="wiki-romantica"
+                data-ink
+              >
                 <span class="stamp" data-pt="No ar" data-en="Live">No ar</span>
                 <h3>Wiki Romântica</h3>
                 <a
@@ -963,7 +986,7 @@
                   >
                 </div>
               </article>
-              <article class="entry" data-ink>
+              <article class="entry" data-project="portfolio" data-ink>
                 <span class="stamp" data-pt="No ar" data-en="Live">No ar</span>
                 <h3 data-pt="Este portfólio" data-en="This portfolio">
                   Este portfólio
@@ -1073,7 +1096,7 @@
                   >
                 </div>
               </article>
-              <article class="entry" data-ink>
+              <article class="entry" data-project="letrimax" data-ink>
                 <span class="stamp" data-pt="Código" data-en="Code"
                   >Código</span
                 >
@@ -1152,7 +1175,7 @@
                   >
                 </div>
               </article>
-              <article class="entry" data-ink>
+              <article class="entry" data-project="youtube-downloader" data-ink>
                 <span class="stamp" data-pt="Código" data-en="Code"
                   >Código</span
                 >
@@ -1233,7 +1256,7 @@
                   >
                 </div>
               </article>
-              <article class="entry" data-ink>
+              <article class="entry" data-project="bisca" data-ink>
                 <span class="stamp" data-pt="Código" data-en="Code"
                   >Código</span
                 >
@@ -1313,7 +1336,7 @@
                   >
                 </div>
               </article>
-              <article class="entry" data-ink>
+              <article class="entry" data-project="ppr" data-ink>
                 <span class="stamp" data-pt="Código" data-en="Code"
                   >Código</span
                 >
@@ -1415,7 +1438,7 @@
                   >
                 </div>
               </article>
-              <article class="entry" data-ink>
+              <article class="entry" data-project="minicurso-pandas" data-ink>
                 <span class="stamp" data-pt="Código" data-en="Code"
                   >Código</span
                 >
@@ -1507,7 +1530,7 @@
                   >
                 </div>
               </article>
-              <article class="entry" data-ink>
+              <article class="entry" data-project="minicurso-fastapi" data-ink>
                 <span class="stamp" data-pt="Código" data-en="Code"
                   >Código</span
                 >
@@ -2109,18 +2132,105 @@
             </h2>
             <p
               class="sec-note"
-              data-pt="Python e JavaScript são as que mais uso. Gosto de aprender tecnologias conforme os projetos pedem. Embaixo de cada tecnologia estão os projetos em que ela aparece."
-              data-en="Python and JavaScript are the ones I use the most. I like to learn technologies as my projects call for them. Under each technology are the projects that use it."
+              data-pt="Python e JavaScript são as que mais uso. Gosto de aprender tecnologias conforme os projetos pedem. As estrelas são a minha própria avaliação."
+              data-en="Python and JavaScript are the ones I use the most. I like to learn technologies as my projects call for them. The stars are my own assessment."
             >
               Python e JavaScript são as que mais uso. Gosto de aprender
-              tecnologias conforme os projetos pedem. Embaixo de cada tecnologia
-              estão os projetos em que ela aparece.
+              tecnologias conforme os projetos pedem. As estrelas são a minha
+              própria avaliação.
             </p>
+            <ul class="scale">
+              <li data-level="5">
+                <span
+                  class="stars"
+                  role="img"
+                  style="--n: 5"
+                  aria-label="5 de 5 estrelas"
+                  data-label-pt="5 de 5 estrelas"
+                  data-label-en="5 out of 5 stars"
+                ></span
+                ><span
+                  data-pt="Domino o suficiente para desenvolver bem"
+                  data-en="I know it well enough to build things well"
+                  >Domino o suficiente para desenvolver bem</span
+                >
+              </li>
+              <li data-level="4">
+                <span
+                  class="stars"
+                  role="img"
+                  style="--n: 4"
+                  aria-label="4 de 5 estrelas"
+                  data-label-pt="4 de 5 estrelas"
+                  data-label-en="4 out of 5 stars"
+                ></span
+                ><span
+                  data-pt="Uso bem, consultando a documentação às vezes"
+                  data-en="I use it well, checking the docs at times"
+                  >Uso bem, consultando a documentação às vezes</span
+                >
+              </li>
+              <li data-level="3">
+                <span
+                  class="stars"
+                  role="img"
+                  style="--n: 3"
+                  aria-label="3 de 5 estrelas"
+                  data-label-pt="3 de 5 estrelas"
+                  data-label-en="3 out of 5 stars"
+                ></span
+                ><span
+                  data-pt="Já fiz algo que funciona, consultando bastante"
+                  data-en="I have built working things, checking the docs a lot"
+                  >Já fiz algo que funciona, consultando bastante</span
+                >
+              </li>
+              <li data-level="2">
+                <span
+                  class="stars"
+                  role="img"
+                  style="--n: 2"
+                  aria-label="2 de 5 estrelas"
+                  data-label-pt="2 de 5 estrelas"
+                  data-label-en="2 out of 5 stars"
+                ></span
+                ><span data-pt="Conheço o básico" data-en="I know the basics"
+                  >Conheço o básico</span
+                >
+              </li>
+              <li data-level="1">
+                <span
+                  class="stars"
+                  role="img"
+                  style="--n: 1"
+                  aria-label="1 de 5 estrelas"
+                  data-label-pt="1 de 5 estrelas"
+                  data-label-en="1 out of 5 stars"
+                ></span
+                ><span
+                  data-pt="Só tive um primeiro contato"
+                  data-en="I have only had a first look"
+                  >Só tive um primeiro contato</span
+                >
+              </li>
+            </ul>
+            <p
+              class="scale-hint"
+              data-pt="Toque em uma nota para ver só as tecnologias daquele nível, ou em uma tecnologia para ver os projetos dela."
+              data-en="Tap a rating to see only the technologies at that level, or a technology to see its projects."
+            >
+              Toque em uma nota para ver só as tecnologias daquele nível, ou em
+              uma tecnologia para ver os projetos dela.
+            </p>
+            <p class="visually-hidden" id="scaleStatus" role="status"></p>
             <div class="tech">
               <div>
                 <h3 data-pt="Linguagens" data-en="Languages">Linguagens</h3>
                 <ul>
-                  <li>
+                  <li
+                    data-level="5"
+                    data-uses="algoritmo-fisico pyletree letrimax youtube-downloader bisca ppr minicurso-pandas minicurso-fastapi"
+                  >
                     <img
                       src="assets/icons/python.svg"
                       alt=""
@@ -2128,15 +2238,26 @@
                       height="30"
                       loading="lazy"
                     /><span
-                      ><strong>Python</strong>
-                      <small
+                      ><strong>Python</strong
+                      ><span
+                        class="stars"
+                        role="img"
+                        style="--n: 5"
+                        aria-label="5 de 5 estrelas"
+                        data-label-pt="5 de 5 estrelas"
+                        data-label-en="5 out of 5 stars"
+                      ></span
+                      ><small
                         data-pt="Algoritmo Físico, PyleTree e mais 6"
                         data-en="Physical Algorithm, PyleTree and 6 more"
                         >Algoritmo Físico, PyleTree e mais 6</small
                       ></span
                     >
                   </li>
-                  <li>
+                  <li
+                    data-level="5"
+                    data-uses="algoritmo-fisico pdfit faltometro wiki-romantica portfolio"
+                  >
                     <img
                       src="assets/icons/javascript.svg"
                       alt=""
@@ -2144,15 +2265,26 @@
                       height="30"
                       loading="lazy"
                     /><span
-                      ><strong>JavaScript</strong>
-                      <small
+                      ><strong>JavaScript</strong
+                      ><span
+                        class="stars"
+                        role="img"
+                        style="--n: 5"
+                        aria-label="5 de 5 estrelas"
+                        data-label-pt="5 de 5 estrelas"
+                        data-label-en="5 out of 5 stars"
+                      ></span
+                      ><small
                         data-pt="Algoritmo Físico, PDFit e mais 3"
                         data-en="Physical Algorithm, PDFit and 3 more"
                         >Algoritmo Físico, PDFit e mais 3</small
                       ></span
                     >
                   </li>
-                  <li>
+                  <li
+                    data-level="5"
+                    data-uses="faltometro wiki-romantica portfolio"
+                  >
                     <img
                       src="assets/icons/html5.svg"
                       alt=""
@@ -2160,15 +2292,26 @@
                       height="30"
                       loading="lazy"
                     /><span
-                      ><strong>HTML5</strong>
-                      <small
+                      ><strong>HTML5</strong
+                      ><span
+                        class="stars"
+                        role="img"
+                        style="--n: 5"
+                        aria-label="5 de 5 estrelas"
+                        data-label-pt="5 de 5 estrelas"
+                        data-label-en="5 out of 5 stars"
+                      ></span
+                      ><small
                         data-pt="Faltômetro, Wiki Romântica e este portfólio"
                         data-en="Attendance Calculator, Wiki Romântica and this portfolio"
                         >Faltômetro, Wiki Romântica e este portfólio</small
                       ></span
                     >
                   </li>
-                  <li>
+                  <li
+                    data-level="5"
+                    data-uses="faltometro wiki-romantica portfolio"
+                  >
                     <img
                       src="assets/icons/css3.svg"
                       alt=""
@@ -2176,57 +2319,72 @@
                       height="30"
                       loading="lazy"
                     /><span
-                      ><strong>CSS3</strong>
-                      <small
+                      ><strong>CSS3</strong
+                      ><span
+                        class="stars"
+                        role="img"
+                        style="--n: 5"
+                        aria-label="5 de 5 estrelas"
+                        data-label-pt="5 de 5 estrelas"
+                        data-label-en="5 out of 5 stars"
+                      ></span
+                      ><small
                         data-pt="Faltômetro, Wiki Romântica e este portfólio"
                         data-en="Attendance Calculator, Wiki Romântica and this portfolio"
                         >Faltômetro, Wiki Romântica e este portfólio</small
                       ></span
                     >
                   </li>
+                  <li data-level="5">
+                    <span class="no-icon" data-tag="SQL"></span
+                    ><span
+                      ><strong>SQL</strong
+                      ><span
+                        class="stars"
+                        role="img"
+                        style="--n: 5"
+                        aria-label="5 de 5 estrelas"
+                        data-label-pt="5 de 5 estrelas"
+                        data-label-en="5 out of 5 stars"
+                      ></span
+                      ><small
+                        data-pt="Já tive contato com SQLite, PostgreSQL e MySQL (MariaDB)"
+                        data-en="I have worked with SQLite, PostgreSQL and MySQL (MariaDB)"
+                        >Já tive contato com SQLite, PostgreSQL e MySQL
+                        (MariaDB)</small
+                      ></span
+                    >
+                  </li>
+                  <li data-level="1">
+                    <img
+                      src="assets/icons/typescript.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span
+                      ><strong>TypeScript</strong
+                      ><span
+                        class="stars"
+                        role="img"
+                        style="--n: 1"
+                        aria-label="1 de 5 estrelas"
+                        data-label-pt="1 de 5 estrelas"
+                        data-label-en="1 out of 5 stars"
+                      ></span
+                      ><small
+                        data-pt="Ainda sem projeto aqui"
+                        data-en="No project here yet"
+                        >Ainda sem projeto aqui</small
+                      ></span
+                    >
+                  </li>
                 </ul>
               </div>
               <div>
-                <h3
-                  data-pt="Frameworks e bibliotecas"
-                  data-en="Frameworks and libraries"
-                >
-                  Frameworks e bibliotecas
-                </h3>
+                <h3 data-pt="Front-end" data-en="Front end">Front-end</h3>
                 <ul>
-                  <li>
-                    <img
-                      src="assets/icons/react.svg"
-                      alt=""
-                      width="30"
-                      height="30"
-                      loading="lazy"
-                    /><span
-                      ><strong>React</strong>
-                      <small
-                        data-pt="Algoritmo Físico"
-                        data-en="Physical Algorithm"
-                        >Algoritmo Físico</small
-                      ></span
-                    >
-                  </li>
-                  <li>
-                    <img
-                      src="assets/icons/fastapi.svg"
-                      alt=""
-                      width="30"
-                      height="30"
-                      loading="lazy"
-                    /><span
-                      ><strong>FastAPI</strong>
-                      <small
-                        data-pt="Algoritmo Físico e Minicurso de FastAPI"
-                        data-en="Physical Algorithm and FastAPI Mini-course"
-                        >Algoritmo Físico e Minicurso de FastAPI</small
-                      ></span
-                    >
-                  </li>
-                  <li>
+                  <li data-level="5" data-uses="pdfit wiki-romantica">
                     <img
                       src="assets/icons/astro.svg"
                       alt=""
@@ -2234,15 +2392,74 @@
                       height="30"
                       loading="lazy"
                     /><span
-                      ><strong>Astro</strong>
-                      <small
+                      ><strong>Astro</strong
+                      ><span
+                        class="stars"
+                        role="img"
+                        style="--n: 5"
+                        aria-label="5 de 5 estrelas"
+                        data-label-pt="5 de 5 estrelas"
+                        data-label-en="5 out of 5 stars"
+                      ></span
+                      ><small
                         data-pt="PDFit e Wiki Romântica"
                         data-en="PDFit and Wiki Romântica"
                         >PDFit e Wiki Romântica</small
                       ></span
                     >
                   </li>
-                  <li>
+                  <li data-level="5">
+                    <img
+                      src="assets/icons/materialui.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span
+                      ><strong>Material UI</strong
+                      ><span
+                        class="stars"
+                        role="img"
+                        style="--n: 5"
+                        aria-label="5 de 5 estrelas"
+                        data-label-pt="5 de 5 estrelas"
+                        data-label-en="5 out of 5 stars"
+                      ></span
+                      ><small
+                        data-pt="Ainda sem projeto aqui"
+                        data-en="No project here yet"
+                        >Ainda sem projeto aqui</small
+                      ></span
+                    >
+                  </li>
+                  <li data-level="4" data-uses="algoritmo-fisico">
+                    <img
+                      src="assets/icons/react.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span
+                      ><strong>React</strong
+                      ><span
+                        class="stars"
+                        role="img"
+                        style="--n: 4"
+                        aria-label="4 de 5 estrelas"
+                        data-label-pt="4 de 5 estrelas"
+                        data-label-en="4 out of 5 stars"
+                      ></span
+                      ><small
+                        data-pt="Algoritmo Físico"
+                        data-en="Physical Algorithm"
+                        >Algoritmo Físico</small
+                      ></span
+                    >
+                  </li>
+                  <li
+                    data-level="4"
+                    data-uses="pdfit faltometro wiki-romantica"
+                  >
                     <img
                       src="assets/icons/bootstrap.svg"
                       alt=""
@@ -2250,22 +2467,177 @@
                       height="30"
                       loading="lazy"
                     /><span
-                      ><strong>Bootstrap</strong>
-                      <small
+                      ><strong>Bootstrap</strong
+                      ><span
+                        class="stars"
+                        role="img"
+                        style="--n: 4"
+                        aria-label="4 de 5 estrelas"
+                        data-label-pt="4 de 5 estrelas"
+                        data-label-en="4 out of 5 stars"
+                      ></span
+                      ><small
                         data-pt="PDFit, Faltômetro e Wiki Romântica"
                         data-en="PDFit, Attendance Calculator and Wiki Romântica"
                         >PDFit, Faltômetro e Wiki Romântica</small
                       ></span
                     >
                   </li>
+                  <li data-level="4">
+                    <img
+                      src="assets/icons/jekyll.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span
+                      ><strong>Jekyll</strong
+                      ><span
+                        class="stars"
+                        role="img"
+                        style="--n: 4"
+                        aria-label="4 de 5 estrelas"
+                        data-label-pt="4 de 5 estrelas"
+                        data-label-en="4 out of 5 stars"
+                      ></span
+                      ><small
+                        data-pt="Ainda sem projeto aqui"
+                        data-en="No project here yet"
+                        >Ainda sem projeto aqui</small
+                      ></span
+                    >
+                  </li>
+                  <li data-level="3">
+                    <img
+                      src="assets/icons/tailwindcss.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span
+                      ><strong>Tailwind CSS</strong
+                      ><span
+                        class="stars"
+                        role="img"
+                        style="--n: 3"
+                        aria-label="3 de 5 estrelas"
+                        data-label-pt="3 de 5 estrelas"
+                        data-label-en="3 out of 5 stars"
+                      ></span
+                      ><small
+                        data-pt="Ainda sem projeto aqui"
+                        data-en="No project here yet"
+                        >Ainda sem projeto aqui</small
+                      ></span
+                    >
+                  </li>
+                  <li data-level="3">
+                    <img
+                      src="assets/icons/shadcn-ui.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span
+                      ><strong>shadcn/ui</strong
+                      ><span
+                        class="stars"
+                        role="img"
+                        style="--n: 3"
+                        aria-label="3 de 5 estrelas"
+                        data-label-pt="3 de 5 estrelas"
+                        data-label-en="3 out of 5 stars"
+                      ></span
+                      ><small
+                        data-pt="Ainda sem projeto aqui"
+                        data-en="No project here yet"
+                        >Ainda sem projeto aqui</small
+                      ></span
+                    >
+                  </li>
+                  <li data-level="3">
+                    <img
+                      src="assets/icons/reactnative.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span
+                      ><strong>React Native</strong
+                      ><span
+                        class="stars"
+                        role="img"
+                        style="--n: 3"
+                        aria-label="3 de 5 estrelas"
+                        data-label-pt="3 de 5 estrelas"
+                        data-label-en="3 out of 5 stars"
+                      ></span
+                      ><small
+                        data-pt="Ainda sem projeto aqui"
+                        data-en="No project here yet"
+                        >Ainda sem projeto aqui</small
+                      ></span
+                    >
+                  </li>
                 </ul>
               </div>
               <div>
-                <h3 data-pt="Dados e formatos" data-en="Data and formats">
-                  Dados e formatos
+                <h3 data-pt="Back-end e dados" data-en="Back end and data">
+                  Back-end e dados
                 </h3>
                 <ul>
-                  <li>
+                  <li
+                    data-level="5"
+                    data-uses="algoritmo-fisico minicurso-fastapi"
+                  >
+                    <img
+                      src="assets/icons/fastapi.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span
+                      ><strong>FastAPI</strong
+                      ><span
+                        class="stars"
+                        role="img"
+                        style="--n: 5"
+                        aria-label="5 de 5 estrelas"
+                        data-label-pt="5 de 5 estrelas"
+                        data-label-en="5 out of 5 stars"
+                      ></span
+                      ><small
+                        data-pt="Algoritmo Físico e Minicurso de FastAPI"
+                        data-en="Physical Algorithm and FastAPI Mini-course"
+                        >Algoritmo Físico e Minicurso de FastAPI</small
+                      ></span
+                    >
+                  </li>
+                  <li data-level="4">
+                    <img
+                      src="assets/icons/sqlalchemy.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span
+                      ><strong>SQLAlchemy</strong
+                      ><span
+                        class="stars"
+                        role="img"
+                        style="--n: 4"
+                        aria-label="4 de 5 estrelas"
+                        data-label-pt="4 de 5 estrelas"
+                        data-label-en="4 out of 5 stars"
+                      ></span
+                      ><small
+                        data-pt="Ainda sem projeto aqui"
+                        data-en="No project here yet"
+                        >Ainda sem projeto aqui</small
+                      ></span
+                    >
+                  </li>
+                  <li data-level="4" data-uses="minicurso-pandas">
                     <img
                       src="assets/icons/pandas.svg"
                       alt=""
@@ -2273,59 +2645,19 @@
                       height="30"
                       loading="lazy"
                     /><span
-                      ><strong>Pandas</strong>
-                      <small
+                      ><strong>Pandas</strong
+                      ><span
+                        class="stars"
+                        role="img"
+                        style="--n: 4"
+                        aria-label="4 de 5 estrelas"
+                        data-label-pt="4 de 5 estrelas"
+                        data-label-en="4 out of 5 stars"
+                      ></span
+                      ><small
                         data-pt="Minicurso de Pandas"
                         data-en="Pandas Mini-course"
                         >Minicurso de Pandas</small
-                      ></span
-                    >
-                  </li>
-                  <li>
-                    <img
-                      src="assets/icons/sqlite.svg"
-                      alt=""
-                      width="30"
-                      height="30"
-                      loading="lazy"
-                    /><span
-                      ><strong>SQLite</strong>
-                      <small
-                        data-pt="PPR Courses Downloader"
-                        data-en="PPR Courses Downloader"
-                        >PPR Courses Downloader</small
-                      ></span
-                    >
-                  </li>
-                  <li>
-                    <img
-                      src="assets/icons/json.svg"
-                      alt=""
-                      width="30"
-                      height="30"
-                      loading="lazy"
-                    /><span
-                      ><strong>JSON</strong>
-                      <small
-                        data-pt="PyleTree e Minicurso de FastAPI"
-                        data-en="PyleTree and FastAPI Mini-course"
-                        >PyleTree e Minicurso de FastAPI</small
-                      ></span
-                    >
-                  </li>
-                  <li>
-                    <img
-                      src="assets/icons/markdown.svg"
-                      alt=""
-                      width="30"
-                      height="30"
-                      loading="lazy"
-                    /><span
-                      ><strong>Markdown</strong>
-                      <small
-                        data-pt="PPR Courses Downloader"
-                        data-en="PPR Courses Downloader"
-                        >PPR Courses Downloader</small
                       ></span
                     >
                   </li>
@@ -2339,7 +2671,83 @@
                   Testes e publicação
                 </h3>
                 <ul>
-                  <li>
+                  <li data-level="5">
+                    <img
+                      src="assets/icons/github.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span
+                      ><strong data-pt="Git e GitHub" data-en="Git and GitHub"
+                        >Git e GitHub</strong
+                      ><span
+                        class="stars"
+                        role="img"
+                        style="--n: 5"
+                        aria-label="5 de 5 estrelas"
+                        data-label-pt="5 de 5 estrelas"
+                        data-label-en="5 out of 5 stars"
+                      ></span
+                      ><small
+                        data-pt="Todos os projetos"
+                        data-en="Every project"
+                        >Todos os projetos</small
+                      ></span
+                    >
+                  </li>
+                  <li data-level="5">
+                    <img
+                      src="assets/icons/docker.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span
+                      ><strong>Docker</strong
+                      ><span
+                        class="stars"
+                        role="img"
+                        style="--n: 5"
+                        aria-label="5 de 5 estrelas"
+                        data-label-pt="5 de 5 estrelas"
+                        data-label-en="5 out of 5 stars"
+                      ></span
+                      ><small
+                        data-pt="Ainda sem projeto aqui"
+                        data-en="No project here yet"
+                        >Ainda sem projeto aqui</small
+                      ></span
+                    >
+                  </li>
+                  <li
+                    data-level="3"
+                    data-uses="pyletree pdfit faltometro wiki-romantica portfolio"
+                  >
+                    <img
+                      src="assets/icons/githubactions.svg"
+                      alt=""
+                      width="30"
+                      height="30"
+                      loading="lazy"
+                    /><span
+                      ><strong>GitHub Actions</strong
+                      ><span
+                        class="stars"
+                        role="img"
+                        style="--n: 3"
+                        aria-label="3 de 5 estrelas"
+                        data-label-pt="3 de 5 estrelas"
+                        data-label-en="3 out of 5 stars"
+                      ></span
+                      ><small
+                        data-pt="PyleTree, PDFit e mais 3"
+                        data-en="PyleTree, PDFit and 3 more"
+                        >PyleTree, PDFit e mais 3</small
+                      ></span
+                    >
+                  </li>
+                  <li data-level="2" data-uses="algoritmo-fisico pyletree">
                     <img
                       src="assets/icons/pytest.svg"
                       alt=""
@@ -2351,55 +2759,18 @@
                         data-pt="Testes automatizados"
                         data-en="Automated tests"
                         >Testes automatizados</strong
-                      >
-                      <small
+                      ><span
+                        class="stars"
+                        role="img"
+                        style="--n: 2"
+                        aria-label="2 de 5 estrelas"
+                        data-label-pt="2 de 5 estrelas"
+                        data-label-en="2 out of 5 stars"
+                      ></span
+                      ><small
                         data-pt="Algoritmo Físico e PyleTree"
                         data-en="Physical Algorithm and PyleTree"
                         >Algoritmo Físico e PyleTree</small
-                      ></span
-                    >
-                  </li>
-                  <li>
-                    <img
-                      src="assets/icons/githubactions.svg"
-                      alt=""
-                      width="30"
-                      height="30"
-                      loading="lazy"
-                    /><span
-                      ><strong>GitHub Actions</strong>
-                      <small
-                        data-pt="PyleTree, PDFit e mais 3"
-                        data-en="PyleTree, PDFit and 3 more"
-                        >PyleTree, PDFit e mais 3</small
-                      ></span
-                    >
-                  </li>
-                  <li>
-                    <img
-                      src="assets/icons/git.svg"
-                      alt=""
-                      width="30"
-                      height="30"
-                      loading="lazy"
-                    /><span
-                      ><strong>Git</strong>
-                      <small data-pt="Todos os projetos" data-en="Every project"
-                        >Todos os projetos</small
-                      ></span
-                    >
-                  </li>
-                  <li>
-                    <img
-                      src="assets/icons/github.svg"
-                      alt=""
-                      width="30"
-                      height="30"
-                      loading="lazy"
-                    /><span
-                      ><strong>GitHub</strong>
-                      <small data-pt="Todos os projetos" data-en="Every project"
-                        >Todos os projetos</small
                       ></span
                     >
                   </li>
@@ -2408,115 +2779,28 @@
             </div>
             <div class="more-tech">
               <div>
-                <h3
-                  data-pt="Também conheço, sem projeto aqui"
-                  data-en="Also familiar with, no project here"
-                >
-                  Também conheço, sem projeto aqui
-                </h3>
+                <h3 data-pt="Formatos" data-en="Formats">Formatos</h3>
                 <ul>
                   <li>
                     <img
-                      src="assets/icons/sqlalchemy.svg"
+                      src="assets/icons/json.svg"
                       alt=""
                       width="30"
                       height="30"
                       loading="lazy"
-                    /><span>SQLAlchemy</span>
-                  </li>
-                  <li>
-                    <img
-                      src="assets/icons/postgresql.svg"
-                      alt=""
-                      width="30"
-                      height="30"
-                      loading="lazy"
-                    /><span>PostgreSQL</span>
-                  </li>
-                  <li>
-                    <img
-                      src="assets/icons/mysql.svg"
-                      alt=""
-                      width="30"
-                      height="30"
-                      loading="lazy"
-                    /><span>MySQL</span>
-                  </li>
-                  <li>
-                    <img
-                      src="assets/icons/docker.svg"
-                      alt=""
-                      width="30"
-                      height="30"
-                      loading="lazy"
-                    /><span>Docker</span>
-                  </li>
-                  <li>
-                    <img
-                      src="assets/icons/materialui.svg"
-                      alt=""
-                      width="30"
-                      height="30"
-                      loading="lazy"
-                    /><span>Material UI</span>
-                  </li>
-                  <li>
-                    <img
-                      src="assets/icons/jekyll.svg"
-                      alt=""
-                      width="30"
-                      height="30"
-                      loading="lazy"
-                    /><span>Jekyll</span>
+                    /><span>JSON</span>
                   </li>
                   <li>
                     <span class="no-icon" data-tag="CSV"></span><span>CSV</span>
                   </li>
-                </ul>
-              </div>
-              <div>
-                <h3
-                  data-pt="Já tive contato e sigo aprendendo"
-                  data-en="Tried out and still learning"
-                >
-                  Já tive contato e sigo aprendendo
-                </h3>
-                <ul>
                   <li>
                     <img
-                      src="assets/icons/typescript.svg"
+                      src="assets/icons/markdown.svg"
                       alt=""
                       width="30"
                       height="30"
                       loading="lazy"
-                    /><span>TypeScript</span>
-                  </li>
-                  <li>
-                    <img
-                      src="assets/icons/tailwindcss.svg"
-                      alt=""
-                      width="30"
-                      height="30"
-                      loading="lazy"
-                    /><span>Tailwind CSS</span>
-                  </li>
-                  <li>
-                    <img
-                      src="assets/icons/shadcn-ui.svg"
-                      alt=""
-                      width="30"
-                      height="30"
-                      loading="lazy"
-                    /><span>shadcn/ui</span>
-                  </li>
-                  <li>
-                    <img
-                      src="assets/icons/reactnative.svg"
-                      alt=""
-                      width="30"
-                      height="30"
-                      loading="lazy"
-                    /><span>React Native</span>
+                    /><span>Markdown</span>
                   </li>
                 </ul>
               </div>

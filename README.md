@@ -63,13 +63,14 @@ Os ícones do GitHub Actions e do pytest vêm do [Devicon](https://github.com/de
 1. Em `index.html`, copie um `<article class="entry">` da seção `#projects` e troque os textos. Cada texto aparece em português no conteúdo e em `data-pt`, e em inglês em `data-en`.
 2. Escolha o carimbo: "No ar" para projeto com site, "Código" para os demais.
 3. Guarde em `assets/previews/` a tela do notebook, com 960 × 558, em `.jxl` e `.webp`: o site do projeto ou, se for só código, o README no GitHub.
-4. Rode as verificações abaixo.
+4. Dê ao card um nome curto em `data-project` e acrescente esse nome ao `data-uses` das tecnologias que o projeto usa, na seção `#skills`: é o que liga a tecnologia ao projeto. Atualize também a linha com os nomes dos projetos.
+5. Rode as verificações abaixo.
 
 ## Verificações
 
 ```bash
 npm run check                # formatação
-node scripts/verificar.js    # arquivos citados, âncoras e traduções
+node scripts/verificar.js    # arquivos citados, âncoras, projetos e traduções
 node scripts/fumaca.js       # abre o site no Chrome em cinco larguras
 ```
 
