@@ -85,6 +85,14 @@ for (const width of [320, 390, 768, 1280, 1920]) {
     page.$eval(`#${id} .laptop`, (it) => it.style.getPropertyValue('--open'))
   expect((await lid('pyletree')) === '1.000', 'o notebook da frente não abriu')
   expect((await lid('bisca')) === '0.000', 'um notebook abriu antes da hora')
+  // a mesa inteira dá a volta: antes do primeiro vem o último
+  await page.click('.step.prev')
+  await page.click('.step.prev')
+  await page.waitForTimeout(1500)
+  expect(/^12\/12 /.test(await front()), `a volta parou em ${await front()}`)
+  await page.click('.step.next')
+  await page.click('.step.next')
+  await page.waitForTimeout(1500)
   // cinco setas seguidas andam cinco lugares
   await page.focus('.entries')
   for (let i = 0; i < 5; i += 1) await page.keyboard.press('ArrowRight')

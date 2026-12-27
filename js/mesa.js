@@ -1,5 +1,5 @@
-// Mesa redonda dos projetos, vista da borda. A posição vem sempre da rolagem
-// horizontal nativa; aqui só se calcula onde cada notebook e o tampo aparecem.
+// Mesa redonda dos projetos, vista da borda. Ela gira com a mão e, solta, segue
+// no embalo até parar com um projeto na frente.
 // Sem JavaScript, a mesma marcação é uma lista.
 {
   const table = document.getElementById('table')
@@ -24,17 +24,32 @@
 
   let shown = all
   let now = 0
+  let said = 0 // o último projeto anunciado e posto no endereço
   let size = null
   let press = null
   let moved = false
-  let walking = false
-  let goal = null // para onde a mesa está girando
+  // posição da mesa, em lugares: com a volta inteira, ela não tem começo nem fim
+  let here = 0
+  let speed = 0 // lugares por segundo
+  let goal = 0 // onde ela vai parar
 
   const english = () => document.documentElement.lang === 'en'
   const listed = () => table.classList.contains('listed')
   const nameOf = (entry) => entry.querySelector('h3').textContent.trim()
   const clamp = (value, low, high) => Math.min(high, Math.max(low, value))
-  const current = () => track.scrollLeft / shown[0].offsetWidth
+  // os doze fecham o círculo; filtrados, há um primeiro e um último
+  const round = () => shown.length === 12
+  const seatOf = (place) => {
+    const count = shown.length
+    return round()
+      ? ((place % count) + count) % count
+      : clamp(place, 0, count - 1)
+  }
+  // distância de um projeto até a frente, pelo lado mais curto
+  const awayFrom = (index, place) => {
+    const away = index - place
+    return round() ? away - 12 * Math.round(away / 12) : away
+  }
 
   function measure() {
     const width = track.clientWidth
@@ -53,7 +68,8 @@
       hinge,
       radius,
       rim,
-      lens: Math.max(1000, slide * 2.4)
+      lens: Math.max(1000, slide * 2.4),
+      heights: null
     }
     size.height = spot(0, rim - radius, THICK)[1] + 4
     // o texto de cada projeto começa logo abaixo da borda da mesa
@@ -65,6 +81,7 @@
     canvas.style.height = `${size.height}px`
     pen.setTransform(ratio, 0, 0, ratio, 0, 0)
     table.style.setProperty('--hinge', `${hinge - desk.offsetTop}px`)
+    size.heights = shown.map((entry) => entry.offsetHeight)
     paint()
   }
 
@@ -77,10 +94,17 @@
     return [width / 2 + x * scale, hinge + down * scale]
   }
 
+  // as cores só mudam com o tema: não se consulta a página a cada quadro
+  let colors = {}
+  function color(name) {
+    colors[name] ??= getComputedStyle(document.documentElement)
+      .getPropertyValue(name)
+      .trim()
+    return colors[name]
+  }
+
   function paintTop(turn) {
     const { width, height, radius, rim } = size
-    const style = getComputedStyle(document.documentElement)
-    const color = (name) => style.getPropertyValue(name).trim()
     const ring = (y) => {
       pen.beginPath()
       for (let i = 0; i <= 180; i += 1) {
@@ -162,63 +186,104 @@
       return
     }
     if (!size) return
-    const { slide, radius, lens, hinge } = size
-    const here = current()
-    const close = clamp(Math.round(here), 0, shown.length - 1)
+    const { slide, radius, lens, hinge, heights } = size
+    const close = seatOf(Math.round(here))
     shown.forEach((entry, index) => {
       const desk = entry.querySelector('.desk')
-      const away = index - here
-      const near = Math.min(1, Math.abs(away))
+      const card = entry.querySelector('.card')
+      const away = awayFrom(index, here)
       const angle = away * STEP
       const x = Math.sin(angle) * radius
       const z = (Math.cos(angle) - 1) * radius
       // o mesmo ponto de fuga para todos, no meio da tela; depois o lugar na
       // mesa e o giro em torno do eixo dela, que está inclinado
       desk.style.transform =
-        `translateX(${-away * slide}px) perspective(${lens}px) ` +
+        `perspective(${lens}px) ` +
         `translate3d(${x}px, ${z * Math.sin(PITCH)}px, ${z * Math.cos(PITCH)}px) ` +
         `rotateX(${-PITCH}rad) rotateY(${angle}rad) rotateX(${PITCH}rad)`
       desk.style.visibility = Math.abs(angle) > 1.5 ? 'hidden' : ''
       entry.style.zIndex = 50 - Math.round(Math.abs(away) * 2)
-      entry.querySelector('.card').style.opacity = 1 - near
+      card.style.transform = `translateX(${away * slide}px)`
+      card.style.opacity = clamp(1 - Math.abs(away) * 1.5, 0, 1)
       entry.classList.toggle('side', index !== close)
     })
     paintTop(-here * STEP)
-    track.style.height = `${shown[close].offsetHeight}px`
-    if (inView(track.getBoundingClientRect().top + hinge)) openLid(shown[close])
-    if (goal !== null && Math.abs(here - goal) < 0.02) goal = null
-    if (close !== now) arrive(close)
+    // girando por vários, a página abaixo se ajusta uma vez só, ao destino
+    const front = press ? close : seatOf(goal)
+    track.style.height = `${heights[front]}px`
+    if (
+      !press &&
+      close === front &&
+      inView(track.getBoundingClientRect().top + hinge)
+    ) {
+      openLid(shown[close])
+    }
+    if (close !== now) {
+      now = close
+      label()
+    }
   }
 
-  // outro projeto chegou à frente
-  function arrive(index) {
-    now = index
-    label()
-    if (walking) {
-      window.history.replaceState(null, '', `#${shown[now].id}`)
-      status.textContent = `${nameOf(shown[now])}, ${now + 1} ${english() ? 'of' : 'de'} ${shown.length}`
+  // a mesa parou: anuncia o projeto da frente e o põe no endereço
+  function settle() {
+    if (now === said) return
+    said = now
+    window.history.replaceState(null, '', `#${shown[now].id}`)
+    status.textContent = `${nameOf(shown[now])}, ${now + 1} ${english() ? 'of' : 'de'} ${shown.length}`
+  }
+
+  /* ---------- movimento ---------- */
+
+  // mola sem balanço: sai da velocidade da mão e chega sem tranco
+  let last = null
+  let spinning = 0
+  let pull = 8
+  function spin(time) {
+    spinning = 0
+    if (press) return
+    const t = Math.min(0.05, (time - (last ?? time - 16)) / 1000)
+    last = time
+    const gap = here - goal
+    const push = speed + pull * gap
+    const fade = Math.exp(-pull * t)
+    here = goal + (gap + push * t) * fade
+    speed = (push - pull * (gap + push * t)) * fade
+    if (Math.abs(here - goal) < 0.0008 && Math.abs(speed) < 0.01) return stop()
+    paint()
+    spinning = requestAnimationFrame(spin)
+  }
+  function stop() {
+    here = goal = seatOf(goal)
+    speed = 0
+    last = null
+    paint()
+    settle()
+  }
+  function turnTo(place, instant) {
+    goal = round() ? place : clamp(place, 0, shown.length - 1)
+    if (listed()) return
+    if (instant || reduceMotion.matches) return stop()
+    // volta longa gira um pouco mais devagar
+    pull = 8.5 - Math.min(3, Math.abs(goal - here) * 0.5)
+    if (!spinning) {
+      last = null
+      spinning = requestAnimationFrame(spin)
     }
   }
 
   function label() {
     pick.value = shown[now].id
     seatNumber.textContent = `${now + 1}/${shown.length}`
-    prev.setAttribute('aria-disabled', String(now === 0))
-    next.setAttribute('aria-disabled', String(now === shown.length - 1))
-  }
-
-  function go(index, behavior) {
-    const to = clamp(index, 0, shown.length - 1)
-    walking = true
-    goal = to
-    track.scrollTo({
-      left: to * shown[0].offsetWidth,
-      behavior: behavior || (reduceMotion.matches ? 'instant' : 'smooth')
-    })
+    const ends = !round()
+    prev.setAttribute('aria-disabled', String(ends && now === 0))
+    next.setAttribute('aria-disabled', String(ends && now === shown.length - 1))
   }
 
   // toques seguidos somam a partir do destino, não de onde a mesa está passando
-  const step = (by) => go((goal ?? now) + by)
+  const step = (by) => turnTo(goal + by)
+  // até um projeto, pelo lado mais curto
+  const go = (index, instant) =>
+    turnTo(goal + awayFrom(index, seatOf(goal)), instant)
 
   /* ---------- escolhas: projeto, tecnologia e lista ---------- */
 
@@ -269,11 +334,10 @@
       entry.classList.toggle('off', Boolean(uses) && !uses.includes(entry.id))
     })
     shown = all.filter((entry) => !entry.classList.contains('off'))
-    now = Math.max(0, shown.indexOf(front))
+    now = said = here = goal = Math.max(0, shown.indexOf(front))
+    speed = 0
     fillPick()
     measure()
-    if (!listed()) go(now, 'instant')
-    walking = false
   }
 
   function show(id) {
@@ -284,7 +348,7 @@
     }
     if (listed()) entry.scrollIntoView({ block: 'start' })
     else {
-      go(shown.indexOf(entry), 'instant')
+      go(shown.indexOf(entry), true)
       table.scrollIntoView({ block: 'start' })
     }
     // quem usa teclado ou leitor de tela continua no projeto
@@ -329,13 +393,14 @@
       entry.style.zIndex = ''
       entry.classList.remove('side')
       entry.querySelector('.card').style.opacity = ''
+      entry.querySelector('.card').style.transform = ''
       entry.querySelector('.desk').style.transform = ''
       entry.querySelector('.desk').style.visibility = ''
     })
     track.style.height = ''
     seat()
     measure()
-    if (!on) go(now, 'instant')
+    if (!on) go(now, true)
   })
 
   // a área que rola recebe o foco: as setas do teclado giram a mesa
@@ -372,48 +437,99 @@
   all.forEach((entry) =>
     entry.addEventListener('focusin', () => {
       const index = shown.indexOf(entry)
-      if (!listed() && !press && index !== now) go(index)
+      if (!listed() && !press && index !== seatOf(goal)) go(index)
     })
   )
 
-  /* ---------- arrastar com o mouse ---------- */
+  /* ---------- girar com a mão ---------- */
 
-  // no toque, a rolagem do próprio navegador resolve
+  // com o dedo, a vertical continua sendo a rolagem da página (touch-action)
   track.addEventListener('pointerdown', (event) => {
     moved = false
-    walking = true
-    goal = null
-    if (listed() || event.pointerType !== 'mouse' || event.button) return
-    if (!event.target.closest('.desk')) return
-    press = { x: event.clientX, left: track.scrollLeft, from: now }
+    if (listed() || event.button || !event.isPrimary) return
+    if (event.target.closest('video')) return
+    // com o mouse, o texto continua dando para selecionar
+    const mouse = event.pointerType === 'mouse'
+    if (mouse && !event.target.closest('.desk')) return
+    press = {
+      id: event.pointerId,
+      x: event.clientX,
+      from: here,
+      seat: Math.round(here),
+      trail: [[event.timeStamp, event.clientX]]
+    }
   })
   window.addEventListener('pointermove', (event) => {
-    if (!press) return
+    if (press?.id !== event.pointerId) return
     const by = event.clientX - press.x
-    if (!moved && Math.abs(by) < 6) return
-    moved = true
-    track.classList.add('drag')
-    track.scrollLeft = press.left - by
+    if (!moved) {
+      if (Math.abs(by) < 6) return
+      moved = true
+      press.x = event.clientX // sem pulo ao começar
+      track.classList.add('drag')
+    }
+    press.trail.push([event.timeStamp, event.clientX])
+    here = press.from - (event.clientX - press.x) / size.slide
+    if (!round()) {
+      // no primeiro e no último, a mesa resiste
+      const edge = clamp(here, 0, shown.length - 1)
+      here = edge + (here - edge) * 0.3
+    }
+    repaint()
   })
   const release = (event) => {
-    if (!press) return
-    const { x, from } = press
+    if (press?.id !== event.pointerId) return
+    const { from, seat, trail } = press
     press = null
-    if (!moved) return
-    const by = event.clientX - x
-    const steps = Math.max(1, Math.round(Math.abs(by) / shown[0].offsetWidth))
-    go(Math.abs(by) > 60 ? from - Math.sign(by) * steps : from)
-    setTimeout(() => track.classList.remove('drag'), 500)
+    track.classList.remove('drag')
+    if (!moved) return turnTo(goal)
+    // velocidade da mão no último décimo de segundo
+    const recent = trail.filter(([time]) => event.timeStamp - time < 100)
+    const [time, x] = recent[0] ?? [event.timeStamp, event.clientX]
+    const lapse = Math.max(16, event.timeStamp - time) / 1000
+    const cancelled = event.type === 'pointercancel'
+    speed = cancelled
+      ? 0
+      : clamp((x - event.clientX) / size.slide / lapse, -14, 14)
+    // o embalo escolhe o lugar; um gesto curto já passa para o próximo
+    let place = Math.round(here + speed * 0.13)
+    const way = Math.sign(here - from)
+    const meant =
+      Math.abs(here - from) > 0.12 && Math.sign(speed || way) === way
+    if (!cancelled && meant && place === seat) place += way
+    turnTo(place)
   }
   window.addEventListener('pointerup', release)
   window.addEventListener('pointercancel', release)
+  // dois dedos para o lado no trackpad, ou Shift com a roda do mouse
+  let rest = 0
+  track.addEventListener(
+    'wheel',
+    (event) => {
+      const sideways = Math.abs(event.deltaX) > Math.abs(event.deltaY)
+      if (listed() || press || event.ctrlKey || !sideways) return
+      event.preventDefault()
+      const unit = event.deltaMode ? 30 : 1
+      const by = (event.deltaX * unit) / size.slide
+      cancelAnimationFrame(spinning)
+      spinning = 0
+      speed = 0
+      here += by
+      if (!round()) here = clamp(here, 0, shown.length - 1)
+      goal = Math.round(here)
+      repaint()
+      clearTimeout(rest)
+      rest = setTimeout(() => turnTo(goal), 90)
+    },
+    { passive: false }
+  )
   track.addEventListener('dragstart', (event) => event.preventDefault())
   track.addEventListener(
     'click',
     (event) => {
       const index = shown.indexOf(event.target.closest('.entry'))
       if (moved) event.preventDefault()
-      else if (!listed() && index >= 0 && index !== now) {
+      else if (!listed() && index >= 0 && index !== seatOf(goal)) {
         // notebook ao lado: primeiro vem para a frente
         event.preventDefault()
         go(index)
@@ -433,8 +549,6 @@
       paint()
     })
   }
-  track.addEventListener('scroll', repaint, { passive: true })
-  track.addEventListener('wheel', () => (goal = null), { passive: true })
   window.addEventListener('scroll', repaint, { passive: true })
   reduceMotion.addEventListener('change', repaint)
   new MutationObserver((changes) => {
@@ -443,6 +557,7 @@
       fillPick()
       seat()
     }
+    colors = {}
     repaint()
   }).observe(document.documentElement, {
     attributeFilter: ['lang', 'data-theme']
