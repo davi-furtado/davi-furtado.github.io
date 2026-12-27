@@ -1737,6 +1737,35 @@ button.talk {
   visibility: visible;
 }
 
+.block-tag strong,
+.block-tag small,
+.block-tag button:not([hidden]) {
+  display: block;
+}
+
+.block-tag small[hidden] {
+  display: none;
+}
+
+.block-tag small {
+  margin-top: 4px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.block-tag button {
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
 .blocks-note {
   margin: 10px 0 0;
   font-size: 0.95rem;

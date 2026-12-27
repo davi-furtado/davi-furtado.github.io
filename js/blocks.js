@@ -299,18 +299,26 @@ async function start() {
   /* ---------- etiqueta com o nome ---------- */
 
   const tag = box.querySelector('.block-tag')
-  const [tagName, tagStars] = tag.children
+  const [tagName, tagStars, tagNote, tagButton] = tag.children
   const spot = new THREE.Vector3()
   let tagged = null
+  // depois de um toque, a etiqueta fica aberta, com o botão dos projetos
+  let pinned = false
   let timer = 0
 
-  function name(block, wait = 0) {
+  function name(block, wait = 0, pin = false) {
     clearTimeout(timer)
+    timer = 0
     tagged = block
+    pinned = pin
     tag.classList.toggle('on', Boolean(block))
     if (block) {
       tagName.textContent = block.item.querySelector('strong').textContent
       tagStars.style.setProperty('--n', block.level)
+      const { uses } = block.item.dataset
+      tagButton.hidden = !pin || !uses
+      tagNote.hidden = !pin || Boolean(uses)
+      tagNote.textContent = block.item.querySelector('small').textContent
       if (wait) timer = setTimeout(() => name(null), wait)
     }
     request()
@@ -364,7 +372,7 @@ async function start() {
   }
 
   stage.addEventListener('pointerdown', (event) => {
-    if (event.button || press) return
+    if (event.button || press || tag.contains(event.target)) return
     const block = under(event)
     if (!block) return
     press = { block, id: event.pointerId, x: event.clientX, y: event.clientY }
@@ -372,7 +380,7 @@ async function start() {
   })
   stage.addEventListener('pointermove', (event) => {
     if (!press) {
-      if (event.pointerType !== 'mouse') return
+      if (event.pointerType !== 'mouse' || pinned) return
       const block = under(event)
       stage.style.cursor = block ? 'grab' : ''
       if (block !== tagged) name(block)
@@ -416,14 +424,24 @@ async function start() {
       name(block, 1600)
     } else if (event.type === 'pointerup') {
       hop(block)
-      name(block, 2600)
+      name(block, 0, true)
     }
     request()
   }
   stage.addEventListener('pointerup', letGo)
   stage.addEventListener('pointercancel', letGo)
   stage.addEventListener('pointerleave', () => {
-    if (!press && tagged && !timer) name(null)
+    if (!press && !pinned && tagged && !timer) name(null)
+  })
+  // tocar fora da etiqueta fecha
+  document.addEventListener('pointerdown', (event) => {
+    if (pinned && !tag.contains(event.target)) name(null)
+  })
+  // o mesmo caminho da lista: filtra os projetos e leva até eles
+  tagButton.addEventListener('click', () => {
+    const { item } = tagged
+    name(null)
+    item.querySelector('button').click()
   })
 
   // a legenda também vale aqui: a nota escolhida pula e as outras se apagam
