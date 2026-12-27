@@ -241,8 +241,8 @@
 
     <div class="sheet" id="sheet">
       <svg class="ink" id="ink" aria-hidden="true" focusable="false">
-        <path class="ink-path" d="" />
-        <circle class="ink-tip" r="0" cx="0" cy="0" />
+        <path class="ink-path" id="inkPath" d="" />
+        <circle class="ink-tip" id="inkTip" r="0" cx="0" cy="0" />
       </svg>
 
       <main id="main" tabindex="-1">
@@ -2136,6 +2136,12 @@
                 >Nosso robô em 3D andando pela folha: use as setas do teclado
                 para girar</span
               >
+              <svg class="floor-ink" aria-hidden="true" focusable="false">
+                <g>
+                  <use href="#inkPath" />
+                  <use href="#inkTip" />
+                </g>
+              </svg>
               <canvas aria-hidden="true"></canvas>
             </div>
           </figure>
