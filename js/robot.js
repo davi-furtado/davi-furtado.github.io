@@ -89,6 +89,8 @@ async function start() {
   const camera = new THREE.PerspectiveCamera(26, 1, 1, 700)
   // de frente para a folha, com altura regulável: só o robô gira para os lados
   const HOME = 0.52
+  // altura do meio do robô
+  const HEIGHT = 5
   const view = { pitch: HOME }
   // onde o meio do corpo pode andar: todo o chão que aparece na tela, menos o
   // tamanho do robô. `a` e `b` são as metades da largura e do fundo, `z`, o meio
@@ -97,9 +99,11 @@ async function start() {
   const area = { a: 10, b: 9, z: 0, slope: 0, skew: 0, x: 0 }
   // o meio dessa área, a cada distância do fundo
   const midway = (z) => area.x + area.skew * z
-  // distância de descanso da câmera e onde fica a dobra do fundo
+  // distância de descanso da câmera e onde ficam os vincos do fundo e da frente:
+  // o chão tem sempre o mesmo tamanho, de qualquer altura que se olhe
   let rest = 90
   let back = 30
+  let edge = 40
 
   // `slope` é a queda do vinco na tela, em pixels por pixel: é o que se vê ao
   // olhar a folha de lado, com o canto mais perto embaixo. `focal` são os pixels
@@ -126,6 +130,9 @@ async function start() {
     return -up * z
   }
 
+  // vista mais de cima, a câmera se afasta para o chão caber até a frente
+  const distanceAt = (pitch) => Math.max(rest, edge / reach(pitch, -1))
+
   // escolhe a distância e a área do robô para o tamanho do quadro
   function frameFloor(width, height) {
     // no zero, a folha é vista de frente
@@ -134,10 +141,9 @@ async function start() {
     const focal = height / 2 / Math.tan(LENS)
     const across = width / 2 / focal
     Object.assign(paper, { width, height, focal, across, slope: drop / width })
-    const turn = aside(HOME)
     slider.setAttribute(
       'aria-valuetext',
-      `${Math.round((turn * 180) / Math.PI)}°`
+      `${Math.round((aside(HOME) * 180) / Math.PI)}°`
     )
     camera.aspect = width / height
     camera.fov = (LENS * 360) / Math.PI
@@ -152,15 +158,23 @@ async function start() {
     back = rest * (Math.sin(HOME) / Math.tan(down) - along)
     back = Math.min(back, rest * reach(HOME, 1))
     const far = back - GIRTH - 1
-    const near = rest * reach(HOME, -1) - GIRTH - 1
+    edge = rest * reach(HOME, -1)
+    const near = edge - GIRTH - 1
     area.b = (far + near) / 2
     area.z = (near - far) / 2
+    // para os lados, o robô vai até onde a vista de agora mostra. De cima, o
+    // alto dele fica mais perto da câmera e parece mais aberto
+    const { pitch } = view
+    const turn = aside(pitch)
+    const slant = Math.cos(pitch)
+    const rise = Math.max(0, Math.sin(pitch) - Math.sin(HOME))
+    const away = distanceAt(pitch) - 2 * HEIGHT * rise
     // os lados do quadro, riscados no chão: x = start + tilt * z
     const [left, right] = [-1, 1].map((side) => {
-      const size = Math.cos(turn) + side * across * along * Math.sin(turn)
+      const size = Math.cos(turn) + side * across * slant * Math.sin(turn)
       return {
-        start: (side * (across * rest - GIRTH - 1)) / size,
-        tilt: (Math.sin(turn) - side * across * along * Math.cos(turn)) / size
+        start: (side * (across * away - GIRTH - 1)) / size,
+        tilt: (Math.sin(turn) - side * across * slant * Math.cos(turn)) / size
       }
     })
     area.x = (left.start + right.start) / 2
@@ -171,9 +185,7 @@ async function start() {
 
   function placeCamera() {
     const { pitch } = view
-    // vista mais de cima, a câmera se afasta para a frente do chão caber
-    const front = area.z + area.b + GIRTH + 1
-    const distance = Math.max(rest, front / reach(pitch, -1))
+    const distance = distanceAt(pitch)
     const turn = aside(pitch)
     const along = distance * Math.cos(pitch)
     camera.position.set(
@@ -182,14 +194,13 @@ async function start() {
       along * Math.cos(turn)
     )
     camera.lookAt(0, 0, 0)
-    // o chão vai do canto de baixo mais perto até o vinco do fundo; muito de
-    // cima, esse vinco para no alto do quadro
+    // muito de cima, o vinco do fundo para no alto do quadro
     floor.fit({
       ...paper,
       pitch,
       turn,
       distance,
-      edge: distance * reach(pitch, -1),
+      edge,
       back: Math.min(back, distance * reach(pitch, 1))
     })
     camera.updateMatrixWorld()
@@ -200,7 +211,6 @@ async function start() {
   // bordas. A dele fica no mesmo lugar, mas aponta para ele: a imagem
   // sai sem distorção e é só levada para o ponto certo do quadro.
   const lens = new THREE.PerspectiveCamera(26, 1, 1, 700)
-  const HEIGHT = 5
   function placeLens() {
     const { x, z } = spot()
     const center = new THREE.Vector3(x, HEIGHT, z)
@@ -553,6 +563,7 @@ async function start() {
     pose.z = z - middle * Math.sin(pose.angle)
     rollWheels(0, turn)
     view.pitch = Math.min(HIGHEST, Math.max(LOWEST, view.pitch + pitch))
+    layout()
     request()
   }
 
