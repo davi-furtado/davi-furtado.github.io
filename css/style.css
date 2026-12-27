@@ -904,6 +904,10 @@ main a,
     grid-row: 3 / span 2;
   }
 
+  .entry.full .made {
+    grid-row: 5;
+  }
+
   .entry.full .notes {
     margin-top: 4px;
   }
@@ -953,6 +957,20 @@ main a,
 .entry p {
   margin: 0 0 18px;
   max-width: 62ch;
+}
+
+/* colunas estreitas: o título ao lado do carimbo cabe em duas linhas */
+@media screen and (min-width: 38.8125em) and (max-width: 45em) {
+  .entry.wide h3 {
+    font-size: 1.65rem;
+  }
+}
+
+/* quem fez e quando */
+.entry .made {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 .entry .stamp {
