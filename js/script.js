@@ -52,7 +52,6 @@ function setLanguage(value) {
   }
   const summary = document.querySelector('meta[name="description"]')
   summary.content = summary.dataset[value === 'pt' ? 'contentPt' : 'contentEn']
-  nameFilter()
   // o texto muda de tamanho entre idiomas: refaz a linha de tinta
   requestAnimationFrame(buildInk)
 }
@@ -221,100 +220,17 @@ const stampObserver = new IntersectionObserver(
   { rootMargin: '0px 0px -12% 0px', threshold: 0.15 }
 )
 document
-  .querySelectorAll('.entry, .print, .sec-title, .contact h2, .tech')
+  .querySelectorAll('.entry, .print, .sec-title, .contact h2, .tech > div')
   .forEach((element) => stampObserver.observe(element))
 
 // o nome do botão inclui o projeto: "Ver código, PDFit"
-document
-  .querySelectorAll('.entry:not(.soon), .print')
-  .forEach((entry, index) => {
-    const title = entry.querySelector('h3')
-    title.id = `project-${index}`
-    entry.querySelectorAll('.links a').forEach((link, order) => {
-      link.id = `${title.id}-link-${order}`
-      link.setAttribute('aria-labelledby', `${link.id} ${title.id}`)
-    })
+document.querySelectorAll('.entry, .print').forEach((entry, index) => {
+  const title = entry.querySelector('h3')
+  title.id = `project-${index}`
+  entry.querySelectorAll('.links a').forEach((link, order) => {
+    link.id = `${title.id}-link-${order}`
+    link.setAttribute('aria-labelledby', `${link.id} ${title.id}`)
   })
-
-/* ---------- estrelas ---------- */
-
-// sem JavaScript as notas e as tecnologias são texto; aqui viram botões
-function intoButton(item) {
-  const button = document.createElement('button')
-  button.type = 'button'
-  button.append(...item.childNodes)
-  item.append(button)
-  return button
-}
-
-const skills = [...document.querySelectorAll('.tech li')]
-const scaleStatus = document.getElementById('scaleStatus')
-const levels = [...document.querySelectorAll('.scale li')].map((item) => {
-  const button = intoButton(item)
-  button.setAttribute('aria-pressed', 'false')
-  button.addEventListener('click', () => {
-    const on = button.getAttribute('aria-pressed') === 'true'
-    showLevel(on ? null : item.dataset.level)
-  })
-  return { button, level: item.dataset.level }
-})
-
-// tocar de novo na mesma nota volta a mostrar tudo
-function showLevel(level) {
-  // os blocos em 3D acompanham a escolha (js/blocks.js)
-  document.dispatchEvent(new CustomEvent('skill-level', { detail: level }))
-  levels.forEach(({ button, level: own }) => {
-    button.setAttribute('aria-pressed', String(own === level))
-  })
-  skills.forEach((item) => {
-    item.classList.toggle('off', Boolean(level) && item.dataset.level !== level)
-  })
-  document.querySelectorAll('.tech > div').forEach((group) => {
-    group.classList.toggle('off', !group.querySelector('li:not(.off)'))
-  })
-  const shown = skills.filter((item) => !item.matches('.off')).length
-  const english = document.documentElement.lang === 'en'
-  scaleStatus.textContent = english
-    ? `Technologies shown: ${shown}`
-    : `Tecnologias à mostra: ${shown}`
-  buildInk()
-}
-
-const projects = [...document.querySelectorAll('.entry[data-project]')]
-const projectFilter = document.getElementById('projectFilter')
-let chosenSkill = null
-
-function nameFilter() {
-  if (!chosenSkill) return
-  const name = chosenSkill.querySelector('strong').textContent
-  projectFilter.querySelector('strong').textContent = name
-}
-
-function showProjects(skill) {
-  chosenSkill = skill
-  const uses = skill?.dataset.uses.split(' ')
-  projects.forEach((project) => {
-    const { project: name } = project.dataset
-    project.classList.toggle('off', Boolean(uses) && !uses.includes(name))
-  })
-  document.querySelector('.entry.soon').classList.toggle('off', Boolean(uses))
-  projectFilter.hidden = !uses
-  nameFilter()
-  buildInk()
-}
-
-skills
-  .filter((item) => item.dataset.uses)
-  .forEach((item) => {
-    intoButton(item).addEventListener('click', () => {
-      showProjects(item)
-      projectFilter.focus({ preventScroll: true })
-      document.getElementById('projects').scrollIntoView()
-    })
-  })
-projectFilter.querySelector('button').addEventListener('click', () => {
-  showProjects(null)
-  document.querySelector('.entry .links a').focus({ preventScroll: true })
 })
 
 /* ---------- salvar em PDF ---------- */
@@ -437,7 +353,6 @@ function inkAt(targetY) {
 function updateInk() {
   ticking = false
   // primeiro todas as medidas, depois todas as mudanças
-  const bottoms = laptops.map((laptop) => laptop.getBoundingClientRect().bottom)
   const sheetTop = sheet.getBoundingClientRect().top + window.scrollY
   // perto do fim da página a caneta desce até o rodapé, para a linha fechar no contato
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight
@@ -451,7 +366,6 @@ function updateInk() {
     sheetTop
   const section = sectionInView(remaining)
 
-  openLaptops(bottoms)
   markTab(section)
   if (!pathLength) return
   const tip = inkAt(headY)
@@ -469,21 +383,6 @@ function updateInk() {
   })
 }
 
-/* ---------- notebooks ---------- */
-
-// a tampa acompanha a rolagem: começa a abrir quando o notebook entra na tela
-const laptops = [...document.querySelectorAll('.laptop')]
-
-function openLaptops(bottoms) {
-  const height = window.innerHeight
-  laptops.forEach((laptop, index) => {
-    // a base não gira, então serve de referência
-    const way = (height * 1.02 - bottoms[index]) / (height * 0.3)
-    const open = reduceMotion.matches ? 1 : Math.min(1, Math.max(0, way))
-    laptop.style.setProperty('--open', open.toFixed(3))
-  })
-}
-
 function requestUpdate() {
   if (ticking) return
   ticking = true
@@ -497,6 +396,12 @@ if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(buildInk)
 }
 window.addEventListener('load', buildInk)
+// a página muda de altura quando a mesa troca de projeto ou um texto se abre
+let settling = 0
+new ResizeObserver(() => {
+  clearTimeout(settling)
+  settling = setTimeout(buildInk, 120)
+}).observe(sheet)
 
 let savedLanguage = 'pt'
 try {

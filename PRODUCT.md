@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static HTML, CSS and JavaScript (three.js for the 3D robot and the 3D technology blocks) published on GitHub Pages through a GitHub Actions workflow (`npm run prepare-assets` bundles the used parts of three.js into `src/`). The site opens in Portuguese; `?lang=en` opens it in English (use this link for readers abroad). Bootstrap was removed on 2026-12-26: the user was indifferent to it and the page used none of its components.
+Static HTML, CSS and JavaScript (three.js for the 3D robot; the project table is CSS 3D plus a 2D canvas) published on GitHub Pages through a GitHub Actions workflow (`npm run prepare-assets` bundles the used parts of three.js into `src/`). The site opens in Portuguese; `?lang=en` opens it in English (use this link for readers abroad). Bootstrap was removed on 2026-12-26: the user was indifferent to it and the page used none of its components.
 
 ## Users
 
@@ -58,6 +58,10 @@ A student portfolio that proves skill through real, running projects (each with 
 - Mentobótica (stated by the user, 2026-12-26): he was a student in this IFF Bom Jesus project, which combines LEGO robotics, physics and programming and runs the robot sumo championships; the SBC-EB article was co-authored with its scholarship holders, Computer Engineering students. IFF news story: https://portal1.iff.edu.br/nossos-campi/bom-jesus-do-itabapoana/noticias/mentobotica-encerra-atividades-de-2026-com-campeonato-de-robos
 - Mini-courses taught with Gabriel de Almeida Dias at IFF Bom Jesus: Pandas (XIII Mostra do Conhecimento, 2025; photo `assets/pandas-2025.jpg`) and FastAPI (XIV Mostra do Conhecimento, 2026).
 - Robot sumo (IV Campeonato de Sumô de Robôs, XIII Mostra do Conhecimento, 2025), team MOTORHEAD, LEGO MINDSTORMS robot (stated by the user; photos `assets/robot-2025.jpg` of the robot and `assets/motorhead-2025.jpg` of Davi holding it). The 3D robot (`js/robot.js`) closes the achievements section on a floor made of the page's own grid (the user's idea, replacing the round arena), with no button and no disclaimer about its accuracy (the user's choice); it was estimated from photos; the foot of the front ramp is symmetric at the user's request, unlike the real robot; the hub is LDraw 67718 (set 51515), display off; only their robot is modelled, not the opponent (the user's choice): winning team in the controlled category, runner-up in the autonomous one. First place in admissions (2025). Source: https://portal1.iff.edu.br/nossos-campi/bom-jesus-do-itabapoana/noticias/estudante-que-conheceu-o-iff-durante-a-mostra-do-conhecimento-ingressa-na-instituicao-e-ministra-minicurso-pela-primeira-vez
+- Algoritmo Físico, stated by the user (2026-12-27): the hardest part was reading the blocks; he proposed ArUco markers, which removed the need for AI. Carlos Eduardo de Oliveira Barbosa designed the blocks and the problems; Gabriel de Almeida Dias helped with the problems, presentations and tests.
+- AI use, stated by the user (2026-12-27): design of Faltômetro, Algoritmo Físico and this portfolio, the interface of YouTube Downloader, and refactoring of PDFit and PyleTree.
+- Getting better at React, FastAPI, automated tests and GitHub Actions (stated by the user, 2026-12-27).
+- Certificates in `assets/certificados/`, provided by the user for the site. The IHC 2026 one is in the name of the advisor, who presented the work there. Never add a document that shows ID numbers or an address.
 - No testimonials, clients, employment history or metrics exist; do not fabricate them.
 
 ## Product Principles
