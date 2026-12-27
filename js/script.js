@@ -50,6 +50,7 @@ function setLanguage(value) {
   } catch {
     /* armazenamento indisponível */
   }
+  nameFilter()
   // o texto muda de tamanho entre idiomas: refaz a linha de tinta
   requestAnimationFrame(buildInk)
 }
@@ -213,7 +214,7 @@ const stampObserver = new IntersectionObserver(
   { rootMargin: '0px 0px -12% 0px', threshold: 0.15 }
 )
 document
-  .querySelectorAll('.entry, .print, .sec-title, .contact h2')
+  .querySelectorAll('.entry, .print, .sec-title, .contact h2, .tech')
   .forEach((element) => stampObserver.observe(element))
 
 // o nome do botão inclui o projeto: "Ver código, PDFit"
@@ -227,6 +228,85 @@ document
       link.setAttribute('aria-labelledby', `${link.id} ${title.id}`)
     })
   })
+
+/* ---------- estrelas ---------- */
+
+// sem JavaScript as notas e as tecnologias são texto; aqui viram botões
+function intoButton(item) {
+  const button = document.createElement('button')
+  button.type = 'button'
+  button.append(...item.childNodes)
+  item.append(button)
+  return button
+}
+
+const skills = [...document.querySelectorAll('.tech li')]
+const scaleStatus = document.getElementById('scaleStatus')
+const levels = [...document.querySelectorAll('.scale li')].map((item) => {
+  const button = intoButton(item)
+  button.setAttribute('aria-pressed', 'false')
+  button.addEventListener('click', () => {
+    const on = button.getAttribute('aria-pressed') === 'true'
+    showLevel(on ? null : item.dataset.level)
+  })
+  return { button, level: item.dataset.level }
+})
+
+// tocar de novo na mesma nota volta a mostrar tudo
+function showLevel(level) {
+  levels.forEach(({ button, level: own }) => {
+    button.setAttribute('aria-pressed', String(own === level))
+  })
+  skills.forEach((item) => {
+    item.classList.toggle('off', Boolean(level) && item.dataset.level !== level)
+  })
+  document.querySelectorAll('.tech > div').forEach((group) => {
+    group.classList.toggle('off', !group.querySelector('li:not(.off)'))
+  })
+  const shown = skills.filter((item) => !item.matches('.off')).length
+  const english = document.documentElement.lang === 'en'
+  scaleStatus.textContent = english
+    ? `Technologies shown: ${shown}`
+    : `Tecnologias à mostra: ${shown}`
+  buildInk()
+}
+
+const projects = [...document.querySelectorAll('.entry[data-project]')]
+const projectFilter = document.getElementById('projectFilter')
+let chosenSkill = null
+
+function nameFilter() {
+  if (!chosenSkill) return
+  const name = chosenSkill.querySelector('strong').textContent
+  projectFilter.querySelector('strong').textContent = name
+}
+
+function showProjects(skill) {
+  chosenSkill = skill
+  const uses = skill?.dataset.uses.split(' ')
+  projects.forEach((project) => {
+    const { project: name } = project.dataset
+    project.classList.toggle('off', Boolean(uses) && !uses.includes(name))
+  })
+  document.querySelector('.entry.soon').classList.toggle('off', Boolean(uses))
+  projectFilter.hidden = !uses
+  nameFilter()
+  buildInk()
+}
+
+skills
+  .filter((item) => item.dataset.uses)
+  .forEach((item) => {
+    intoButton(item).addEventListener('click', () => {
+      showProjects(item)
+      projectFilter.focus({ preventScroll: true })
+      document.getElementById('projects').scrollIntoView()
+    })
+  })
+projectFilter.querySelector('button').addEventListener('click', () => {
+  showProjects(null)
+  document.querySelector('.entry .links a').focus({ preventScroll: true })
+})
 
 /* ---------- linha de tinta ---------- */
 

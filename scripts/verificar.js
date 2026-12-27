@@ -47,6 +47,13 @@ targets
   .filter((id) => !ids.includes(id))
   .forEach((id) => problems.push(`referência a um id que não existe: ${id}`))
 
+// toda tecnologia aponta para projetos que existem
+const projects = attribute('data-project')
+attribute('data-uses')
+  .flatMap((list) => list.split(' '))
+  .filter((name) => !projects.includes(name))
+  .forEach((name) => problems.push(`projeto que não existe: ${name}`))
+
 // todo texto tem os dois idiomas, e a cópia em português é igual ao conteúdo
 for (const [, attributes, content] of html.matchAll(
   /<\w+((?:\s+[\w-]+(?:="[^"]*")?)*)\s*\/?>([^<]*)/g

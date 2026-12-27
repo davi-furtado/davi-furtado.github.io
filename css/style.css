@@ -1584,6 +1584,130 @@ main a,
   margin-bottom: 0;
 }
 
+/* legenda das estrelas; com JavaScript cada nota vira um botão que filtra */
+.scale {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.scale li,
+.scale button {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.scale button {
+  width: 100%;
+  flex: 1;
+  padding: 12px 14px;
+  font-family: inherit;
+  color: var(--text);
+  text-align: left;
+  background: var(--paper);
+  border: 2px solid var(--rule-major);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.scale button:hover {
+  border-color: var(--ink);
+}
+
+.scale button[aria-pressed='true'] {
+  background: var(--print);
+  border-color: var(--red);
+}
+
+.scale-hint {
+  margin: 0 0 36px;
+  color: var(--muted);
+}
+
+/* estrelas de caneta vermelha: contorno para as cinco, tinta até a nota */
+.stars {
+  --size: 17px;
+  position: relative;
+  display: block;
+  flex: none;
+  width: calc(var(--size) * 5);
+  height: var(--size);
+  margin-block: 2px 3px;
+}
+
+.stars::before,
+.stars::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  -webkit-mask: var(--shape) 0 0 / var(--size) var(--size) repeat-x;
+  mask: var(--shape) 0 0 / var(--size) var(--size) repeat-x;
+}
+
+.stars::before {
+  --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round' d='M10.2 1.9 12.5 7.4l5.8.6-4.4 3.9 1.4 5.9-5.2-3.2-5 3 1.2-5.8L1.8 7.9l6-.5Z'/%3E%3C/svg%3E");
+}
+
+.stars::after {
+  --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath  d='M10.2 1.9 12.5 7.4l5.8.6-4.4 3.9 1.4 5.9-5.2-3.2-5 3 1.2-5.8L1.8 7.9l6-.5Z'/%3E%3C/svg%3E");
+  right: auto;
+  width: calc(var(--size) * var(--n));
+}
+
+/* as notas são riscadas quando a lista aparece */
+.js .tech .stars::after {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.9s var(--ease) 0.25s;
+}
+
+.js .tech.in .stars::after {
+  clip-path: inset(0);
+}
+
+/* aviso no alto dos projetos quando há filtro */
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: -20px 0 32px;
+}
+
+.filter[hidden] {
+  display: none;
+}
+
+.filter button {
+  margin-left: 10px;
+  padding: 9px 16px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--on-ink);
+  background: var(--ink);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.filter a {
+  padding-block: 9px;
+  font-weight: 700;
+}
+
+/* na impressão os filtros não valem */
+@media screen {
+  .off {
+    display: none !important;
+  }
+}
+
 .tech {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1623,6 +1747,29 @@ main a,
   border-bottom: 1px solid var(--rule-major);
 }
 
+.tech button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  margin: -8px;
+  padding: 8px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.tech button:hover small,
+.tech button:focus-visible small {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .tech strong,
 .tech small {
   display: block;
@@ -1642,7 +1789,7 @@ main a,
 
 .more-tech {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 32px 36px;
   margin-top: 44px;
 }
@@ -1686,7 +1833,7 @@ main a,
   overflow-wrap: anywhere;
 }
 
-.more-tech .no-icon {
+#skills .no-icon {
   flex: none;
   display: grid;
   place-items: center;
@@ -1699,7 +1846,7 @@ main a,
   color: var(--muted);
 }
 
-.more-tech .no-icon::after {
+#skills .no-icon::after {
   content: attr(data-tag);
 }
 
@@ -1775,6 +1922,16 @@ main a,
   }
   .more-tech {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .scale {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .scale li,
+  .scale button {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
   }
   .awards {
     grid-template-columns: 1fr;
@@ -2073,7 +2230,7 @@ main a,
 }
 
 /* sem JavaScript os botões não fariam nada, e a lista de seções fica aberta */
-html:not(.js) :is(.menu-btn, .theme-btn, .lang) {
+html:not(.js) :is(.menu-btn, .theme-btn, .lang, .scale-hint) {
   display: none;
 }
 
@@ -2095,6 +2252,7 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang) {
 /* alto contraste do sistema: logos claros mantêm o ladrilho escuro, e a aba e
    o idioma ativos continuam marcados */
 @media (forced-colors: active) {
+  .stars,
   .notes .logo img,
   .tech li img,
   .more-tech img,
@@ -2383,6 +2541,24 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang) {
     display: inline;
   }
 
+  .scale,
+  .scale-hint,
+  .filter {
+    display: none;
+  }
+
+  .stars {
+    --size: 9px;
+    display: inline-block;
+    margin: 0 4px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .js .tech .stars::after {
+    clip-path: none;
+  }
+
   .tech small::before {
     content: '(';
   }
@@ -2392,7 +2568,7 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang) {
   }
 
   .more-tech {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
     margin-block: 6px 10px;
   }
