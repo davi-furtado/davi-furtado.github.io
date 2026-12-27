@@ -357,6 +357,7 @@
   }
   track.addEventListener('keydown', (event) => {
     if (listed() || event.ctrlKey || event.altKey || event.metaKey) return
+    if (event.target.closest('video')) return // no vídeo, as setas são dele
     const move = {
       ArrowRight: () => step(1),
       ArrowLeft: () => step(-1),
