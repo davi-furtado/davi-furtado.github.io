@@ -269,62 +269,78 @@
                 >
                   Olá, eu sou o Davi!
                 </p>
-                <p
-                  class="status"
-                  data-pt="Estudante de Informática"
-                  data-en="Information Technology student"
-                >
-                  Estudante de Informática
+                <p class="status">
+                  <span
+                    data-pt="Técnico em Informática, 3º e último ano (2025–2027)"
+                    data-en="Technical high school student in IT, 3rd and final year (2025–2027)"
+                    >Técnico em Informática, 3º e último ano (2025–2027)</span
+                  >
+                  <span
+                    data-pt="Instituto Federal Fluminense, Bom Jesus do Itabapoana (RJ)"
+                    data-en="Instituto Federal Fluminense, Rio de Janeiro state, Brazil"
+                    >Instituto Federal Fluminense, Bom Jesus do Itabapoana
+                    (RJ)</span
+                  >
                 </p>
                 <p
                   class="lead"
-                  data-pt="Sou full stack e programo principalmente em Python e JavaScript. Aqui você vê o que venho construindo."
-                  data-en="I work full stack, mostly with Python and JavaScript. Here is what I have been building."
+                  data-pt="Meu foco é full stack, com Python e JavaScript. Já publiquei uma biblioteca no PyPI, dei dois minicursos e sou coautor de dois artigos. Meu inglês é nível B2."
+                  data-en="I build full-stack projects, mostly in Python and JavaScript. I have published a library on PyPI, taught two mini-courses, and co-authored two articles. My English is at B2 level."
                 >
-                  Sou full stack e programo principalmente em Python e
-                  JavaScript. Aqui você vê o que venho construindo.
+                  Meu foco é full stack, com Python e JavaScript. Já publiquei
+                  uma biblioteca no PyPI, dei dois minicursos e sou coautor de
+                  dois artigos. Meu inglês é nível B2.
                 </p>
-                <a class="circled" href="#projects">
-                  <svg
-                    class="ring"
-                    viewBox="0 0 300 70"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                    focusable="false"
+                <div class="hero-actions">
+                  <a class="circled" href="#projects">
+                    <svg
+                      class="ring"
+                      viewBox="0 0 300 70"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        vector-effect="non-scaling-stroke"
+                        d="M26 20 C 60 4, 200 2, 278 16 C 300 24, 296 52, 250 60 C 190 70, 70 68, 28 54 C 4 44, 10 22, 70 12"
+                      />
+                    </svg>
+                    <svg
+                      class="ring ring-again"
+                      viewBox="0 0 300 70"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        vector-effect="non-scaling-stroke"
+                        d="M44 9 C 120 0, 264 3, 288 24 C 304 46, 236 67, 158 68 C 70 70, 0 60, 7 35 C 12 17, 66 6, 136 5"
+                      />
+                    </svg>
+                    <span
+                      data-pt="Conheça meus projetos"
+                      data-en="Explore my projects"
+                      >Conheça meus projetos</span
+                    >
+                    <svg
+                      class="arrow"
+                      viewBox="0 0 18 24"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M9 3 C 8 9, 10 14, 9 20 M3 14 C 5 16, 7 18, 9 21 C 11 18, 13 16, 15 13"
+                      />
+                    </svg>
+                  </a>
+                  <a
+                    class="talk"
+                    href="#contact"
+                    data-pt="Falar comigo"
+                    data-en="Get in touch"
+                    >Falar comigo</a
                   >
-                    <path
-                      vector-effect="non-scaling-stroke"
-                      d="M26 20 C 60 4, 200 2, 278 16 C 300 24, 296 52, 250 60 C 190 70, 70 68, 28 54 C 4 44, 10 22, 70 12"
-                    />
-                  </svg>
-                  <svg
-                    class="ring ring-again"
-                    viewBox="0 0 300 70"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <path
-                      vector-effect="non-scaling-stroke"
-                      d="M44 9 C 120 0, 264 3, 288 24 C 304 46, 236 67, 158 68 C 70 70, 0 60, 7 35 C 12 17, 66 6, 136 5"
-                    />
-                  </svg>
-                  <span
-                    data-pt="Conheça meus projetos"
-                    data-en="Explore my projects"
-                    >Conheça meus projetos</span
-                  >
-                  <svg
-                    class="arrow"
-                    viewBox="0 0 18 24"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <path
-                      d="M9 3 C 8 9, 10 14, 9 20 M3 14 C 5 16, 7 18, 9 21 C 11 18, 13 16, 15 13"
-                    />
-                  </svg>
-                </a>
+                </div>
               </div>
               <figure class="portrait">
                 <picture
@@ -1562,15 +1578,16 @@
                 Digital por meio de Visão Computacional
               </h3>
               <p
-                data-pt="Arquitetura educacional que liga blocos físicos à programação digital: um aplicativo de visão computacional reconhece os blocos e gera o pseudocódigo e o código em Python. Avaliada em um estudo exploratório com 11 estudantes do Ensino Fundamental. Trabalho apresentado no Latin.Science, durante o 23º Latinoware. Sou um dos seis autores, todos do IFF."
-                data-en="An educational architecture that links physical blocks to digital programming: a computer vision app recognizes the blocks and generates pseudocode and Python code. Evaluated in an exploratory study with 11 elementary and middle school students. Presented at Latin.Science, during the 23rd Latinoware. I am one of its six authors, all from IFF."
+                data-pt="Arquitetura educacional que liga blocos físicos à programação digital: um aplicativo de visão computacional reconhece os blocos e gera o pseudocódigo e o código em Python. Avaliada em um estudo exploratório com 11 estudantes do Ensino Fundamental. Trabalho apresentado no Latin.Science, durante o 23º Latinoware. Assino com dois bolsistas e os professores orientadores, todos do IFF."
+                data-en="An educational architecture that links physical blocks to digital programming: a computer vision app recognizes the blocks and generates pseudocode and Python code. Evaluated in an exploratory study with 11 elementary and middle school students. Presented at Latin.Science, during the 23rd Latinoware. Co-authored with two scholarship students and our faculty advisors, all from IFF."
               >
                 Arquitetura educacional que liga blocos físicos à programação
                 digital: um aplicativo de visão computacional reconhece os
                 blocos e gera o pseudocódigo e o código em Python. Avaliada em
                 um estudo exploratório com 11 estudantes do Ensino Fundamental.
                 Trabalho apresentado no Latin.Science, durante o 23º Latinoware.
-                Sou um dos seis autores, todos do IFF.
+                Assino com dois bolsistas e os professores orientadores, todos
+                do IFF.
               </p>
               <svg
                 class="plot"
@@ -1629,8 +1646,8 @@
                 Educacional e do Pensamento Computacional
               </h3>
               <p
-                data-pt="Atividade interdisciplinar de Robótica Educacional, Programação e Física, desenvolvida com estudantes do 1º ano de um curso Técnico em Informática integrado ao Ensino Médio, que investigou o movimento em plano inclinado com um kit LEGO Mindstorms e Python. Publicado no Simpósio Brasileiro de Computação na Educação Básica, em coautoria com bolsistas do projeto Mentobótica, estudantes de Engenharia de Computação."
-                data-en="An interdisciplinary activity combining Educational Robotics, Programming and Physics, developed with first-year students of a technical high school program in IT, which investigated motion on an inclined plane using a LEGO Mindstorms kit and Python. Published at the Brazilian Symposium on Computing in Basic Education, co-authored with Computer Engineering students who hold scholarships in the Mentobótica project."
+                data-pt="Atividade interdisciplinar de Robótica Educacional, Programação e Física, desenvolvida com estudantes do 1º ano de um curso Técnico em Informática integrado ao Ensino Médio, que investigou o movimento em plano inclinado com um kit LEGO Mindstorms e Python. Publicado no Simpósio Brasileiro de Computação na Educação Básica, em coautoria com bolsistas do projeto Mentobótica, estudantes de Engenharia de Computação, e os professores orientadores."
+                data-en="An interdisciplinary activity combining Educational Robotics, Programming and Physics, developed with first-year students of a technical high school program in IT, which investigated motion on an inclined plane using a LEGO Mindstorms kit and Python. Published at the Brazilian Symposium on Computing in Basic Education, co-authored with Computer Engineering students who hold scholarships in the Mentobótica project and the faculty advisors."
               >
                 Atividade interdisciplinar de Robótica Educacional, Programação
                 e Física, desenvolvida com estudantes do 1º ano de um curso
@@ -1638,7 +1655,8 @@
                 o movimento em plano inclinado com um kit LEGO Mindstorms e
                 Python. Publicado no Simpósio Brasileiro de Computação na
                 Educação Básica, em coautoria com bolsistas do projeto
-                Mentobótica, estudantes de Engenharia de Computação.
+                Mentobótica, estudantes de Engenharia de Computação, e os
+                professores orientadores.
               </p>
               <svg
                 class="plot"
@@ -1962,18 +1980,10 @@
                   primeiro lugar na seleção.
                 </p>
                 <p
-                  data-pt="Meu foco é desenvolvimento full stack, com Python e JavaScript. Já dei dois minicursos e sou coautor de dois artigos."
-                  data-en="My focus is full-stack development with Python and JavaScript. I have taught two mini-courses and co-authored two published articles."
+                  data-pt="Sou católico e deficiente visual."
+                  data-en="I am Catholic and visually impaired."
                 >
-                  Meu foco é desenvolvimento full stack, com Python e
-                  JavaScript. Já dei dois minicursos e sou coautor de dois
-                  artigos.
-                </p>
-                <p
-                  data-pt="Meu inglês é nível B2. Sou católico e deficiente visual."
-                  data-en="My English is at B2 level. I am Catholic and visually impaired."
-                >
-                  Meu inglês é nível B2. Sou católico e deficiente visual.
+                  Sou católico e deficiente visual.
                 </p>
               </div>
               <figure class="snapshot tall">
