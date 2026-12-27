@@ -1909,6 +1909,16 @@ button.talk {
   height: auto;
 }
 
+.film {
+  transform: none;
+}
+
+.film video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .snapshot figcaption {
   margin-top: 10px;
   text-align: center;
