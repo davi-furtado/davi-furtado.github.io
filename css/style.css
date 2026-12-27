@@ -1483,7 +1483,7 @@ button.talk {
 .stage {
   position: relative;
   width: 100%;
-  height: clamp(380px, 42vw, 580px);
+  height: clamp(420px, 48vw, 680px);
   cursor: grab;
   /* arrastar gira a câmera; no limite de altura, rola a página (js/robot.js) */
   touch-action: pan-y pinch-zoom;
@@ -1512,7 +1512,9 @@ button.talk {
 .floor-ink {
   content: '';
   position: absolute;
-  inset: var(--fold, 20%) 0 0;
+  inset: 0;
+  /* de vinco a vinco, na diagonal; js/robot.js acerta a cada quadro */
+  clip-path: var(--floor-shape, inset(20% 0 0));
 }
 
 .stage::before {
@@ -1525,7 +1527,7 @@ button.talk {
   --red: var(--floor-red);
   z-index: 3;
   width: 100%;
-  height: calc(100% - var(--fold, 20%));
+  height: 100%;
   pointer-events: none;
 }
 
