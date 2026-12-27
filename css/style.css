@@ -1671,6 +1671,81 @@ main a,
   clip-path: inset(0);
 }
 
+/* blocos em 3D, uma coluna embaixo de cada nota da legenda */
+.blocks {
+  container-type: inline-size;
+  margin: 0 0 40px;
+}
+
+.blocks.no-3d {
+  display: none;
+}
+
+.blocks-stage {
+  position: relative;
+  height: 300px;
+  /* puxar para os lados tira o bloco; na vertical, a página rola */
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* mesma largura em que js/blocks.js passa a pilhas de um bloco só */
+@container (max-width: 700px) {
+  .blocks-stage {
+    height: 470px;
+  }
+}
+
+.blocks-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* quem cai do alto surge aos poucos, sem corte na borda */
+  -webkit-mask-image: linear-gradient(transparent, #000 56px);
+  mask-image: linear-gradient(transparent, #000 56px);
+}
+
+.block-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  padding: 6px 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--text);
+  background: var(--print);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.block-tag.on {
+  visibility: visible;
+}
+
+.blocks-note {
+  margin: 10px 0 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.shelf {
+  display: none;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  justify-items: center;
+  padding-top: 8px;
+  border-top: 2px solid var(--rule-major);
+}
+
+.shelf .stars {
+  --size: 11px;
+}
+
 /* aviso no alto dos projetos quando há filtro */
 .filter {
   display: flex;
@@ -1926,6 +2001,9 @@ main a,
   .scale {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
+  }
+  .shelf {
+    display: grid;
   }
   .scale li,
   .scale button {
@@ -2543,6 +2621,7 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .scale-hint) {
 
   .scale,
   .scale-hint,
+  .blocks,
   .filter {
     display: none;
   }

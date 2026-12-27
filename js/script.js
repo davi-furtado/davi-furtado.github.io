@@ -254,6 +254,8 @@ const levels = [...document.querySelectorAll('.scale li')].map((item) => {
 
 // tocar de novo na mesma nota volta a mostrar tudo
 function showLevel(level) {
+  // os blocos em 3D acompanham a escolha (js/blocks.js)
+  document.dispatchEvent(new CustomEvent('skill-level', { detail: level }))
   levels.forEach(({ button, level: own }) => {
     button.setAttribute('aria-pressed', String(own === level))
   })
