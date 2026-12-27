@@ -95,7 +95,7 @@ async function start() {
   // onde o meio do corpo pode andar: todo o chão que aparece na tela, menos o
   // tamanho do robô. `a` e `b` são as metades da largura e do fundo, `z`, o meio
   // do fundo, `slope`, quanto o chão visível se estreita para a frente, e `skew`,
-  // quanto ele corre para o lado com a folha inclinada
+  // quanto ele corre para o lado com a folha vista de lado
   const area = { a: 10, b: 9, z: 0, slope: 0, skew: 0, x: 0 }
   // o meio dessa área, a cada distância do fundo
   const midway = (z) => area.x + area.skew * z
@@ -601,8 +601,43 @@ async function start() {
     request()
   }).observe(document.documentElement, { attributeFilter: ['data-theme'] })
 
-  // no celular, começar na vertical rola a página; depois de um leve arrasto
-  // para o lado, o gesto é do robô e a vertical move a câmera (touch-action)
+  // no celular, a vertical só move a câmera depois de um leve giro do robô: no
+  // mesmo gesto ou nos seguintes, enquanto ele não volta a andar. Fora disso,
+  // ou com a câmera no limite, o gesto rola a página. Quem decide é o site, já
+  // no primeiro movimento: cada navegador resolve isso de um jeito.
+  let finger = null
+  let awake = 0 // até quando a vertical continua sendo da câmera
+  stage.addEventListener(
+    'touchstart',
+    ({ touches, timeStamp }) => {
+      const [{ clientX: x, clientY: y }] = touches
+      finger = { x, y, awake: timeStamp < awake, mine: null }
+      if (touches.length > 1) finger.mine = false
+    },
+    { passive: true }
+  )
+  stage.addEventListener(
+    'touchmove',
+    (event) => {
+      if (!finger) return
+      const across = event.touches[0].clientX - finger.x
+      const down = event.touches[0].clientY - finger.y
+      if (finger.mine === null) {
+        const room = down > 0 ? view.pitch < HIGHEST : view.pitch > LOWEST
+        finger.mine =
+          Math.abs(across) > Math.abs(down) * 0.6 || (finger.awake && room)
+      }
+      if (finger.mine && event.cancelable) event.preventDefault()
+    },
+    { passive: false }
+  )
+  const lift = ({ touches, timeStamp }) => {
+    if (finger?.mine) awake = timeStamp + REST
+    if (!touches.length) finger = null
+  }
+  stage.addEventListener('touchend', lift)
+  stage.addEventListener('touchcancel', lift)
+
   let last = null
   stage.addEventListener('pointerdown', (event) => {
     if (event.button) return
@@ -612,8 +647,10 @@ async function start() {
   })
   stage.addEventListener('pointermove', (event) => {
     if (!last) return
-    turnView((event.clientX - last.x) * 0.01, (event.clientY - last.y) * 0.006)
+    const { x, y } = last
     last = { x: event.clientX, y: event.clientY }
+    if (event.pointerType === 'touch' && !finger?.mine) return
+    turnView((event.clientX - x) * 0.01, (event.clientY - y) * 0.006)
   })
   stage.addEventListener('pointerup', () => {
     if (last) release()
