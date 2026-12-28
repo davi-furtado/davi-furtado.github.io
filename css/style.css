@@ -1730,6 +1730,19 @@ main a,
   color: var(--muted);
 }
 
+/* crédito das peças: pequeno, mas legível, porque a licença pede */
+.robot-stage figcaption .link {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-decoration-thickness: 1px;
+}
+
+.robot-stage figcaption .link:hover {
+  color: var(--ink);
+}
+
 .stage {
   position: relative;
   width: 100%;
