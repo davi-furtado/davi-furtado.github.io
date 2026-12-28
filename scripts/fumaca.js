@@ -160,6 +160,21 @@ for (const width of [320, 390, 768, 1280, 1920]) {
   const before = await toggle.innerText()
   await toggle.click()
   expect((await toggle.innerText()) !== before, 'o robô não pausou')
+  await page.locator('[data-mode="drive"]').click()
+  expect(
+    (await page.locator('[data-drive]:visible').count()) === 4,
+    'os botões de dirigir o robô não apareceram'
+  )
+  // o clique rola a página com animação: espera ela parar antes do próximo pulo
+  await page.waitForFunction(
+    () => {
+      const same = window.lastScroll === scrollY
+      window.lastScroll = scrollY
+      return same
+    },
+    null,
+    { polling: 200 }
+  )
   await page.evaluate(() => window.scrollTo({ top: 1e6, behavior: 'instant' }))
   await page.waitForTimeout(500)
   const tab = await page.getAttribute('.tab[aria-current]', 'href')

@@ -2605,9 +2605,16 @@
           <figure class="robot-stage no-3d">
             <figcaption>
               <span
+                class="when-auto"
                 data-pt="Nosso robô em 3D: arraste para girar."
                 data-en="Our robot in 3D: drag to rotate it."
                 >Nosso robô em 3D: arraste para girar.</span
+              ><span
+                class="when-drive"
+                hidden
+                data-pt="Dirija com os botões, as setas ou WASD."
+                data-en="Drive with the buttons, the arrow keys or WASD."
+                >Dirija com os botões, as setas ou WASD.</span
               >
               <a
                 class="link"
@@ -2619,28 +2626,106 @@
                 >Peças: LDraw</a
               >
             </figcaption>
-            <button type="button" class="button" id="robotToggle">
-              <span class="pause"
-                ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg
-                ><span
-                  class="visually-hidden"
-                  data-pt="Pausar o robô"
-                  data-en="Pause the robot"
-                  >Pausar o robô</span
-                ></span
+            <div
+              class="robot-modes"
+              role="group"
+              aria-label="Modo do robô"
+              data-label-pt="Modo do robô"
+              data-label-en="Robot mode"
+            >
+              <button
+                type="button"
+                data-mode="auto"
+                aria-pressed="true"
+                data-pt="Autônomo"
+                data-en="Autonomous"
               >
-              <span class="play" hidden
-                ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M7 4l13 8-13 8z" /></svg
-                ><span
-                  class="visually-hidden"
-                  data-pt="Ligar o robô"
-                  data-en="Start the robot"
-                  >Ligar o robô</span
-                ></span
+                Autônomo
+              </button>
+              <button
+                type="button"
+                data-mode="drive"
+                aria-pressed="false"
+                data-pt="Controlado"
+                data-en="Controlled"
               >
-            </button>
+                Controlado
+              </button>
+            </div>
+            <div class="robot-panel">
+              <button type="button" class="button round" id="robotToggle">
+                <span class="pause"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg
+                  ><span
+                    class="visually-hidden"
+                    data-pt="Pausar o robô"
+                    data-en="Pause the robot"
+                    >Pausar o robô</span
+                  ></span
+                >
+                <span class="play" hidden
+                  ><svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M7 4l13 8-13 8z" /></svg
+                  ><span
+                    class="visually-hidden"
+                    data-pt="Ligar o robô"
+                    data-en="Start the robot"
+                    >Ligar o robô</span
+                  ></span
+                >
+              </button>
+              <div class="robot-drive" hidden>
+                <button type="button" class="button round" data-drive="left">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M17 4v16L4 12z" /></svg
+                  ><span
+                    class="visually-hidden"
+                    data-pt="Virar à esquerda"
+                    data-en="Turn left"
+                    >Virar à esquerda</span
+                  >
+                </button>
+                <button type="button" class="button round" data-drive="right">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M7 4v16l13-8z" /></svg
+                  ><span
+                    class="visually-hidden"
+                    data-pt="Virar à direita"
+                    data-en="Turn right"
+                    >Virar à direita</span
+                  >
+                </button>
+                <button type="button" class="button round" data-drive="back">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M4 7h16l-8 13z" /></svg
+                  ><span
+                    class="visually-hidden"
+                    data-pt="Andar de ré"
+                    data-en="Drive backward"
+                    >Andar de ré</span
+                  >
+                </button>
+                <button type="button" class="button round" data-drive="front">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M4 17h16L12 4z" /></svg
+                  ><span
+                    class="visually-hidden"
+                    data-pt="Andar para a frente"
+                    data-en="Drive forward"
+                    >Andar para a frente</span
+                  >
+                </button>
+              </div>
+            </div>
             <div
               class="stage"
               tabindex="0"
@@ -2650,10 +2735,11 @@
               <span
                 id="stageLabel"
                 class="visually-hidden"
-                data-pt="Nosso robô em 3D andando pela folha: use as setas do teclado para girar"
-                data-en="Our robot in 3D driving across the page: use the arrow keys to rotate it"
+                data-pt="Nosso robô em 3D andando pela folha: use as setas do teclado para girar ou, no modo controlado, as setas ou WASD para dirigir"
+                data-en="Our robot in 3D driving across the page: use the arrow keys to rotate it or, in controlled mode, the arrow keys or WASD to drive it"
                 >Nosso robô em 3D andando pela folha: use as setas do teclado
-                para girar</span
+                para girar ou, no modo controlado, as setas ou WASD para
+                dirigir</span
               >
               <svg class="fold" aria-hidden="true" focusable="false">
                 <defs>

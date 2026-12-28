@@ -450,12 +450,24 @@ async function start() {
     })
   }
 
+  // no modo controlado, quem dirige é o visitante: cada tecla ou botão que ele
+  // segura, com a direção que pede
+  let driving = false
+  const pressed = new Map()
+  function steer() {
+    const on = (way) => [...pressed.values()].includes(way)
+    return {
+      go: 14 * (on('front') - on('back')),
+      spin: 2.4 * (on('left') - on('right'))
+    }
+  }
+
   function advance(seconds) {
     let left = seconds
     while (left > 0) {
       const slice = Math.min(left, 1 / 120)
       left -= slice
-      let want = wish(slice)
+      let want = driving ? steer() : wish(slice)
       if (!want) {
         act = choose()
         want = wish(slice)
@@ -463,7 +475,7 @@ async function start() {
       // perto do limite, freia antes de chegar nele
       const reach = level(spot(want.go * 0.35))
       // a volta já acompanha a borda
-      if (act.kind !== 'lap' && reach > level(spot())) {
+      if ((driving || act.kind !== 'lap') && reach > level(spot())) {
         const spare = (1 - reach) * Math.min(area.a, area.b)
         want.go *= Math.min(1, Math.max(0, spare + 0.5))
         if (act.kind === 'straight' && spare < 0) act.time = 0
@@ -498,7 +510,10 @@ async function start() {
   let timer = 0
   const REST = 2500
   const EASE = 0.35
-  const moving = () => !paused && seen && !held && assembly.done()
+  const moving = () =>
+    seen &&
+    assembly.done() &&
+    (driving ? pressed.size || pace.go || pace.spin : !paused && !held)
   // só na primeira vez que o robô aparece; sem animação, já vem montado
   if (still.matches) assembly.finish()
 
@@ -507,6 +522,39 @@ async function start() {
     paused = value
     toggle.querySelector('.pause').hidden = paused
     toggle.querySelector('.play').hidden = !paused
+    request()
+  }
+
+  const modes = box.querySelectorAll('[data-mode]')
+  function setMode(mode) {
+    driving = mode === 'drive'
+    letGo()
+    act = { kind: 'pause', time: 0.5 }
+    for (const button of modes)
+      button.setAttribute('aria-pressed', button.dataset.mode === mode)
+    toggle.hidden = driving
+    box.querySelector('.robot-drive').hidden = !driving
+    box.querySelector('.when-auto').hidden = driving
+    box.querySelector('.when-drive').hidden = !driving
+    request()
+  }
+
+  // `source` é a tecla ou o botão: dá para segurar mais de um
+  function press(source, way) {
+    if (!driving) return
+    pressed.set(source, way)
+    show()
+  }
+  function letGo(source) {
+    if (source) pressed.delete(source)
+    else pressed.clear()
+    show()
+  }
+  const pads = box.querySelectorAll('[data-drive]')
+  function show() {
+    const ways = [...pressed.values()]
+    for (const pad of pads)
+      pad.classList.toggle('held', ways.includes(pad.dataset.drive))
     request()
   }
 
@@ -536,17 +584,19 @@ async function start() {
     frame = 0
     const seconds = before ? Math.min(0.05, (now - before) / 1000) : 0
     if (still.matches) assembly.finish()
-    else if (seen && before && !paused) assembly.advance((now - before) / 1000)
+    else if (seen && before && (driving || !paused))
+      assembly.advance((now - before) / 1000)
     before = now
     const goal = moving() ? 1 : 0
-    const change = seconds / EASE
+    // quem dirige espera resposta na hora
+    const change = driving ? 1 : seconds / EASE
     speed += Math.min(change, Math.max(-change, goal - speed))
     advance(seconds * speed)
     placeCamera()
     renderer.clear()
     renderer.render(scene, camera)
     renderer.render(solid, lens)
-    const building = seen && !paused && !assembly.done()
+    const building = seen && (driving || !paused) && !assembly.done()
     if (visible && (goal || speed || building)) request()
     else before = 0
   }
@@ -598,6 +648,51 @@ async function start() {
     view.pitch = Math.min(HIGHEST, Math.max(LOWEST, view.pitch + pitch))
     layout()
     request()
+  }
+
+  for (const button of modes)
+    button.addEventListener('click', ({ detail }) => {
+      setMode(button.dataset.mode)
+      // com o mouse, as setas já valem sem outro clique
+      if (driving && detail) stage.focus({ preventScroll: true })
+    })
+
+  const KEYS = {
+    ArrowUp: 'front',
+    ArrowDown: 'back',
+    ArrowLeft: 'left',
+    ArrowRight: 'right',
+    KeyW: 'front',
+    KeyS: 'back',
+    KeyA: 'left',
+    KeyD: 'right'
+  }
+  box.addEventListener('keydown', (event) => {
+    if (!driving || event.ctrlKey || event.metaKey || event.altKey) return
+    // no controle da câmera, as setas são dele
+    if (event.target === slider) return
+    const pad = event.target.closest('[data-drive]')
+    const push = pad && ['Enter', 'Space'].includes(event.code)
+    const way = push ? pad.dataset.drive : KEYS[event.code]
+    if (!way) return
+    event.preventDefault()
+    press(event.code, way)
+  })
+  window.addEventListener('keyup', ({ code }) => {
+    if (pressed.has(code)) letGo(code)
+  })
+  // quem troca de janela com a tecla apertada não a solta aqui
+  window.addEventListener('blur', () => letGo())
+  for (const pad of pads) {
+    pad.addEventListener('pointerdown', (event) => {
+      if (event.button) return
+      pad.setPointerCapture(event.pointerId)
+      press(event.pointerId, pad.dataset.drive)
+    })
+    pad.addEventListener('lostpointercapture', ({ pointerId }) =>
+      letGo(pointerId)
+    )
+    pad.addEventListener('contextmenu', (event) => event.preventDefault())
   }
 
   toggle.addEventListener('click', () => pause(!paused))
@@ -675,6 +770,7 @@ async function start() {
     last = null
   })
   stage.addEventListener('keydown', (event) => {
+    if (driving) return
     const turn = {
       ArrowLeft: [-0.2, 0],
       ArrowRight: [0.2, 0],
