@@ -456,10 +456,10 @@ async function start() {
   const pressed = new Map()
   function steer() {
     const on = (way) => [...pressed.values()].includes(way)
-    return {
-      go: 14 * (on('front') - on('back')),
-      spin: 2.4 * (on('left') - on('right'))
-    }
+    const go = on('front') - on('back')
+    // esquerda é anti-horário e direita, horário; de ré, os lados se invertem
+    const spin = (on('left') - on('right')) * (go < 0 ? -1 : 1)
+    return { go: 14 * go, spin: 2.4 * spin }
   }
 
   function advance(seconds) {
@@ -500,10 +500,9 @@ async function start() {
 
   /* ---------- liga e desliga ---------- */
 
-  // anda sozinho por padrão; para quem pede menos movimento, começa pausado
+  // anda sozinho por padrão; para quem pede menos movimento, começa no modo
+  // controlado, parado
   const still = window.matchMedia('(prefers-reduced-motion: reduce)')
-  const toggle = document.getElementById('robotToggle')
-  let paused = still.matches
   let seen = false
   let held = false
   let speed = 0
@@ -513,17 +512,9 @@ async function start() {
   const moving = () =>
     seen &&
     assembly.done() &&
-    (driving ? pressed.size || pace.go || pace.spin : !paused && !held)
+    (driving ? pressed.size || pace.go || pace.spin : !held)
   // só na primeira vez que o robô aparece; sem animação, já vem montado
   if (still.matches) assembly.finish()
-
-  // a pausa vale até o visitante ligar de novo, mesmo que ele gire o robô
-  function pause(value) {
-    paused = value
-    toggle.querySelector('.pause').hidden = paused
-    toggle.querySelector('.play').hidden = !paused
-    request()
-  }
 
   const modes = box.querySelectorAll('[data-mode]')
   function setMode(mode) {
@@ -532,7 +523,6 @@ async function start() {
     act = { kind: 'pause', time: 0.5 }
     for (const button of modes)
       button.setAttribute('aria-pressed', button.dataset.mode === mode)
-    toggle.hidden = driving
     box.querySelector('.robot-drive').hidden = !driving
     box.querySelector('.when-auto').hidden = driving
     box.querySelector('.when-drive').hidden = !driving
@@ -584,8 +574,7 @@ async function start() {
     frame = 0
     const seconds = before ? Math.min(0.05, (now - before) / 1000) : 0
     if (still.matches) assembly.finish()
-    else if (seen && before && (driving || !paused))
-      assembly.advance((now - before) / 1000)
+    else if (seen && before) assembly.advance((now - before) / 1000)
     before = now
     const goal = moving() ? 1 : 0
     // quem dirige espera resposta na hora
@@ -596,7 +585,7 @@ async function start() {
     renderer.clear()
     renderer.render(scene, camera)
     renderer.render(solid, lens)
-    const building = seen && (driving || !paused) && !assembly.done()
+    const building = seen && !assembly.done()
     if (visible && (goal || speed || building)) request()
     else before = 0
   }
@@ -653,8 +642,8 @@ async function start() {
   for (const button of modes)
     button.addEventListener('click', ({ detail }) => {
       setMode(button.dataset.mode)
-      // com o mouse, as setas já valem sem outro clique
-      if (driving && detail) stage.focus({ preventScroll: true })
+      // com o mouse, as teclas já valem sem outro clique
+      if (detail) stage.focus({ preventScroll: true })
     })
 
   const KEYS = {
@@ -668,7 +657,14 @@ async function start() {
     KeyD: 'right'
   }
   box.addEventListener('keydown', (event) => {
-    if (!driving || event.ctrlKey || event.metaKey || event.altKey) return
+    if (event.ctrlKey || event.metaKey || event.altKey) return
+    // num botão, o espaço é do botão; fora do robô, rola a página
+    if (event.code === 'Space' && event.target === stage) {
+      event.preventDefault()
+      if (!event.repeat) setMode(driving ? 'auto' : 'drive')
+      return
+    }
+    if (!driving) return
     // no controle da câmera, as setas são dele
     if (event.target === slider) return
     const pad = event.target.closest('[data-drive]')
@@ -692,11 +688,17 @@ async function start() {
     pad.addEventListener('lostpointercapture', ({ pointerId }) =>
       letGo(pointerId)
     )
+    // o clique não tira o foco do robô, para o teclado continuar valendo
+    pad.addEventListener('mousedown', (event) => {
+      event.preventDefault()
+      stage.focus({ preventScroll: true })
+    })
     pad.addEventListener('contextmenu', (event) => event.preventDefault())
   }
 
-  toggle.addEventListener('click', () => pause(!paused))
-  still.addEventListener('change', () => pause(still.matches))
+  still.addEventListener('change', () => {
+    if (still.matches) setMode('drive')
+  })
 
   slider.addEventListener('input', () => {
     layout()
@@ -787,7 +789,8 @@ async function start() {
   // o sistema pode tomar a placa de vídeo e devolver com o robô parado
   canvas.addEventListener('webglcontextrestored', request)
 
-  pause(paused)
+  if (still.matches) setMode('drive')
+  request()
 }
 
 // O chão é a folha quadriculada da página, dobrada: um vinco no fundo, onde ela
