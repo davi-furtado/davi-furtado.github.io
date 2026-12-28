@@ -488,17 +488,27 @@ async function start() {
 
   /* ---------- liga e desliga ---------- */
 
-  // anda sozinho por padrão; fica parado para quem pede menos movimento
+  // anda sozinho por padrão; para quem pede menos movimento, começa pausado
   const still = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const toggle = document.getElementById('robotToggle')
+  let paused = still.matches
   let seen = false
   let held = false
   let speed = 0
   let timer = 0
   const REST = 2500
   const EASE = 0.35
-  const moving = () => !still.matches && seen && !held && assembly.done()
+  const moving = () => !paused && seen && !held && assembly.done()
   // só na primeira vez que o robô aparece; sem animação, já vem montado
   if (still.matches) assembly.finish()
+
+  // a pausa vale até o visitante ligar de novo, mesmo que ele gire o robô
+  function pause(value) {
+    paused = value
+    toggle.querySelector('.pause').hidden = paused
+    toggle.querySelector('.play').hidden = !paused
+    request()
+  }
 
   // o visitante mexeu: o robô freia e espera
   function hold() {
@@ -526,7 +536,7 @@ async function start() {
     frame = 0
     const seconds = before ? Math.min(0.05, (now - before) / 1000) : 0
     if (still.matches) assembly.finish()
-    else if (seen && before) assembly.advance((now - before) / 1000)
+    else if (seen && before && !paused) assembly.advance((now - before) / 1000)
     before = now
     const goal = moving() ? 1 : 0
     const change = seconds / EASE
@@ -536,7 +546,7 @@ async function start() {
     renderer.clear()
     renderer.render(scene, camera)
     renderer.render(solid, lens)
-    const building = seen && !assembly.done()
+    const building = seen && !paused && !assembly.done()
     if (visible && (goal || speed || building)) request()
     else before = 0
   }
@@ -589,6 +599,9 @@ async function start() {
     layout()
     request()
   }
+
+  toggle.addEventListener('click', () => pause(!paused))
+  still.addEventListener('change', () => pause(still.matches))
 
   slider.addEventListener('input', () => {
     layout()
@@ -678,7 +691,7 @@ async function start() {
   // o sistema pode tomar a placa de vídeo e devolver com o robô parado
   canvas.addEventListener('webglcontextrestored', request)
 
-  request()
+  pause(paused)
 }
 
 // O chão é a folha quadriculada da página, dobrada: um vinco no fundo, onde ela

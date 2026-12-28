@@ -1813,12 +1813,30 @@ main a,
   height: 100%;
 }
 
+/* pausa e liga o robô: js/robot.js mostra só a ação que vale agora */
+#robotToggle {
+  margin-top: 36px;
+  cursor: pointer;
+}
+
+#robotToggle > span:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#robotToggle svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
 /* controle da inclinação da folha: um traço de caneta com uma bolinha */
 .fold-tilt {
   display: grid;
   justify-items: center;
   width: min(340px, 100% - 88px);
-  margin: 36px auto 0;
+  margin: 20px auto 0;
   font-family: var(--hand);
   font-weight: 700;
   font-size: 1.15rem;
