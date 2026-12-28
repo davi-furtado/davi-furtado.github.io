@@ -2852,7 +2852,7 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .key-hint) {
 
   /* compacto como um currículo: textos e links, uma foto só */
   html {
-    font-size: 11.5px;
+    font-size: 11px;
   }
 
   body {

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://davi-furtado.github.io/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://davi-furtado.github.io/pyletree/</loc>
@@ -63,5 +63,37 @@
   <url>
     <loc>https://davi-furtado.github.io/wiki-romantica/geracao3/tobias-barreto</loc>
     <lastmod>2026-10-28</lastmod>
+  </url>
+  <url>
+    <loc>https://davi-furtado.github.io/sala-tematica/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://davi-furtado.github.io/sala-tematica/hardware/binario/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://davi-furtado.github.io/sala-tematica/hardware/pixels/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://davi-furtado.github.io/sala-tematica/hardware/armazenamento/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://davi-furtado.github.io/sala-tematica/logica/ordenacao/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://davi-furtado.github.io/sala-tematica/seguranca/senha/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://davi-furtado.github.io/sala-tematica/seguranca/cesar/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://davi-furtado.github.io/sala-tematica/quiz/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>

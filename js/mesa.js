@@ -17,7 +17,7 @@
   const listButton = document.getElementById('listButton')
 
   const RADIAN = Math.PI / 180
-  const STEP = 30 * RADIAN // doze lugares: a volta inteira
+  const STEP = (2 * Math.PI) / all.length // um lugar por projeto: a volta inteira
   const PITCH = 15 * RADIAN // o quanto se olha de cima (o mesmo do CSS)
   const RIM = 0.62 // da dobradiça à borda, em larguras de notebook
   const THICK = 20
@@ -37,8 +37,8 @@
   const listed = () => table.classList.contains('listed')
   const nameOf = (entry) => entry.querySelector('h3').textContent.trim()
   const clamp = (value, low, high) => Math.min(high, Math.max(low, value))
-  // os doze fecham o círculo; filtrados, há um primeiro e um último
-  const round = () => shown.length === 12
+  // todos juntos fecham o círculo; filtrados, há um primeiro e um último
+  const round = () => shown.length === all.length
   const seatOf = (place) => {
     const count = shown.length
     return round()
@@ -48,7 +48,7 @@
   // distância de um projeto até a frente, pelo lado mais curto
   const awayFrom = (index, place) => {
     const away = index - place
-    return round() ? away - 12 * Math.round(away / 12) : away
+    return round() ? away - all.length * Math.round(away / all.length) : away
   }
 
   function measure() {
@@ -603,6 +603,16 @@
       link.textContent = (english() && en) || pt || nameOf(title.parentNode)
       list.append(link)
     })
+    // trabalho que não está na mesa: o link vai direto para o código
+    const { code } = item.dataset
+    if (code) {
+      const link = document.createElement('a')
+      link.href = `https://github.com/davi-furtado/${code.toLowerCase()}`
+      link.target = '_blank'
+      link.rel = 'noopener'
+      link.textContent = code
+      list.append(link)
+    }
     const button = document.createElement('button')
     button.type = 'button'
     button.setAttribute('aria-expanded', 'false')
@@ -614,7 +624,7 @@
     item.append(button, list)
   })
   new MutationObserver(() => {
-    document.querySelectorAll('.uses a').forEach((link) => {
+    document.querySelectorAll('.uses a[data-of]').forEach((link) => {
       link.textContent = nameOf(document.getElementById(link.dataset.of))
     })
   }).observe(document.documentElement, { attributeFilter: ['lang'] })
