@@ -196,7 +196,7 @@ Carimbo vermelho em mono maiúscula, caixa de 2px, 4px de raio, girado -5°. Ent
 
 ### Project Entry
 
-Os 13 projetos ficam numa mesa redonda de papel quadriculado, vista da borda e 15 graus de cima (`js/mesa.js`). Há um lugar por projeto, em ângulos iguais. Ela acompanha a mão (dedo, mouse ou trackpad), segue no embalo ao ser solta e para com um projeto na frente, sem tranco; setas, Home/End, os botões e a lista de nomes também a giram, pelo lado mais curto. Com os 13 projetos ela dá a volta sem fim; filtrada, para no primeiro e no último. Notebook e blocos giram inteiros, no mesmo 3D do tampo. Os blocos ficam sempre à direita do notebook. Abaixo da borda vêm nome, carimbo, botões e texto do projeto da frente; o tamanho do notebook acompanha a altura da tela, para nome e botões aparecerem junto com ele. "Ver em lista" troca a mesa por uma grade; é também o que aparece sem JavaScript. O filtro por tecnologia vale para as duas formas, e cada projeto tem endereço próprio (`#pdfit`). Com `prefers-reduced-motion`, a troca é imediata.
+Os 14 projetos ficam numa mesa redonda de papel quadriculado, vista da borda e 15 graus de cima (`js/mesa.js`). Há um lugar por projeto, em ângulos iguais. Ela acompanha a mão (dedo, mouse ou trackpad), segue no embalo ao ser solta e para com um projeto na frente, sem tranco; setas, Home/End, os botões e a lista de nomes também a giram, pelo lado mais curto. Com os 14 projetos ela dá a volta sem fim; filtrada, para no primeiro e no último. Notebook e blocos giram inteiros, no mesmo 3D do tampo. Os blocos ficam sempre à direita do notebook. Abaixo da borda vêm nome, carimbo, botões e texto do projeto da frente; o tamanho do notebook acompanha a altura da tela, para nome e botões aparecerem junto com ele. "Ver em lista" troca a mesa por uma grade; é também o que aparece sem JavaScript. O filtro por tecnologia vale para as duas formas, e cada projeto tem endereço próprio (`#pdfit`). Com `prefers-reduced-motion`, a troca é imediata.
 
 Cada bloco (`.pile li`) é uma caixa em 3D no CSS, sem marca de brinquedo: um por tecnologia, com o logo (o que não tem logo vai em texto), e o do idioma no topo, em cores trocadas, com a bandeira e a sigla (a frase inteira fica para leitores de tela). A pilha cai bloco a bloco quando o projeto aparece.
 
@@ -220,7 +220,7 @@ No modo de alto contraste do sistema (`forced-colors`), as cores são as que a p
 
 ### Print
 
-Ao imprimir ou salvar em PDF, a folha fica branca com tinta escura, em qualquer tema, e vira um documento de 3 páginas: uma foto só, os 13 projetos com o endereço escrito e, na última página, as tecnologias com a nota em número. Notebooks, blocos, robô em 3D, carimbos e logos ficam de fora.
+Ao imprimir ou salvar em PDF, a folha fica branca com tinta escura, em qualquer tema, e vira um documento de 3 páginas: uma foto só, os 14 projetos com o endereço escrito e, na última página, as tecnologias com a nota em número. Notebooks, blocos, robô em 3D, carimbos e logos ficam de fora.
 
 ### Icons and share image
 

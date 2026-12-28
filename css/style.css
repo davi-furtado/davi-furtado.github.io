@@ -2994,17 +2994,24 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .key-hint) {
     padding: 0 !important;
   }
 
-  /* colunas, e não grade: a grade às vezes pulava inteira para a página 2.
+  /* flutuando em pares: a grade às vezes pulava inteira para a página 2, e as
+     colunas deixavam metade dela vazia.
      Vale também para a mesa, que na tela empilha todos no mesmo lugar */
   .entries,
   .turning:not(.listed) .entries {
-    display: block;
+    display: flow-root;
     width: auto;
     height: auto !important;
+    margin-right: -26px;
     padding: 0;
     overflow: visible;
-    columns: 2;
-    column-gap: 26px;
+  }
+
+  .entry,
+  .turning:not(.listed) .entry {
+    float: left;
+    width: calc(50% - 26px);
+    margin-right: 26px;
   }
 
   .turning:not(.listed) .card {
