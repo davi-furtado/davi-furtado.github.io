@@ -1,5 +1,7 @@
 # Meu Portfólio
 
+[🇺🇸 English](en.md) | 🇧🇷 Português
+
 Site pessoal e portfólio.
 
 ## Sobre o projeto
@@ -17,7 +19,7 @@ O site apresenta:
 - mesa redonda em 3D com os 14 projetos, que gira ao arrastar, pelas setas ou pela lista, com filtro por tecnologia;
 - vídeo do Algoritmo Físico funcionando;
 - gráfico de blocos com as tecnologias;
-- modelo 3D do robô da equipe MOTORHEAD;
+- modelo 3D do robô da equipe MOTORHEAD, que anda sozinho ou é dirigido pelo visitante;
 - layout responsivo, com versão compacta para impressão e em PDF, nos dois idiomas, gerada a cada publicação.
 
 ## Tecnologias usadas
@@ -97,7 +99,8 @@ Todo pull request passa pelas verificações. O merge na `main` roda tudo de nov
 ├── PRODUCT.md  # Público, conteúdo e fatos confirmados
 ├── index.html
 ├── LICENSE
-└── README.md
+├── README.md
+└── en.md       # Este README em inglês
 ```
 
 ## Licença
