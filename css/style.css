@@ -1885,8 +1885,8 @@ main a,
   display: none;
 }
 
-/* um polegar vira, o outro anda */
-.robot-drive [data-drive='back'] {
+/* um polegar anda, o outro vira */
+.robot-drive [data-drive='left'] {
   margin-left: clamp(16px, 8vw, 40px);
 }
 
