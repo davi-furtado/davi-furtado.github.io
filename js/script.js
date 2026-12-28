@@ -34,6 +34,11 @@ function setLanguage(value) {
     hint.textContent = ` ${labels[value].newTab}`
   })
 
+  // PDF pronto (scripts/pdf.js): a janela de impressão falha em parte dos
+  // navegadores do iPhone
+  document.getElementById('savePdf').href =
+    value === 'pt' ? 'davi-furtado.pdf' : 'davi-furtado-en.pdf'
+
   langGroup.setAttribute('aria-label', labels[value].group)
   langButtons.forEach((button) => {
     button.setAttribute(
@@ -232,13 +237,6 @@ document.querySelectorAll('.entry, .print').forEach((entry, index) => {
     link.setAttribute('aria-labelledby', `${link.id} ${title.id}`)
   })
 })
-
-/* ---------- salvar em PDF ---------- */
-
-// a janela de impressão do navegador tem a opção de salvar em PDF
-const savePdf = document.getElementById('savePdf')
-savePdf.hidden = typeof window.print !== 'function'
-savePdf.addEventListener('click', () => window.print())
 
 /* ---------- linha de tinta ---------- */
 

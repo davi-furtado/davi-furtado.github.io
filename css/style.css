@@ -617,15 +617,6 @@ main a,
   gap: 0 32px;
 }
 
-button.talk {
-  padding-inline: 0;
-  color: var(--ink);
-  background: none;
-  border: 0;
-  text-decoration: underline;
-  text-underline-offset: inherit;
-  cursor: pointer;
-}
 .talk {
   padding-block: 12px;
   font-family: var(--hand);
@@ -1974,6 +1965,13 @@ button.talk {
   list-style: none;
 }
 
+/* quando não cabem todos numa linha, um embaixo do outro */
+@media (max-width: 75em) {
+  .key {
+    flex-direction: column;
+  }
+}
+
 .key b {
   margin-right: 4px;
   font-family: var(--mono);
@@ -2300,6 +2298,14 @@ button.talk {
 .contact h2 {
   font-size: clamp(2.2rem, 5vw, 3.6rem);
   margin-bottom: 26px;
+}
+
+.motto {
+  margin: 64px 0 0;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--ink);
 }
 
 .mail {
@@ -2868,7 +2874,7 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .key-hint) {
   .hero-actions,
   .underline,
   /* os contatos já estão no topo, e estes projetos, numa linha só */
-  .contact,
+  .contact .wrap > :not(.motto),
   .links a[href^='#'],
   .tools,
   .outro,
@@ -2901,6 +2907,20 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .key-hint) {
 
   .wrap {
     width: 100%;
+  }
+
+  .contact {
+    padding-block: 9px 0;
+  }
+
+  .motto {
+    margin: 0;
+    font-size: 1.25rem;
+    text-align: center;
+  }
+
+  .key {
+    flex-direction: row;
   }
 
   .hero-grid {

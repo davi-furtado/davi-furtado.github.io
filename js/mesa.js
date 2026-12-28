@@ -19,7 +19,7 @@
   const RADIAN = Math.PI / 180
   const STEP = (2 * Math.PI) / all.length // um lugar por projeto: a volta inteira
   const PITCH = 15 * RADIAN // o quanto se olha de cima (o mesmo do CSS)
-  const RIM = 0.62 // da dobradiça à borda, em larguras de notebook
+  const RIM = 0.78 // da dobradiça à borda, em larguras de notebook
   const THICK = 20
 
   let shown = all

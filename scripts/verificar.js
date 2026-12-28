@@ -24,6 +24,8 @@ const cited = new Set(
     )
   ]
     .filter((path) => path && !/^(https?:|mailto:|data:|#)/.test(path))
+    // gerado na publicação, por scripts/pdf.js
+    .filter((path) => path !== 'davi-furtado.pdf')
     .map((path) => path.split('?')[0])
 )
 cited.forEach((path) => {

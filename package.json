@@ -6,6 +6,7 @@
   "scripts": {
     "prepare-assets": "node scripts/copy-assets.js",
     "postinstall": "node scripts/copy-assets.js",
+    "pdf": "node scripts/pdf.js",
     "format": "prettier --write .",
     "check": "prettier --check ."
   },
