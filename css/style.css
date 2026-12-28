@@ -1826,24 +1826,88 @@ main a,
   height: 100%;
 }
 
-/* pausa e liga o robô: js/robot.js mostra só a ação que vale agora */
-#robotToggle {
+/* modos do robô: anda sozinho ou obedece a quem visita */
+.robot-modes {
   position: relative;
   z-index: 1;
+  display: flex;
+  width: fit-content;
+  margin: 8px auto 0;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  overflow: clip;
+}
+
+.robot-modes button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.robot-modes button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.robot-modes button:focus-visible {
+  outline-offset: -5px;
+}
+
+/* play e pausa num modo, direção no outro: no mesmo lugar e da mesma altura */
+.robot-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  margin-block: 12px;
+}
+
+.robot-drive {
+  display: flex;
+  gap: 12px;
+}
+
+.robot-panel > [hidden] {
+  display: none;
+}
+
+/* um polegar vira, o outro anda */
+.robot-drive [data-drive='back'] {
+  margin-left: clamp(16px, 8vw, 40px);
+}
+
+.button.round {
   justify-content: center;
   width: 52px;
   height: 52px;
-  margin-block: 8px 12px;
   padding: 0;
   border-radius: 50%;
   cursor: pointer;
 }
 
-#robotToggle svg {
+.round svg {
   display: block;
   width: 26px;
   height: 26px;
   fill: currentColor;
+}
+
+/* segurar o botão não rola, não dá zoom nem seleciona a página */
+.robot-drive button {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.robot-drive .held {
+  background: var(--paper);
+  color: var(--ink);
 }
 
 /* controle da inclinação da folha: um traço de caneta com uma bolinha */
@@ -2794,7 +2858,8 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .key-hint) {
   }
 
   .tab[aria-current='true'],
-  .lang button[aria-pressed='true'] {
+  .lang button[aria-pressed='true'],
+  .robot-modes button[aria-pressed='true'] {
     forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;
