@@ -386,11 +386,42 @@ async function start() {
     return moves[pick(deck, CARDS)]()
   }
 
+  // de volta ao ponto de partida: vai até lá, de frente ou de ré, o que girar
+  // menos, e no fim vira para quem olha
+  const HOME_ACT = { kind: 'home', time: 15 }
+  const HUB = {
+    x: middle * Math.cos(FACING),
+    z: -middle * Math.sin(FACING)
+  }
+  const IDLE = { kind: 'pause', time: Infinity }
+  const wrap = (angle) => Math.atan2(Math.sin(angle), Math.cos(angle))
+  function headHome() {
+    // conta pelo eixo das rodas, que não sai do lugar no giro final
+    const x = HUB.x - pose.x
+    const z = HUB.z - pose.z
+    const far = Math.hypot(x, z)
+    const turn = wrap(Math.atan2(-z, x) - pose.angle)
+    act.way ??= Math.abs(turn) > Math.PI / 2 ? -1 : 1
+    const miss = act.way > 0 ? turn : wrap(turn - Math.PI)
+    // chegou, ou acabou de passar do ponto
+    if (far < 0.15 || (far < 1 && Math.cos(miss) < 0)) act.there = true
+    if (act.there) {
+      const left = wrap(FACING - pose.angle)
+      if (Math.abs(left) < 0.02) return null
+      return { go: 0, spin: clamp(left * 4, 2.4) }
+    }
+    // freia a tempo de parar em cima dele
+    const go =
+      Math.max(0, Math.cos(miss)) ** 6 * Math.min(14, Math.sqrt(20 * far))
+    return { go: act.way * go, spin: clamp(miss * 5, 2.6) }
+  }
+
   // velocidade e giro que a manobra pede agora; sem resposta, ela acabou
   function wish(slice) {
     act.time -= slice
     if (act.time <= 0) return null
     if (act.kind === 'pause') return { go: 0, spin: 0 }
+    if (act.kind === 'home') return headHome()
     if (act.kind === 'spin') {
       act.left -= pace.spin * slice
       if (Math.abs(act.left) < 0.01) return null
@@ -467,15 +498,16 @@ async function start() {
     while (left > 0) {
       const slice = Math.min(left, 1 / 120)
       left -= slice
-      let want = driving ? steer() : wish(slice)
+      const steered = driving && act.kind !== 'home'
+      let want = steered ? steer() : wish(slice)
       if (!want) {
-        act = choose()
+        act = driving ? IDLE : choose()
         want = wish(slice)
       }
       // perto do limite, freia antes de chegar nele
       const reach = level(spot(want.go * 0.35))
       // a volta já acompanha a borda
-      if ((driving || act.kind !== 'lap') && reach > level(spot())) {
+      if ((steered || act.kind !== 'lap') && reach > level(spot())) {
         const spare = (1 - reach) * Math.min(area.a, area.b)
         want.go *= Math.min(1, Math.max(0, spare + 0.5))
         if (act.kind === 'straight' && spare < 0) act.time = 0
@@ -512,7 +544,9 @@ async function start() {
   const moving = () =>
     seen &&
     assembly.done() &&
-    (driving ? pressed.size || pace.go || pace.spin : !held)
+    (driving
+      ? pressed.size || pace.go || pace.spin || act.kind === 'home'
+      : !held)
   // só na primeira vez que o robô aparece; sem animação, já vem montado
   if (still.matches) assembly.finish()
 
@@ -521,6 +555,7 @@ async function start() {
     driving = mode === 'drive'
     letGo()
     act = { kind: 'pause', time: 0.5 }
+    modes[0].parentElement.classList.toggle('driving', driving)
     for (const button of modes)
       button.setAttribute('aria-pressed', button.dataset.mode === mode)
     box.querySelector('.robot-drive').hidden = !driving
@@ -532,6 +567,7 @@ async function start() {
   // `source` é a tecla ou o botão: dá para segurar mais de um
   function press(source, way) {
     if (!driving) return
+    act = IDLE
     pressed.set(source, way)
     show()
   }
@@ -650,6 +686,19 @@ async function start() {
       // com o mouse, as teclas já valem sem outro clique
       if (detail) stage.focus({ preventScroll: true })
     })
+
+  document.getElementById('robotHome').addEventListener('click', (event) => {
+    if (event.detail) stage.focus({ preventScroll: true })
+    clearTimeout(timer)
+    held = false
+    if (still.matches) {
+      // sem animação, já aparece no lugar
+      Object.assign(pose, HUB, { angle: FACING })
+      Object.assign(pace, { go: 0, spin: 0 })
+      act = IDLE
+    } else act = { ...HOME_ACT }
+    request()
+  })
 
   const KEYS = {
     ArrowUp: 'front',

@@ -1827,35 +1827,61 @@ main a,
 }
 
 /* modos do robô: anda sozinho ou obedece a quem visita */
-.robot-modes {
+.robot-bar {
   position: relative;
   z-index: 1;
-  display: flex;
   width: fit-content;
   margin: 8px auto 0;
+}
+
+.robot-modes {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   border: 2px solid var(--ink);
   border-radius: 999px;
   background: var(--paper);
-  overflow: clip;
+}
+
+/* a cápsula cheia desliza até o modo escolhido, como na troca de idioma */
+.robot-modes::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 50%;
+  border-radius: 999px;
+  background: var(--ink);
+  transition: transform 0.4s var(--ease);
+}
+
+.robot-modes.driving::before {
+  transform: translateX(100%);
 }
 
 .robot-modes button {
+  position: relative;
   min-height: 44px;
-  padding: 0 18px;
+  padding: 0 14px;
   border: 0;
+  border-radius: 999px;
   background: none;
   color: var(--ink);
   font-weight: 700;
   cursor: pointer;
+  transition: color 0.25s var(--ease);
 }
 
 .robot-modes button[aria-pressed='true'] {
-  background: var(--ink);
   color: var(--on-ink);
 }
 
-.robot-modes button:focus-visible {
-  outline-offset: -5px;
+/* ao lado, sem tirar o seletor do centro */
+.robot-bar #robotHome {
+  position: absolute;
+  top: 2px;
+  left: calc(100% + 10px);
+  width: 44px;
+  height: 44px;
 }
 
 /* a dica do teclado só aparece para quem usa mouse */
@@ -1878,7 +1904,7 @@ main a,
 
 .robot-drive {
   display: flex;
-  gap: 12px;
+  gap: 8px;
 }
 
 .robot-panel > [hidden] {
@@ -1887,7 +1913,7 @@ main a,
 
 /* um polegar anda, o outro vira */
 .robot-drive [data-drive='left'] {
-  margin-left: clamp(16px, 8vw, 40px);
+  margin-left: 14px;
 }
 
 .button.round {
@@ -1916,6 +1942,27 @@ main a,
 
 .robot-drive.reverse :is([data-drive='left'], [data-drive='right']) svg {
   transform: scaleX(-1);
+}
+
+/* em tela estreita, longe da linha de tinta e da borda */
+@media (max-width: 24em) {
+  .robot-modes button {
+    padding: 0 8px;
+    font-size: 0.85rem;
+  }
+  .robot-bar #robotHome {
+    left: calc(100% + 6px);
+  }
+  .robot-drive .round {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (max-width: 21.5em) {
+  .robot-panel {
+    padding-left: 30px;
+  }
 }
 
 /* segurar o botão não rola, não dá zoom nem seleciona a página */
@@ -2886,7 +2933,8 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .key-hint) {
     color: HighlightText;
   }
 
-  .lang::before {
+  .lang::before,
+  .robot-modes::before {
     display: none;
   }
 
