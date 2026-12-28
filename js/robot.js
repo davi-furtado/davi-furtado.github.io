@@ -543,6 +543,11 @@ async function start() {
   const pads = box.querySelectorAll('[data-drive]')
   function show() {
     const ways = [...pressed.values()]
+    // com a ré e a frente juntas, ele não sai do lugar: vale o sentido normal
+    pads[0].parentElement.classList.toggle(
+      'reverse',
+      ways.includes('back') && !ways.includes('front')
+    )
     for (const pad of pads)
       pad.classList.toggle('held', ways.includes(pad.dataset.drive))
     request()

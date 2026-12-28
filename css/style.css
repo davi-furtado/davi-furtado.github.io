@@ -1906,6 +1906,18 @@ main a,
   fill: currentColor;
 }
 
+/* setas curvas: o sentido em que o robô gira. De ré ele se inverte, e elas
+   também */
+.round .turn {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+
+.robot-drive.reverse :is([data-drive='left'], [data-drive='right']) svg {
+  transform: scaleX(-1);
+}
+
 /* segurar o botão não rola, não dá zoom nem seleciona a página */
 .robot-drive button {
   touch-action: none;
