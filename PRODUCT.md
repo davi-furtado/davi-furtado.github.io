@@ -16,7 +16,7 @@ Anyone who lands on the site, from a recruiter or teacher to a layperson with no
 
 ## Product Purpose
 
-Personal portfolio of Davi Furtado, a third-year student in a technical high-school program in Information Technology (Curso Técnico em Informática Integrado ao Ensino Médio). It presents who he is, the technologies and tools he has studied, and 12 projects he built, with links to GitHub and the live sites. Success is a visitor who understands quickly who Davi is, finds at least one project worth opening, and knows how to reach him.
+Personal portfolio of Davi Furtado, a third-year student in a technical high-school program in Information Technology (Curso Técnico em Informática Integrado ao Ensino Médio). It presents who he is, the technologies and tools he has studied, and 13 projects he built, with links to GitHub and the live sites. Success is a visitor who understands quickly who Davi is, finds at least one project worth opening, and knows how to reach him.
 
 ## Positioning
 
@@ -46,7 +46,7 @@ A student portfolio that proves skill through real, running projects (each with 
 
 ## Evidence on Hand
 
-- 12 projects with GitHub links, several with live sites. The user confirmed all projects stay.
+- 13 projects with GitHub links, several with live sites. The user confirmed all projects stay.
 - Published full paper (2026-10-14, pp. 190-196), co-authored by Davi Reis Furtado in the proceedings of the 23rd Latinoware (Latin.Science track): "Integração entre Algoritmos Físicos Manipuláveis e Programação Digital por meio de Visão Computacional". The English title on the site is our translation, not an official one. The article page shows no DOI of its own. https://sol.sbc.org.br/index.php/latinoware/article/view/48559.
 - Published article (expanded abstract, 2026-05-06, pp. 141-146), co-authored by Davi Reis Furtado at Simpósio Brasileiro de Computação na Educação Básica (SBC-EB): "Explorando o Movimento em Plano Inclinado por Meio da Robótica Educacional e do Pensamento Computacional" (EN: "Exploring Motion on an Inclined Plane Through Educational Robotics and Computational Thinking"). It describes an interdisciplinary activity of Educational Robotics, Programming and Physics with first-year students of the technical IT program. DOI 10.5753/sbceb.2026.19529, https://sol.sbc.org.br/index.php/sbceb/article/view/44403. Show it as a real credential, with the title, venue and link.
 - PyleTree started from RP Tree, by Leodanis Pozo Ramos (Real Python), credited in its README and license: keep that credit. Wiki Romântica was made by three students, listed in its README.
@@ -60,6 +60,8 @@ A student portfolio that proves skill through real, running projects (each with 
 - Robot sumo (IV Campeonato de Sumô de Robôs, XIII Mostra do Conhecimento, 2025), team MOTORHEAD, LEGO MINDSTORMS robot (stated by the user; photos `assets/robot-2025.jpg` of the robot and `assets/motorhead-2025.jpg` of Davi holding it). The 3D robot (`js/robot.js`) closes the achievements section on a floor made of the page's own grid (the user's idea, replacing the round arena), with no button and no disclaimer about its accuracy (the user's choice); it was estimated from photos; the foot of the front ramp is symmetric at the user's request, unlike the real robot; the hub is LDraw 67718 (set 51515), display off; only their robot is modelled, not the opponent (the user's choice): winning team in the controlled category, runner-up in the autonomous one. First place in admissions (2025). Source: https://portal1.iff.edu.br/nossos-campi/bom-jesus-do-itabapoana/noticias/estudante-que-conheceu-o-iff-durante-a-mostra-do-conhecimento-ingressa-na-instituicao-e-ministra-minicurso-pela-primeira-vez
 - Algoritmo Físico, stated by the user (2026-12-27): the hardest part was reading the blocks; he proposed ArUco markers, which removed the need for AI. Carlos Eduardo de Oliveira Barbosa designed the blocks and the problems; Gabriel de Almeida Dias helped with the problems, presentations and tests.
 - AI use, stated by the user (2026-12-27): design of Faltômetro, Algoritmo Físico and this portfolio, the interface of YouTube Downloader, and refactoring of PDFit and PyleTree.
+- Sala Temática, stated by the user (2026-12-28): made with teacher Everaldo Júnior for the 2026 exhibition. The commits show Davi's work on the quiz and the teacher's on the other activities; the site says only that they made it together.
+- Sanduba (school exercise in PHP and MySQL, with Arthur Figueiredo Mozella) is mentioned only in the SQL row (agreed with the user, 2026-12-28).
 - Getting better at React, FastAPI, automated tests and GitHub Actions (stated by the user, 2026-12-27).
 - Certificates in `assets/certificados/`, provided by the user for the site. The IHC 2026 one is in the name of the advisor, who presented the work there. Never add a document that shows ID numbers or an address.
 - No testimonials, clients, employment history or metrics exist; do not fabricate them.

@@ -58,7 +58,7 @@ for (const width of [320, 390, 768, 1280, 1920]) {
   await page.waitForTimeout(800)
   const theme = await page.getAttribute('html', 'data-theme')
   expect(theme === 'light', 'o botão de tema não mudou o tema')
-  // mesa dos projetos: doze lugares, seta, filtro, lista e link direto
+  // mesa dos projetos: treze lugares, seta, filtro, lista e link direto
   const front = () =>
     page.$eval(
       '.steer .pick',
@@ -66,10 +66,10 @@ for (const width of [320, 390, 768, 1280, 1920]) {
         `${box.querySelector('#projectSeat').textContent} ${box.querySelector('select').selectedOptions[0].text}`
     )
   const seats = (await page.$$('.entry:not(.off)')).length
-  expect(seats === 12, `${seats} projetos na mesa`)
+  expect(seats === 13, `${seats} projetos na mesa`)
   await page.click('.step.next')
   await page.waitForTimeout(1200)
-  expect(/^2\/12 /.test(await front()), `a seta parou em ${await front()}`)
+  expect(/^2\/13 /.test(await front()), `a seta parou em ${await front()}`)
   const text = page.locator('.entry:nth-child(2) .button')
   const box = await text.boundingBox()
   expect(
@@ -89,7 +89,7 @@ for (const width of [320, 390, 768, 1280, 1920]) {
   await page.click('.step.prev')
   await page.click('.step.prev')
   await page.waitForTimeout(1500)
-  expect(/^12\/12 /.test(await front()), `a volta parou em ${await front()}`)
+  expect(/^13\/13 /.test(await front()), `a volta parou em ${await front()}`)
   await page.click('.step.next')
   await page.click('.step.next')
   await page.waitForTimeout(1500)
@@ -98,7 +98,7 @@ for (const width of [320, 390, 768, 1280, 1920]) {
   for (let i = 0; i < 5; i += 1) await page.keyboard.press('ArrowRight')
   await page.waitForTimeout(1500)
   expect(
-    /^7\/12 /.test(await front()),
+    /^7\/13 /.test(await front()),
     `cinco setas pararam em ${await front()}`
   )
   expect((await lid('pyletree')) === '1.000', 'o notebook fechou de novo')
