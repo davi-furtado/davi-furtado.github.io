@@ -2632,30 +2632,44 @@
                 >Peças: LDraw</a
               >
             </figcaption>
-            <div
-              class="robot-modes"
-              role="group"
-              aria-label="Modo do robô"
-              data-label-pt="Modo do robô"
-              data-label-en="Robot mode"
-            >
-              <button
-                type="button"
-                data-mode="auto"
-                aria-pressed="true"
-                data-pt="Autônomo"
-                data-en="Autonomous"
+            <div class="robot-bar">
+              <div
+                class="robot-modes"
+                role="group"
+                aria-label="Modo do robô"
+                data-label-pt="Modo do robô"
+                data-label-en="Robot mode"
               >
-                Autônomo
-              </button>
-              <button
-                type="button"
-                data-mode="drive"
-                aria-pressed="false"
-                data-pt="Controlado"
-                data-en="Controlled"
-              >
-                Controlado
+                <button
+                  type="button"
+                  data-mode="auto"
+                  aria-pressed="true"
+                  data-pt="Autônomo"
+                  data-en="Autonomous"
+                >
+                  Autônomo
+                </button>
+                <button
+                  type="button"
+                  data-mode="drive"
+                  aria-pressed="false"
+                  data-pt="Controlado"
+                  data-en="Controlled"
+                >
+                  Controlado
+                </button>
+              </div>
+              <button type="button" class="button round" id="robotHome">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path class="turn" d="M12 1v5M12 18v5M1 12h5M18 12h5" />
+                  <circle class="turn" cx="12" cy="12" r="7" />
+                  <circle cx="12" cy="12" r="2.5" /></svg
+                ><span
+                  class="visually-hidden"
+                  data-pt="Centralizar o robô"
+                  data-en="Center the robot"
+                  >Centralizar o robô</span
+                >
               </button>
             </div>
             <div class="robot-panel">
