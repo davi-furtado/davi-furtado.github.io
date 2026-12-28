@@ -1815,19 +1815,19 @@ main a,
 
 /* pausa e liga o robô: js/robot.js mostra só a ação que vale agora */
 #robotToggle {
+  justify-content: center;
+  width: 52px;
+  height: 52px;
   margin-top: 36px;
+  padding: 0;
+  border-radius: 50%;
   cursor: pointer;
 }
 
-#robotToggle > span:not([hidden]) {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
 #robotToggle svg {
-  width: 20px;
-  height: 20px;
+  display: block;
+  width: 26px;
+  height: 26px;
   fill: currentColor;
 }
 
