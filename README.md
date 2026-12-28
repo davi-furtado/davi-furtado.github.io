@@ -18,7 +18,7 @@ O site apresenta:
 - vídeo do Algoritmo Físico funcionando;
 - gráfico de blocos com as tecnologias;
 - modelo 3D do robô da equipe MOTORHEAD;
-- layout responsivo, com versão compacta para impressão ou PDF.
+- layout responsivo, com versão compacta para impressão e em PDF, nos dois idiomas, gerada a cada publicação.
 
 ## Tecnologias usadas
 
@@ -66,7 +66,7 @@ Os ícones do GitHub Actions e do pytest vêm do [Devicon](https://github.com/de
 2. Escolha o carimbo: "No ar" para projeto com site, "Código" para os demais.
 3. Guarde em `assets/previews/` a tela do notebook, com 960 × 558, em `.jxl` e `.webp`: o site do projeto ou o programa funcionando.
 4. Dê ao card um nome curto em `id` e `data-project` (é também o endereço dele, como `#pdfit`) e acrescente esse nome ao `data-uses` das tecnologias que o projeto usa, na seção `#skills`: é o que liga a tecnologia ao projeto. Atualize também a linha com os nomes dos projetos. Trabalho que não está na mesa entra com `data-code`, o nome do repositório.
-5. A impressão ocupa 3 páginas, com o endereço de cada projeto escrito. Confira pelo botão "Salvar em PDF".
+5. A impressão ocupa 3 páginas, com o endereço de cada projeto escrito. Confira com `npm run pdf`, que gera `davi-furtado.pdf` e `davi-furtado-en.pdf` (fora do Git; o teste de fumaça precisa deles).
 6. Rode as verificações abaixo.
 
 ## Verificações
@@ -74,6 +74,7 @@ Os ícones do GitHub Actions e do pytest vêm do [Devicon](https://github.com/de
 ```bash
 npm run check                # formatação
 node scripts/verificar.js    # arquivos citados, âncoras, projetos e traduções
+npm run pdf                 # gera o PDF nos dois idiomas; o teste abaixo confere se ele abre
 node scripts/fumaca.js       # usa a mesa, o filtro e o robô no Chrome, em cinco larguras
 ```
 

@@ -63,6 +63,7 @@ A student portfolio that proves skill through real, running projects (each with 
 - Trindade Santa (diasadm8/trindade-santa), stated by the user (2026-12-28): made with diasadm8, who is Gabriel de Almeida Dias. The commits show Davi's work on the Astro migration, the GitHub Actions deploy, CSS/JS modules, SEO and the question form. The repository license forbids using its logo, photos or layout without written permission from the community, and the user confirmed the home page capture may be used here (2026-12-28). The card links only to the site, not to the repository (asked for by the user, 2026-12-28).
 - Sala Temática, stated by the user (2026-12-28): made with teacher Everaldo Júnior for the 2026 exhibition. The commits show Davi's work on the quiz and the teacher's on the other activities; the site says only that they made it together.
 - Sanduba (school exercise in PHP and MySQL, with Arthur Figueiredo Mozella) is mentioned only in the SQL row (agreed with the user, 2026-12-28).
+- Footer motto "Christo Nihil Præponere", on the page and in print, spelled as the user gave it (2026-12-28).
 - Getting better at React, FastAPI, automated tests and GitHub Actions (stated by the user, 2026-12-27).
 - Certificates in `assets/certificados/`, provided by the user for the site. The IHC 2026 one is in the name of the advisor, who presented the work there. Never add a document that shows ID numbers or an address.
 - No testimonials, clients, employment history or metrics exist; do not fabricate them.

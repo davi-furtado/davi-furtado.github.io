@@ -47,6 +47,13 @@ for (const width of [320, 390, 768, 1280, 1920]) {
   await page.goto(address, { waitUntil: 'load' })
   for (const language of ['en', 'pt']) {
     await page.click(`[data-language=${language}]`)
+    const pdf = await page.request.get(
+      await page.$eval('#savePdf', (link) => link.href)
+    )
+    expect(
+      pdf.ok() && (await pdf.body()).subarray(0, 4).toString() === '%PDF',
+      `o PDF não abre: ${pdf.url()}`
+    )
     const sideways = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth
     )

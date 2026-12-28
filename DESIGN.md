@@ -220,7 +220,7 @@ No modo de alto contraste do sistema (`forced-colors`), as cores são as que a p
 
 ### Print
 
-Ao imprimir ou salvar em PDF, a folha fica branca com tinta escura, em qualquer tema, e vira um documento de 3 páginas: uma foto só, os 14 projetos com o endereço escrito e, na última página, as tecnologias com a nota em número. Notebooks, blocos, robô em 3D, carimbos e logos ficam de fora.
+O botão "Abrir em PDF" leva a um arquivo pronto (`scripts/pdf.js`), porque a janela de impressão falha em parte dos navegadores do iPhone. Ao imprimir ou salvar em PDF, a folha fica branca com tinta escura, em qualquer tema, e vira um documento de 3 páginas: uma foto só, os 14 projetos com o endereço escrito e, na última página, as tecnologias com a nota em número. Notebooks, blocos, robô em 3D, carimbos e logos ficam de fora.
 
 ### Icons and share image
 
