@@ -156,6 +156,10 @@ for (const width of [320, 390, 768, 1280, 1920]) {
     { timeout: 20000 }
   )
   expect(await page.locator('.stage').isVisible(), 'o robô não apareceu')
+  const toggle = page.locator('#robotToggle')
+  const before = await toggle.innerText()
+  await toggle.click()
+  expect((await toggle.innerText()) !== before, 'o robô não pausou')
   await page.evaluate(() => window.scrollTo({ top: 1e6, behavior: 'instant' }))
   await page.waitForTimeout(500)
   const tab = await page.getAttribute('.tab[aria-current]', 'href')
