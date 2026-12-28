@@ -2609,12 +2609,18 @@
                 data-pt="Nosso robô em 3D: arraste para girar."
                 data-en="Our robot in 3D: drag to rotate it."
                 >Nosso robô em 3D: arraste para girar.</span
-              ><span
-                class="when-drive"
-                hidden
-                data-pt="Dirija com os botões, as setas ou WASD."
-                data-en="Drive with the buttons, the arrow keys or WASD."
-                >Dirija com os botões, as setas ou WASD.</span
+              ><span class="when-drive" hidden
+                ><span
+                  data-pt="Dirija com os botões, as setas ou WASD."
+                  data-en="Drive with the buttons, the arrow keys or WASD."
+                  >Dirija com os botões, as setas ou WASD.</span
+                >
+                <span
+                  class="with-keys"
+                  data-pt="Espaço troca o modo."
+                  data-en="Space switches modes."
+                  >Espaço troca o modo.</span
+                ></span
               >
               <a
                 class="link"
@@ -2653,36 +2659,6 @@
               </button>
             </div>
             <div class="robot-panel">
-              <button type="button" class="button round" id="robotToggle">
-                <span class="pause"
-                  ><svg
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <path d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg
-                  ><span
-                    class="visually-hidden"
-                    data-pt="Pausar o robô"
-                    data-en="Pause the robot"
-                    >Pausar o robô</span
-                  ></span
-                >
-                <span class="play" hidden
-                  ><svg
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <path d="M7 4l13 8-13 8z" /></svg
-                  ><span
-                    class="visually-hidden"
-                    data-pt="Ligar o robô"
-                    data-en="Start the robot"
-                    >Ligar o robô</span
-                  ></span
-                >
-              </button>
               <div class="robot-drive" hidden>
                 <button type="button" class="button round" data-drive="left">
                   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -2735,11 +2711,11 @@
               <span
                 id="stageLabel"
                 class="visually-hidden"
-                data-pt="Nosso robô em 3D andando pela folha: use as setas do teclado para girar ou, no modo controlado, as setas ou WASD para dirigir"
-                data-en="Our robot in 3D driving across the page: use the arrow keys to rotate it or, in controlled mode, the arrow keys or WASD to drive it"
+                data-pt="Nosso robô em 3D andando pela folha: use as setas do teclado para girar ou, no modo controlado, as setas ou WASD para dirigir. Espaço troca o modo"
+                data-en="Our robot in 3D driving across the page: use the arrow keys to rotate it or, in controlled mode, the arrow keys or WASD to drive it. Space switches modes"
                 >Nosso robô em 3D andando pela folha: use as setas do teclado
                 para girar ou, no modo controlado, as setas ou WASD para
-                dirigir</span
+                dirigir. Espaço troca o modo</span
               >
               <svg class="fold" aria-hidden="true" focusable="false">
                 <defs>

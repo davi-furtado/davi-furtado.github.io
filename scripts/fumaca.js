@@ -156,10 +156,6 @@ for (const width of [320, 390, 768, 1280, 1920]) {
     { timeout: 20000 }
   )
   expect(await page.locator('.stage').isVisible(), 'o robô não apareceu')
-  const toggle = page.locator('#robotToggle')
-  const before = await toggle.innerText()
-  await toggle.click()
-  expect((await toggle.innerText()) !== before, 'o robô não pausou')
   await page.locator('[data-mode="drive"]').click()
   expect(
     (await page.locator('[data-drive]:visible').count()) === 4,
