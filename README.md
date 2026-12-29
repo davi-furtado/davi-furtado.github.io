@@ -1,12 +1,28 @@
+<div align="center">
+
 # Meu Portfólio
 
-[🇺🇸 English](en.md) | 🇧🇷 Português
+_Site pessoal e portfólio de Davi Furtado._
 
-Site pessoal e portfólio.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green?style=for-the-badge)](LICENSE)
 
-## Sobre o projeto
+🇧🇷 Português | [🇺🇸 English](en.md)
 
-O site apresenta:
+[Acessar o site](https://davi-furtado.github.io/)
+
+</div>
+
+## Sobre
+
+Site estático, em português e inglês, com meus projetos, artigos, conquistas e contato.
+
+![Início do site, com a apresentação e a foto](assets/previews/portfolio.webp)
+
+## Funcionalidades
 
 - informações sobre mim;
 - tecnologias e ferramentas estudadas;
@@ -22,14 +38,19 @@ O site apresenta:
 - modelo 3D do robô da equipe MOTORHEAD, que anda sozinho ou é dirigido pelo visitante;
 - layout responsivo, com versão compacta para impressão e em PDF, nos dois idiomas, gerada a cada publicação.
 
-## Tecnologias usadas
+## Instalação
 
-- HTML5
-- CSS3
-- JavaScript
-- three.js, no robô em 3D
+### Requisitos
 
-## Como executar
+- [Node.js](https://nodejs.org/)
+- [Python](https://www.python.org/), para o servidor local
+
+### Passo a passo
+
+```bash
+git clone https://github.com/davi-furtado/davi-furtado.github.io.git
+cd davi-furtado.github.io
+```
 
 Com o Node.js instalado, baixe as dependências. O comando também prepara o three.js na pasta `src/`:
 
@@ -37,7 +58,9 @@ Com o Node.js instalado, baixe as dependências. O comando também prepara o thr
 npm install
 ```
 
-Depois, inicie um servidor local na pasta do projeto. O robô em 3D não abre com o arquivo aberto direto no navegador:
+## Como usar
+
+Inicie um servidor local na pasta do projeto. O robô em 3D não abre com o arquivo aberto direto no navegador:
 
 ```bash
 python -m http.server
@@ -71,7 +94,16 @@ Os ícones do GitHub Actions e do pytest vêm do [Devicon](https://github.com/de
 5. A impressão ocupa 3 páginas, com o endereço de cada projeto escrito. Confira com `npm run pdf`, que gera `davi-furtado.pdf` e `davi-furtado-en.pdf` (fora do Git; o teste de fumaça precisa deles).
 6. Rode as verificações abaixo.
 
-## Verificações
+## Desenvolvimento
+
+### Tecnologias usadas
+
+- HTML5
+- CSS3
+- JavaScript
+- three.js, no robô em 3D
+
+### Verificações
 
 ```bash
 npm run check                # formatação
@@ -82,11 +114,11 @@ node scripts/fumaca.js       # usa a mesa, o filtro e o robô no Chrome, em cinc
 
 O teste no navegador usa o Chrome indicado em `CHROME_PATH`.
 
-## Publicação
+### Publicação
 
 Todo pull request passa pelas verificações. O merge na `main` roda tudo de novo e, se nada falhar, publica o site no GitHub Pages. Vai para o ar só o que a página usa; documentos e scripts ficam de fora. A publicação acrescenta a versão do commit aos endereços de CSS e JS (`?v=...`), para o navegador não misturar arquivos novos com antigos guardados.
 
-## Estrutura
+### Estrutura
 
 ```text
 ./
@@ -102,6 +134,26 @@ Todo pull request passa pelas verificações. O merge na `main` roda tudo de nov
 ├── README.md
 └── en.md       # Este README em inglês
 ```
+
+## Histórico de versões
+
+Ainda não há versões publicadas. Todas as mudanças estão no [histórico de commits](https://github.com/davi-furtado/davi-furtado.github.io/commits/main).
+
+## Como contribuir
+
+Encontrou um erro ou tem uma ideia? Abra uma [issue](https://github.com/davi-furtado/davi-furtado.github.io/issues). Para enviar uma mudança:
+
+1. Faça um [fork](https://github.com/davi-furtado/davi-furtado.github.io/fork) do repositório.
+2. Crie um branch: `git checkout -b minha-mudanca`.
+3. Faça o commit: `git commit -m "Descreva a mudança"`.
+4. Envie o branch: `git push origin minha-mudanca`.
+5. Abra um pull request.
+
+Antes de enviar, rode as [verificações](#verificações).
+
+## Autores
+
+- [Davi Reis Furtado](https://github.com/davi-furtado)
 
 ## Licença
 
