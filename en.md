@@ -58,6 +58,17 @@ With Node.js installed, download the dependencies. This command also prepares th
 npm install
 ```
 
+### With Docker
+
+Instead of the steps above, with [Docker](https://docs.docker.com/get-started/get-docker/) installed, run this in the project folder:
+
+```bash
+docker build -t portfolio .
+docker run --rm -p 8080:8080 portfolio
+```
+
+Open `http://localhost:8080/`. The image already includes the PDFs of the download button.
+
 ## Usage
 
 Start a local server in the project folder. The 3D robot does not load if you open the file directly in the browser:
