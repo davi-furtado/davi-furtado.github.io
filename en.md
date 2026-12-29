@@ -64,23 +64,23 @@ Instead of the steps above, with [Docker](https://docs.docker.com/get-started/ge
 
 ```bash
 docker build -t portfolio .
-docker run --rm -p 8080:8080 portfolio
+docker run --rm -p 80:8080 portfolio
 ```
 
-Open `http://localhost:8080/`. The image already includes the PDFs of the download button.
+Open `http://localhost/`. The image already includes the PDFs of the download button. If port 80 is busy, replace `80:8080` with `8080:8080` and open port 8080.
 
 ## Usage
 
 Start a local server in the project folder. The 3D robot does not load if you open the file directly in the browser:
 
 ```bash
-python -m http.server
+python -m http.server 80
 ```
 
 > [!TIP]
 > If you use **VS Code**, you can run the site locally with the **Live Server** extension
 
-Finally, go to `http://localhost:8000`.
+Finally, go to `http://localhost`. If port 80 is busy or blocked, use another one, such as `python -m http.server 8000`.
 
 ## Images
 

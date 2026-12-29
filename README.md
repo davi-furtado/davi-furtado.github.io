@@ -64,23 +64,23 @@ Em vez dos passos acima, com o [Docker](https://docs.docker.com/get-started/get-
 
 ```bash
 docker build -t portfolio .
-docker run --rm -p 8080:8080 portfolio
+docker run --rm -p 80:8080 portfolio
 ```
 
-Abra `http://localhost:8080/`. A imagem já inclui os PDFs do botão de baixar.
+Abra `http://localhost/`. A imagem já inclui os PDFs do botão de baixar. Se a porta 80 estiver ocupada, troque `80:8080` por `8080:8080` e abra na porta 8080.
 
 ## Como usar
 
 Inicie um servidor local na pasta do projeto. O robô em 3D não abre com o arquivo aberto direto no navegador:
 
 ```bash
-python -m http.server
+python -m http.server 80
 ```
 
 > [!TIP]
 > Caso você use o **VS Code**, é possível rodar o site localmente com a extensão **Live Server**
 
-Por fim, acesse `http://localhost:8000`.
+Por fim, acesse `http://localhost`. Se a porta 80 estiver ocupada ou bloqueada, use outra, como `python -m http.server 8000`.
 
 ## Imagens
 
