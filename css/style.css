@@ -1875,15 +1875,6 @@ main a,
   color: var(--on-ink);
 }
 
-/* ao lado, sem tirar o seletor do centro */
-.robot-bar #robotHome {
-  position: absolute;
-  top: 2px;
-  left: calc(100% + 18px);
-  width: 44px;
-  height: 44px;
-}
-
 /* a dica do teclado só aparece para quem usa mouse */
 @media not ((hover: hover) and (pointer: fine)) {
   .with-keys {
@@ -1898,6 +1889,7 @@ main a,
   z-index: 6;
   display: flex;
   justify-content: center;
+  gap: 16px;
   height: 0;
   margin-top: 12px;
 }
@@ -1909,11 +1901,6 @@ main a,
 
 .robot-panel > [hidden] {
   display: none;
-}
-
-/* um polegar anda, o outro vira */
-.robot-drive [data-drive='left'] {
-  margin-left: 14px;
 }
 
 .button.round {
@@ -1940,7 +1927,7 @@ main a,
   stroke-width: 3;
 }
 
-.robot-drive.reverse :is([data-drive='left'], [data-drive='right']) svg {
+.robot-panel.reverse :is([data-drive='left'], [data-drive='right']) svg {
   transform: scaleX(-1);
 }
 
@@ -1949,27 +1936,38 @@ main a,
   .robot-modes button {
     padding: 0 8px;
   }
+  .robot-panel {
+    gap: 12px;
+  }
+  .robot-drive {
+    gap: 6px;
+  }
+  .robot-panel .round {
+    width: 44px;
+    height: 44px;
+  }
 }
 
 @media (max-width: 24em) {
   .robot-modes button {
     font-size: 0.85rem;
   }
-  .robot-bar #robotHome {
-    left: calc(100% + 14px);
-  }
-  .robot-drive .round {
-    width: 48px;
-    height: 48px;
+  .robot-bar,
+  .robot-panel {
+    left: 12px;
   }
 }
 
 @media (max-width: 21.5em) {
   .robot-panel {
-    padding-left: 30px;
+    gap: 8px;
   }
-  .robot-bar #robotHome {
-    left: calc(100% + 10px);
+  .robot-drive {
+    gap: 4px;
+  }
+  .robot-bar,
+  .robot-panel {
+    left: 18px;
   }
 }
 

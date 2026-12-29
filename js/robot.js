@@ -554,7 +554,8 @@ async function start() {
     modes[0].parentElement.classList.toggle('driving', driving)
     for (const button of modes)
       button.setAttribute('aria-pressed', button.dataset.mode === mode)
-    box.querySelector('.robot-drive').hidden = !driving
+    for (const group of box.querySelectorAll('.robot-drive'))
+      group.hidden = !driving
     box.querySelector('.when-auto').hidden = driving
     box.querySelector('.when-drive').hidden = !driving
     request()
@@ -576,10 +577,12 @@ async function start() {
   function show() {
     const ways = [...pressed.values()]
     // com a ré e a frente juntas, ele não sai do lugar: vale o sentido normal
-    pads[0].parentElement.classList.toggle(
-      'reverse',
-      ways.includes('back') && !ways.includes('front')
-    )
+    box
+      .querySelector('.robot-panel')
+      .classList.toggle(
+        'reverse',
+        ways.includes('back') && !ways.includes('front')
+      )
     for (const pad of pads)
       pad.classList.toggle('held', ways.includes(pad.dataset.drive))
     request()
