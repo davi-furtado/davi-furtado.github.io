@@ -2762,13 +2762,15 @@
                 data-en="Camera position"
                 >Posição da câmera</label
               >
-              <input
-                type="range"
-                id="foldTilt"
-                min="-100"
-                max="100"
-                value="45"
-              />
+              <div class="tilt-track">
+                <input
+                  type="range"
+                  id="foldTilt"
+                  min="-100"
+                  max="100"
+                  value="45"
+                /><span class="tilt-value" aria-hidden="true"></span>
+              </div>
             </div>
           </figure>
         </section>
