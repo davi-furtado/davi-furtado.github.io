@@ -1879,7 +1879,7 @@ main a,
 .robot-bar #robotHome {
   position: absolute;
   top: 2px;
-  left: calc(100% + 10px);
+  left: calc(100% + 18px);
   width: 44px;
   height: 44px;
 }
@@ -1945,13 +1945,18 @@ main a,
 }
 
 /* em tela estreita, longe da linha de tinta e da borda */
-@media (max-width: 24em) {
+@media (max-width: 28em) {
   .robot-modes button {
     padding: 0 8px;
+  }
+}
+
+@media (max-width: 24em) {
+  .robot-modes button {
     font-size: 0.85rem;
   }
   .robot-bar #robotHome {
-    left: calc(100% + 6px);
+    left: calc(100% + 14px);
   }
   .robot-drive .round {
     width: 48px;
@@ -1962,6 +1967,9 @@ main a,
 @media (max-width: 21.5em) {
   .robot-panel {
     padding-left: 30px;
+  }
+  .robot-bar #robotHome {
+    left: calc(100% + 10px);
   }
 }
 
