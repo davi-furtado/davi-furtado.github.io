@@ -71,16 +71,16 @@ Open `http://localhost/`. The image already includes the PDFs of the download bu
 
 ## Usage
 
-Start a local server in the project folder. The 3D robot does not load if you open the file directly in the browser:
+Start a local server in the project folder. The 3D robot and links without `.html` do not work if you open the file directly in the browser:
 
 ```bash
-python -m http.server 80
+npm run dev
 ```
 
 > [!TIP]
 > If you use **VS Code**, you can run the site locally with the **Live Server** extension
 
-Finally, go to `http://localhost`. If port 80 is busy or blocked, use another one, such as `python -m http.server 8000`.
+Finally, go to `http://localhost`. If port 80 is busy or blocked, use another one, such as `npx serve --listen 4321 .`. On a phone on the same network, use `http://PC-IP`.
 
 ## Images
 
