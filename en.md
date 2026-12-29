@@ -131,19 +131,50 @@ Every pull request goes through the checks. Merging into `main` runs them all ag
 
 ### Structure
 
+Generated with [PyleTree](https://github.com/davi-furtado/pyletree) (`pyletree -git -d -n -i .impeccable "assets/*"`); the comments were added by hand:
+
 ```text
-./
-├── assets/     # Images, icons, flags, fonts, certificates and 3D model
-├── css/        # Stylesheets
-├── js/         # Interaction, language switching, project table and 3D robot
-├── scripts/    # three.js setup and checks
-├── .github/    # Checks, publishing and dependency updates
-├── DESIGN.md   # Design rules (in Portuguese)
-├── PRODUCT.md  # Audience, content and confirmed facts
+davi-furtado.github.io/
+├── .github/
+│   ├── workflows/
+│   │   └── deploy-pages.yml  # checks and publishes to GitHub Pages
+│   └── dependabot.yml        # dependency updates
+├── assets/                   # images, icons, flags, fonts, certificates and 3D model
+├── css/                      # style sheet
+│   └── style.css
+├── js/
+│   ├── mesa.js               # projects table
+│   ├── robot.js              # 3D robot
+│   └── script.js             # interaction and language switch
+├── scripts/                  # three.js preparation, PDFs and checks
+│   ├── copy-assets.js
+│   ├── fumaca.js
+│   ├── pdf.js
+│   ├── three.js
+│   └── verificar.js
+├── .dockerignore
+├── .editorconfig
+├── .gitattributes
+├── .gitignore
+├── .prettierignore
+├── .prettierrc.json
+├── apple-touch-icon.png
+├── DESIGN.md                 # design rules (in Portuguese)
+├── Dockerfile                # Docker image
+├── en.md
+├── favicon.ico
+├── favicon.svg
+├── google8971b883790d4f62.html
 ├── index.html
 ├── LICENSE
-├── README.md   # This README in Portuguese
-└── en.md
+├── nginx.conf
+├── package-lock.json
+├── package.json
+├── PRODUCT.md                # audience, content and confirmed facts
+├── README.md                 # this README in Portuguese
+├── robots.txt
+├── site.webmanifest
+└── sitemap.xml
 ```
 
 The code uses English names; the comments are in Portuguese.
