@@ -131,19 +131,50 @@ Todo pull request passa pelas verificações. O merge na `main` roda tudo de nov
 
 ### Estrutura
 
+Gerada com o [PyleTree](https://github.com/davi-furtado/pyletree) (`pyletree -git -d -n -i .impeccable "assets/*"`); os comentários foram acrescentados à mão:
+
 ```text
-./
-├── assets/     # Imagens, ícones, bandeiras, fontes, certificados e modelo 3D
-├── css/        # Folhas de estilo
-├── js/         # Interação, troca de idioma, mesa dos projetos e robô em 3D
-├── scripts/    # Preparação do three.js e verificações
-├── .github/    # Verificação, publicação e atualização das dependências
-├── DESIGN.md   # Regras de design
-├── PRODUCT.md  # Público, conteúdo e fatos confirmados
+davi-furtado.github.io/
+├── .github/
+│   ├── workflows/
+│   │   └── deploy-pages.yml  # verificação e publicação no GitHub Pages
+│   └── dependabot.yml        # atualização das dependências
+├── assets/                   # imagens, ícones, bandeiras, fontes, certificados e modelo 3D
+├── css/                      # folha de estilo
+│   └── style.css
+├── js/
+│   ├── mesa.js               # mesa dos projetos
+│   ├── robot.js              # robô em 3D
+│   └── script.js             # interação e troca de idioma
+├── scripts/                  # preparação do three.js, PDFs e verificações
+│   ├── copy-assets.js
+│   ├── fumaca.js
+│   ├── pdf.js
+│   ├── three.js
+│   └── verificar.js
+├── .dockerignore
+├── .editorconfig
+├── .gitattributes
+├── .gitignore
+├── .prettierignore
+├── .prettierrc.json
+├── apple-touch-icon.png
+├── DESIGN.md                 # regras de design
+├── Dockerfile                # imagem Docker
+├── en.md                     # este README em inglês
+├── favicon.ico
+├── favicon.svg
+├── google8971b883790d4f62.html
 ├── index.html
 ├── LICENSE
+├── nginx.conf
+├── package-lock.json
+├── package.json
+├── PRODUCT.md                # público, conteúdo e fatos confirmados
 ├── README.md
-└── en.md       # Este README em inglês
+├── robots.txt
+├── site.webmanifest
+└── sitemap.xml
 ```
 
 ## Histórico de versões
