@@ -142,10 +142,6 @@ async function start() {
     const focal = height / 2 / Math.tan(LENS)
     const across = width / 2 / focal
     Object.assign(paper, { width, height, focal, across, slope: drop / width })
-    slider.setAttribute(
-      'aria-valuetext',
-      `${Math.round((aside(HOME) * 180) / Math.PI)}°`
-    )
     camera.aspect = width / height
     camera.fov = (LENS * 360) / Math.PI
     camera.updateProjectionMatrix()
@@ -754,7 +750,57 @@ async function start() {
     if (still.matches) setMode('drive')
   })
 
+  // o centro puxa a bolinha para si quando ela passa perto; pelo teclado, que
+  // já anda de um em um, dá para parar em qualquer valor
+  const PULL = 10
+  const track = slider.parentElement
+  const bubble = track.querySelector('.tilt-value')
+  let typed = false
+  let bubbleTimer = 0
+  function showTilt() {
+    const value = Number(slider.value)
+    const amount = Math.abs(value)
+    const english = document.documentElement.lang === 'en'
+    const side =
+      value < 0
+        ? english
+          ? 'to the left'
+          : 'para a esquerda'
+        : english
+          ? 'to the right'
+          : 'para a direita'
+    slider.setAttribute(
+      'aria-valuetext',
+      value ? `${amount}% ${side}` : english ? 'Center' : 'Centro'
+    )
+    bubble.textContent = `${value < 0 ? '◂ ' : ''}${amount}%${value > 0 ? ' ▸' : ''}`
+    track.style.setProperty('--at', (value + 100) / 200)
+  }
+  // o balão aparece enquanto alguém mexe e some logo depois
+  function openBubble() {
+    clearTimeout(bubbleTimer)
+    track.parentElement.classList.add('moving')
+  }
+  function closeBubble() {
+    clearTimeout(bubbleTimer)
+    bubbleTimer = setTimeout(
+      () => track.parentElement.classList.remove('moving'),
+      900
+    )
+  }
+  slider.addEventListener('pointerdown', () => {
+    typed = false
+    openBubble()
+  })
+  slider.addEventListener('keydown', () => (typed = true))
+  for (const end of ['change', 'pointerup', 'pointercancel', 'blur'])
+    slider.addEventListener(end, closeBubble)
+  showTilt()
+
   slider.addEventListener('input', () => {
+    if (!typed && Math.abs(slider.value) <= PULL) slider.value = 0
+    showTilt()
+    openBubble()
     layout()
     request()
   })
@@ -764,6 +810,9 @@ async function start() {
     floor.paint()
     request()
   }).observe(document.documentElement, { attributeFilter: ['data-theme'] })
+  new MutationObserver(showTilt).observe(document.documentElement, {
+    attributeFilter: ['lang']
+  })
 
   // no celular, a vertical só move a câmera depois de um leve giro do robô: no
   // mesmo gesto ou nos seguintes, enquanto ele não volta a andar. Fora disso,
