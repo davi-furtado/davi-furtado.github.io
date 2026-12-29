@@ -776,7 +776,6 @@ async function start() {
     )
     bubble.textContent = `${value < 0 ? '◂ ' : ''}${amount}%${value > 0 ? ' ▸' : ''}`
     track.style.setProperty('--at', (value + 100) / 200)
-    track.classList.toggle('centered', value === 0)
   }
   // o balão aparece enquanto alguém mexe e some logo depois
   function openBubble() {
