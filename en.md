@@ -32,7 +32,7 @@ A static website, in Portuguese and English, with my projects, papers, achieveme
 - achievements in olympiads and robotics, and workshops I have taught;
 - dark mode by default, with a light mode option;
 - Portuguese and English versions;
-- a 3D round table with the 14 projects, which spins by dragging, with the arrows or from the list, and can be filtered by technology;
+- a 3D round table with the 15 projects, which spins by dragging, with the arrows or from the list, and can be filtered by technology;
 - a video of Physical Algorithm in action;
 - a block chart of the technologies;
 - a 3D model of team MOTORHEAD's robot, which drives itself or is driven by the visitor;

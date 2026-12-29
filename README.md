@@ -32,7 +32,7 @@ Site estático, em português e inglês, com meus projetos, artigos, conquistas 
 - conquistas em olimpíadas e robótica e minicursos ministrados;
 - modo escuro por padrão, com opção de modo claro;
 - suporte aos idiomas português e inglês;
-- mesa redonda em 3D com os 14 projetos, que gira ao arrastar, pelas setas ou pela lista, com filtro por tecnologia;
+- mesa redonda em 3D com os 15 projetos, que gira ao arrastar, pelas setas ou pela lista, com filtro por tecnologia;
 - vídeo do Algoritmo Físico funcionando;
 - gráfico de blocos com as tecnologias;
 - modelo 3D do robô da equipe MOTORHEAD, que anda sozinho ou é dirigido pelo visitante;
