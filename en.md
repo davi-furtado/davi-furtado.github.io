@@ -10,7 +10,7 @@ _Davi Furtado's personal website and portfolio._
 ![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
 [![License MIT](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
 
-🇺🇸 English | [🇧🇷 Português](README.md)
+[🇧🇷 Português](README.md) | 🇺🇸 English
 
 [Visit the site](https://davi-furtado.github.io/?lang=en)
 
