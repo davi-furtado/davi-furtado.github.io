@@ -751,10 +751,9 @@ async function start() {
     if (still.matches) setMode('drive')
   })
 
-  // arrastando, a bolinha gruda de 5 em 5, e o centro puxa de mais longe; pelo
-  // teclado, que já anda de um em um, dá para parar em qualquer valor
-  const NOTCH = 5
-  const PULL = 4
+  // arrastando, a bolinha anda livre e só gruda no centro; pelo teclado, que já
+  // anda de um em um, dá para parar em qualquer valor
+  const PULL = 8
   const track = slider.parentElement
   const bubble = track.querySelector('.tilt-value')
   let typed = false
@@ -801,10 +800,7 @@ async function start() {
   showTilt()
 
   slider.addEventListener('input', () => {
-    if (!typed) {
-      const near = Math.round(slider.value / NOTCH) * NOTCH
-      slider.value = Math.abs(slider.value) <= PULL ? 0 : near
-    }
+    if (!typed && Math.abs(slider.value) <= PULL) slider.value = 0
     showTilt()
     openBubble()
     layout()
