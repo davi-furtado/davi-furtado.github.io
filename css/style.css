@@ -2061,11 +2061,6 @@ main a,
   width: 100%;
 }
 
-/* no centro, o controle inteiro troca a caneta azul pela vermelha */
-.tilt-track.centered {
-  --ink: var(--red);
-}
-
 /* balão com a porcentagem, em cima da bolinha (28px), só enquanto se mexe */
 .tilt-value {
   position: absolute;
