@@ -58,6 +58,17 @@ Com o Node.js instalado, baixe as dependências. O comando também prepara o thr
 npm install
 ```
 
+### Com Docker
+
+Em vez dos passos acima, com o [Docker](https://docs.docker.com/get-started/get-docker/) instalado, rode na pasta do projeto:
+
+```bash
+docker build -t portfolio .
+docker run --rm -p 8080:8080 portfolio
+```
+
+Abra `http://localhost:8080/`. A imagem já inclui os PDFs do botão de baixar.
+
 ## Como usar
 
 Inicie um servidor local na pasta do projeto. O robô em 3D não abre com o arquivo aberto direto no navegador:
