@@ -1894,9 +1894,56 @@ main a,
   margin-top: 12px;
 }
 
+/* no autônomo, ficam recolhidos atrás do botão do meio: já ocupam o lugar,
+   mas não se veem nem recebem foco. No controlado, saem dele para os lados, os
+   de dentro primeiro, e voltam na ordem contrária */
 .robot-drive {
   display: flex;
   gap: 8px;
+  visibility: hidden;
+  transition: visibility 0s 0.4s;
+}
+
+.robot-drive button {
+  --from: 68px;
+  --late: 0s;
+  opacity: 0;
+  transform: translateX(var(--from)) scale(0.4);
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    opacity 0.25s var(--ease) calc(0.08s - var(--late)),
+    transform 0.32s var(--ease) calc(0.08s - var(--late));
+}
+
+.robot-drive [data-drive='back'] {
+  --from: 128px;
+  --late: 0.08s;
+}
+
+.robot-drive [data-drive='left'] {
+  --from: -68px;
+}
+
+.robot-drive [data-drive='right'] {
+  --from: -128px;
+  --late: 0.08s;
+}
+
+.driving .robot-drive {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.driving .robot-drive button {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s, 0s, var(--late), var(--late);
+}
+
+.robot-panel #robotHome {
+  position: relative;
+  z-index: 1;
 }
 
 .robot-panel > [hidden] {
