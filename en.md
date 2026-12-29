@@ -1,12 +1,28 @@
+<div align="center">
+
 # My Portfolio
+
+_Davi Furtado's personal website and portfolio._
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
+[![License MIT](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
 
 🇺🇸 English | [🇧🇷 Português](README.md)
 
-Personal website and portfolio, live at [davi-furtado.github.io](https://davi-furtado.github.io/?lang=en).
+[Visit the site](https://davi-furtado.github.io/?lang=en)
 
-## About the project
+</div>
 
-The site features:
+## About
+
+A static website, in Portuguese and English, with my projects, papers, achievements and contact details.
+
+![Top of the website, with the introduction and photo](assets/previews/portfolio.webp)
+
+## Features
 
 - information about me;
 - technologies and tools I have studied;
@@ -22,14 +38,19 @@ The site features:
 - a 3D model of team MOTORHEAD's robot, which drives itself or is driven by the visitor;
 - a responsive layout, with a compact version for printing and as a PDF, in both languages, generated on every release.
 
-## Technologies used
+## Installation
 
-- HTML5
-- CSS3
-- JavaScript
-- three.js, for the 3D robot
+### Requirements
 
-## Running locally
+- [Node.js](https://nodejs.org/)
+- [Python](https://www.python.org/), for the local server
+
+### Steps
+
+```bash
+git clone https://github.com/davi-furtado/davi-furtado.github.io.git
+cd davi-furtado.github.io
+```
 
 With Node.js installed, download the dependencies. This command also prepares three.js in the `src/` folder:
 
@@ -37,7 +58,9 @@ With Node.js installed, download the dependencies. This command also prepares th
 npm install
 ```
 
-Then start a local server in the project folder. The 3D robot does not load if you open the file directly in the browser:
+## Usage
+
+Start a local server in the project folder. The 3D robot does not load if you open the file directly in the browser:
 
 ```bash
 python -m http.server
@@ -71,7 +94,16 @@ The GitHub Actions and pytest icons come from [Devicon](https://github.com/devic
 5. The printed version takes 3 pages, with each project's address written out. Check it with `npm run pdf`, which generates `davi-furtado.pdf` and `davi-furtado-en.pdf` (kept out of Git; the smoke test needs them).
 6. Run the checks below.
 
-## Checks
+## Development
+
+### Technologies used
+
+- HTML5
+- CSS3
+- JavaScript
+- three.js, for the 3D robot
+
+### Checks
 
 ```bash
 npm run check                # formatting
@@ -82,11 +114,11 @@ node scripts/fumaca.js       # uses the table, the filter and the robot in Chrom
 
 The browser test uses the Chrome set in `CHROME_PATH`.
 
-## Publishing
+### Publishing
 
 Every pull request goes through the checks. Merging into `main` runs them all again and, if nothing fails, publishes the site to GitHub Pages. Only what the page uses goes live; documents and scripts are left out. Publishing adds the commit version to the CSS and JS addresses (`?v=...`), so the browser does not mix new files with old cached ones.
 
-## Structure
+### Structure
 
 ```text
 ./
@@ -104,6 +136,26 @@ Every pull request goes through the checks. Merging into `main` runs them all ag
 ```
 
 The code uses English names; the comments are in Portuguese.
+
+## Release history
+
+There are no published releases yet. Every change is in the [commit history](https://github.com/davi-furtado/davi-furtado.github.io/commits/main).
+
+## Contributing
+
+Found a bug or have an idea? Open an [issue](https://github.com/davi-furtado/davi-furtado.github.io/issues). To send a change:
+
+1. [Fork](https://github.com/davi-furtado/davi-furtado.github.io/fork) the repository.
+2. Create a branch: `git checkout -b my-change`.
+3. Commit your change: `git commit -m "Describe the change"`.
+4. Push the branch: `git push origin my-change`.
+5. Open a pull request.
+
+Before sending, run the [checks](#checks).
+
+## Authors
+
+- [Davi Reis Furtado](https://github.com/davi-furtado)
 
 ## License
 
