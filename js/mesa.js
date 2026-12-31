@@ -152,11 +152,8 @@
   // cada notebook abre uma vez por visita, quando a pessoa chega nele, e
   // continua aberto
   const opened = new Set()
-  // deitada, a tampa mostra a capa; aberta, é uma folha só, sem fatias em 3D
   function setLid(entry, open) {
-    const laptop = entry.querySelector('.laptop')
-    laptop.style.setProperty('--open', open.toFixed(3))
-    laptop.classList.toggle('shut', open < 0.15)
+    entry.querySelector('.laptop').style.setProperty('--open', open.toFixed(3))
   }
   function openLid(entry) {
     if (opened.has(entry)) return
@@ -568,6 +565,15 @@
     flank.className = 'flank'
     flank.ariaHidden = 'true'
     block.append(flank)
+  })
+  // o corpo do notebook: laterais da base e, na tampa, costas, topo e laterais
+  document.querySelectorAll('.laptop').forEach((laptop) => {
+    const body = document.createElement('span')
+    body.className = 'case'
+    body.innerHTML =
+      '<i class="back"></i><i class="top"></i><i class="left"></i><i class="right"></i>'
+    laptop.querySelector('.deck').innerHTML = '<i></i><i></i>'
+    laptop.querySelector('.lid').before(body)
   })
   all.forEach((entry) => setLid(entry, 0))
   table.classList.add('turning')
