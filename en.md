@@ -100,7 +100,7 @@ The GitHub Actions and pytest icons come from [Devicon](https://github.com/devic
 
 1. In `index.html`, copy an `<article class="entry">` from the `#projects` section and change the text. The table makes room for each project on its own; just update the total in `scripts/fumaca.js`. Each text appears in Portuguese in the content and in `data-pt`, and in English in `data-en`.
 2. Choose the stamp: "No ar" (live) for projects with a website, "Código" (code) for the others.
-3. Save the laptop screen in `assets/previews/`, at 960 × 558, as `.jxl` and `.webp`: the project's website or the program running.
+3. Save the laptop screen in `assets/previews/`, at 960 × 558, as `.jxl` and `.webp`: the project's website or the program running. If it has light and dark themes, also save the light version, with `-light` at the end of the name, and add `data-themed` to the `<picture>`: the screen changes along with the website's theme.
 4. Give the card a short name in `id` and `data-project` (it is also its address, as in `#pdfit`) and add that name to the `data-uses` of the technologies the project uses, in the `#skills` section: this is what links the technology to the project. Also update the line with the project names. Work that is not on the table goes in `data-code`, with the repository name.
 5. The printed version takes 3 pages, with each project's address written out. Check it with `npm run pdf`, which generates `davi-furtado.pdf` and `davi-furtado-en.pdf` (kept out of Git; the smoke test needs them).
 6. Run the checks below.

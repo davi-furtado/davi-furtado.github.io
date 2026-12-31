@@ -65,6 +65,22 @@ for (const width of [320, 390, 768, 1280, 1920]) {
   await page.waitForTimeout(800)
   const theme = await page.getAttribute('html', 'data-theme')
   expect(theme === 'light', 'o botão de tema não mudou o tema')
+  const dark = await page.$$eval('picture[data-themed] img', (images) =>
+    images.filter((image) => !image.src.includes('-light.')).map((i) => i.src)
+  )
+  expect(!dark.length, `telas que não seguiram o tema claro: ${dark}`)
+  const missing = await page.$$eval(
+    'picture[data-themed]',
+    async (pictures) => {
+      const files = pictures.flatMap((picture) => [
+        picture.querySelector('source').srcset,
+        picture.querySelector('img').src
+      ])
+      const answers = await Promise.all(files.map((file) => fetch(file)))
+      return files.filter((_, i) => !answers[i].ok)
+    }
+  )
+  expect(!missing.length, `telas claras que não existem: ${missing}`)
   // mesa dos projetos: quinze lugares, seta, filtro, lista e link direto
   const front = () =>
     page.$eval(

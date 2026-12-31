@@ -87,11 +87,22 @@ const themeColor = document.querySelector('meta[name="theme-color"]')
 // guarda a escolha na hora do toque: a troca visual pode chegar depois
 let lightTheme = document.documentElement.dataset.theme === 'light'
 
+const themedPictures = document.querySelectorAll('picture[data-themed]')
+
 function setTheme(light) {
   if (light) document.documentElement.dataset.theme = 'light'
   else delete document.documentElement.dataset.theme
   themeButton.setAttribute('aria-pressed', String(light))
   themeColor.content = light ? '#fbfcff' : '#10162f'
+  // a tela do notebook acompanha o tema: nome.webp (escuro) e nome-light.webp
+  const themed = (file) =>
+    file.replace(/(-light)?\.(jxl|webp)$/, light ? '-light.$2' : '.$2')
+  themedPictures.forEach((picture) => {
+    const source = picture.querySelector('source')
+    const image = picture.querySelector('img')
+    source.srcset = themed(source.getAttribute('srcset'))
+    image.src = themed(image.getAttribute('src'))
+  })
 }
 
 // a mudança se abre em círculo a partir do elemento, como tinta no papel;
