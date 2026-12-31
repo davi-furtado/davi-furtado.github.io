@@ -1417,6 +1417,12 @@ main a,
 }
 
 /* o bloco do idioma tem as cores trocadas */
+/* texto comprido: o bloco fica mais largo, a letra continua do mesmo tamanho */
+.pile .long {
+  margin-inline: min(0px, calc((100% - 8ch - 9px) / 2));
+  white-space: nowrap;
+}
+
 .pile .tongue {
   --face: #a3b8ff;
   --edge: #dbe3ff;

@@ -100,7 +100,7 @@ Os ícones do GitHub Actions e do pytest vêm do [Devicon](https://github.com/de
 
 1. Em `index.html`, copie um `<article class="entry">` da seção `#projects` e troque os textos. A mesa abre um lugar para cada projeto sozinha; atualize só o total em `scripts/fumaca.js`. Cada texto aparece em português no conteúdo e em `data-pt`, e em inglês em `data-en`.
 2. Escolha o carimbo: "No ar" para projeto com site, "Código" para os demais.
-3. Guarde em `assets/previews/` a tela do notebook, com 960 × 558, em `.jxl` e `.webp`: o site do projeto ou o programa funcionando.
+3. Guarde em `assets/previews/` a tela do notebook, com 960 × 558, em `.jxl` e `.webp`: o site do projeto ou o programa funcionando. Se ele tiver tema claro e escuro, guarde também a versão clara, com `-light` no fim do nome, e ponha `data-themed` no `<picture>`: a tela troca junto com o tema do site.
 4. Dê ao card um nome curto em `id` e `data-project` (é também o endereço dele, como `#pdfit`) e acrescente esse nome ao `data-uses` das tecnologias que o projeto usa, na seção `#skills`: é o que liga a tecnologia ao projeto. Atualize também a linha com os nomes dos projetos. Trabalho que não está na mesa entra com `data-code`, o nome do repositório.
 5. A impressão ocupa 3 páginas, com o endereço de cada projeto escrito. Confira com `npm run pdf`, que gera `davi-furtado.pdf` e `davi-furtado-en.pdf` (fora do Git; o teste de fumaça precisa deles).
 6. Rode as verificações abaixo.

@@ -210,6 +210,8 @@ Notebook de cor sólida (azul-escuro, teclas quase pretas), igual nos dois temas
 
 As telas (`assets/previews/`, 960 × 558) são capturas do site ou do programa funcionando, com letra grande. A tampa segue a proporção da imagem, então nada é cortado. Refaça quando o projeto mudar.
 
+Projeto com tema claro e escuro tem duas telas (`nome` e `nome-light`), e a do notebook acompanha o tema do site; os de terminal também. Projeto que só tem tema escuro fica com uma.
+
 ### Images
 
 Fotos e prévias em JPEG XL, com cópia em JPG ou WebP para navegadores sem suporte, sempre dentro de `<picture>`. Todo texto alternativo tem versão em português e em inglês (`data-alt-pt`, `data-alt-en`).
