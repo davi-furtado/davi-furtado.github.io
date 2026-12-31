@@ -1188,7 +1188,12 @@ main a,
 .desk .laptop {
   --shell: #2c3a78;
   --shell-edge: #18224f;
+  --shell-side: #223066;
+  --shell-rim: #4a5ca6;
   --key: #0b1130;
+  /* espessura da base e da tampa */
+  --base: max(9px, 2cqw);
+  --thin: max(6px, 1.7cqw);
   display: block;
   position: relative;
   width: 100%;
@@ -1200,6 +1205,8 @@ main a,
 :root:not([data-theme='light']) .table:not(.turning) .laptop,
 :root:not([data-theme='light']) .listed .laptop {
   --shell: #4459a8;
+  --shell-side: #374a90;
+  --shell-rim: #6d82cf;
   --shell-edge: #2c3a78;
 }
 
@@ -1209,14 +1216,14 @@ main a,
   left: 5%;
   width: 90%;
   border: 2px solid var(--shell-edge);
-  transform-style: preserve-3d;
 }
 
 .deck {
+  transform-style: preserve-3d;
   top: 74.5%;
   aspect-ratio: 1 / 0.58;
   background: var(--shell);
-  border-radius: 0 0 5% 5% / 0 0 8% 8%;
+  border-radius: 0 0 4px 4px;
   transform-origin: 50% 0;
   transform: rotateX(var(--tilt));
 }
@@ -1237,30 +1244,106 @@ main a,
   top: 100%;
   left: -2px;
   right: -2px;
-  height: 10px;
+  height: var(--base);
   background:
-    linear-gradient(var(--key), var(--key)) 50% 0 / 13% 4px no-repeat,
+    linear-gradient(var(--key), var(--key)) 50% 0 / 13% 35% no-repeat,
     var(--shell-edge);
-  border-radius: 2px 2px 12px 12px;
+  border-radius: 2px 2px 5px 5px;
   box-shadow: 0 18px 26px -12px var(--lift);
   transform-origin: 50% 0;
   transform: rotateX(-90deg);
 }
 
-.lid {
-  bottom: 25.5%;
-  padding: 2% 1.5% 2.2%;
-  background: var(--tile);
-  border-color: var(--shell);
-  border-radius: 14px 14px 3px 3px;
+/* laterais da base (js/mesa.js) */
+.deck i {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: var(--base);
+  background: var(--shell-side);
+}
+
+.deck i:first-child {
+  right: calc(100% + 2px);
+  transform-origin: 100% 50%;
+  transform: rotateY(-90deg);
+}
+
+.deck i:last-child {
+  left: calc(100% + 2px);
+  transform-origin: 0 50%;
+  transform: rotateY(90deg);
+}
+
+/* a tampa: a folha da tela (.lid) na frente e o corpo (.case) atrás. Nenhuma
+   peça encosta no plano da tela: quando outra a atravessa, o Chrome a divide e,
+   com a página rolada, desenha a parte errada (a tela some de baixo para cima) */
+.lid,
+.case {
+  bottom: calc(25.5% + 2px);
   /* gira na dobradiça: 0 deitada sobre a base, 1 aberta (js/mesa.js) */
   transform-origin: 50% 100%;
   transform: rotateX(calc((var(--open, 1) - 1) * (180deg - var(--tilt))));
 }
 
-/* em 3D só enquanto a capa aparece: aberta, o navegador fatiava a moldura */
-.laptop:not(.shut) .lid {
-  transform-style: flat;
+.lid {
+  padding: 2% 1.5% 2.2%;
+  background: var(--tile);
+  border-color: var(--shell-rim);
+  border-radius: 5px 5px 2px 2px;
+  backface-visibility: hidden;
+}
+
+.case {
+  position: absolute;
+  left: calc(5% - 0.5px);
+  width: calc(90% + 1px);
+  /* a altura da .lid: a imagem de 960 x 558 mais a moldura */
+  height: calc(76.07% + 1.7px);
+  transform-style: preserve-3d;
+}
+
+.case i {
+  position: absolute;
+  background: var(--shell-side);
+}
+
+/* as costas, com o logo: a capa do notebook fechado */
+.case .back {
+  inset: 0;
+  background: url('../favicon.svg') center / 17% no-repeat var(--shell);
+  border: 2px solid var(--shell-edge);
+  border-radius: 2px 2px 5px 5px;
+  backface-visibility: hidden;
+  transform: translateZ(calc(var(--thin) * -1)) rotateX(180deg);
+}
+
+.case .left,
+.case .right {
+  top: 2px;
+  bottom: 0;
+  width: var(--thin);
+}
+
+.case .left {
+  right: 100%;
+  transform-origin: 100% 50%;
+  transform: rotateY(-90deg);
+}
+
+.case .right {
+  left: 100%;
+  transform-origin: 0 50%;
+  transform: rotateY(90deg);
+}
+
+.case .top {
+  left: 2px;
+  right: 2px;
+  bottom: calc(100% + 0.5px);
+  height: var(--thin);
+  transform-origin: 50% 100%;
+  transform: rotateX(90deg);
 }
 
 /* os blocos do vizinho ficam na sombra: não parecem do projeto da frente */
@@ -1292,18 +1375,6 @@ main a,
   background: var(--tile);
   border-radius: inherit;
   opacity: calc(1.5 - var(--open, 1) * 2.2);
-}
-
-/* capa, vista enquanto a tampa está fechada */
-.lid::after {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  background: url('../favicon.svg') center / 17% no-repeat var(--shell);
-  border: 2px solid var(--shell-edge);
-  border-radius: 3px 3px 14px 14px;
-  backface-visibility: hidden;
-  transform: rotateX(180deg) translateZ(1px);
 }
 
 /* blocos de verdade, com frente, topo e lado, em pé ao lado do teclado */
