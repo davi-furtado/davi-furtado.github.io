@@ -24,7 +24,6 @@
   --muted: #44507a;
   --line: #c9daf4;
   --mark: #ffe45c;
-  --tile: #141b3a;
   color-scheme: light;
 }
 
@@ -172,9 +171,6 @@ header p:nth-of-type(3) {
   flex: none;
   width: 17px;
   height: 17px;
-  padding: 2px;
-  border-radius: 4px;
-  background: var(--tile);
   object-fit: contain;
 }
 
@@ -222,7 +218,6 @@ section:first-of-type .tech {
 section:first-of-type .tech img {
   width: 20px;
   height: 20px;
-  padding: 3px;
 }
 
 /* as estrelas e o que cada nota quer dizer, antes das tecnologias */

@@ -32,6 +32,16 @@ cited.forEach((path) => {
   if (!existsSync(path)) problems.push(`arquivo citado não existe: ${path}`)
 })
 
+// ícone marcado com data-themed tem a versão do tema claro, e nenhum usa
+// filtro ou máscara, que saem borrados no PDF
+for (const [, path] of html.matchAll(/src="([^"]+)\.svg"\s+data-themed/g))
+  if (!existsSync(`${path}-light.svg`))
+    problems.push(`ícone sem versão clara: ${path}.svg`)
+for (const path of new Set(attribute('src')))
+  if (/icons\/.+\.svg$/.test(path) && existsSync(path))
+    if (/<(filter|mask)\b/.test(readFileSync(path, 'utf8')))
+      problems.push(`ícone com filtro ou máscara: ${path}`)
+
 // ids únicos, e toda âncora ou referência aponta para um deles
 const ids = attribute('id')
 ids
