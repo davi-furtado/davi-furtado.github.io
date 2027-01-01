@@ -36,7 +36,8 @@ Site estático, em português e inglês, com meus projetos, artigos, conquistas 
 - vídeo do Algoritmo Físico funcionando;
 - gráfico de blocos com as tecnologias;
 - modelo 3D do robô da equipe MOTORHEAD, que anda sozinho ou é dirigido pelo visitante;
-- layout responsivo, com versão compacta para impressão e em PDF, nos dois idiomas, gerada a cada publicação.
+- layout responsivo, com versão compacta para impressão;
+- resumo de duas páginas para baixar em PDF, nos dois idiomas, gerado de arquivos Markdown a cada publicação.
 
 ## Instalação
 
@@ -102,7 +103,7 @@ Os ícones do GitHub Actions e do pytest vêm do [Devicon](https://github.com/de
 2. Escolha o carimbo: "No ar" para projeto com site, "Código" para os demais.
 3. Guarde em `assets/previews/` a tela do notebook, com 960 × 558, em `.jxl` e `.webp`: o site do projeto ou o programa funcionando. Se ele tiver tema claro e escuro, guarde também a versão clara, com `-light` no fim do nome, e ponha `data-themed` no `<picture>`: a tela troca junto com o tema do site.
 4. Dê ao card um nome curto em `id` e `data-project` (é também o endereço dele, como `#pdfit`) e acrescente esse nome ao `data-uses` das tecnologias que o projeto usa, na seção `#skills`: é o que liga a tecnologia ao projeto. Atualize também a linha com os nomes dos projetos. Trabalho que não está na mesa entra com `data-code`, o nome do repositório.
-5. A impressão ocupa 3 páginas, com o endereço de cada projeto escrito. Confira com `npm run pdf`, que gera `davi-furtado.pdf` e `davi-furtado-en.pdf` (fora do Git; o teste de fumaça precisa deles).
+5. Acrescente o projeto ao resumo, em `folha/pt.md` e `folha/en.md`. Um nome entre crases, como `` `Python` ``, vira o ícone e o nome da tecnologia; o ícone e a nota vêm do `index.html`. Confira se ele continua em duas páginas com `npm run pdf`, que gera `resumo.html`, `resumo-en.html`, `davi-furtado.pdf` e `davi-furtado-en.pdf` (fora do Git; o teste de fumaça precisa deles).
 6. Rode as verificações abaixo.
 
 ## Desenvolvimento
@@ -119,7 +120,7 @@ Os ícones do GitHub Actions e do pytest vêm do [Devicon](https://github.com/de
 ```bash
 npm run check                # formatação
 node scripts/verificar.js    # arquivos citados, âncoras, projetos e traduções
-npm run pdf                 # gera o PDF nos dois idiomas; o teste abaixo confere se ele abre
+npm run pdf                 # gera o resumo em PDF nos dois idiomas; o teste abaixo confere se ele abre
 node scripts/fumaca.js       # usa a mesa, o filtro e o robô no Chrome, em cinco larguras
 ```
 
@@ -144,6 +145,10 @@ davi-furtado.github.io/
 │   └── style.css
 ├── docs/
 │   └── icons/                # imagens deste README e os links delas
+├── folha/                    # textos e estilo do resumo em PDF
+│   ├── en.md
+│   ├── folha.css
+│   └── pt.md
 ├── js/
 │   ├── mesa.js               # mesa dos projetos
 │   ├── robot.js              # robô em 3D
@@ -152,6 +157,7 @@ davi-furtado.github.io/
 │   ├── copy-assets.js
 │   ├── fumaca.js
 │   ├── pdf.js
+│   ├── resumo.js
 │   ├── three.js
 │   └── verificar.js
 ├── .dockerignore

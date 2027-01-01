@@ -36,7 +36,8 @@ A static website, in Portuguese and English, with my projects, papers, achieveme
 - a video of Physical Algorithm in action;
 - a block chart of the technologies;
 - a 3D model of team MOTORHEAD's robot, which drives itself or is driven by the visitor;
-- a responsive layout, with a compact version for printing and as a PDF, in both languages, generated on every release.
+- a responsive layout, with a compact version for printing;
+- a two-page summary to download as a PDF, in both languages, generated from Markdown files on every release.
 
 ## Installation
 
@@ -102,7 +103,7 @@ The GitHub Actions and pytest icons come from [Devicon](https://github.com/devic
 2. Choose the stamp: "No ar" (live) for projects with a website, "Código" (code) for the others.
 3. Save the laptop screen in `assets/previews/`, at 960 × 558, as `.jxl` and `.webp`: the project's website or the program running. If it has light and dark themes, also save the light version, with `-light` at the end of the name, and add `data-themed` to the `<picture>`: the screen changes along with the website's theme.
 4. Give the card a short name in `id` and `data-project` (it is also its address, as in `#pdfit`) and add that name to the `data-uses` of the technologies the project uses, in the `#skills` section: this is what links the technology to the project. Also update the line with the project names. Work that is not on the table goes in `data-code`, with the repository name.
-5. The printed version takes 3 pages, with each project's address written out. Check it with `npm run pdf`, which generates `davi-furtado.pdf` and `davi-furtado-en.pdf` (kept out of Git; the smoke test needs them).
+5. Add the project to the summary, in `folha/pt.md` and `folha/en.md`. A name between backticks, such as `` `Python` ``, becomes the icon and the name of the technology; the icon and the rating come from `index.html`. Check that it still takes two pages with `npm run pdf`, which generates `resumo.html`, `resumo-en.html`, `davi-furtado.pdf` and `davi-furtado-en.pdf` (kept out of Git; the smoke test needs them).
 6. Run the checks below.
 
 ## Development
@@ -119,7 +120,7 @@ The GitHub Actions and pytest icons come from [Devicon](https://github.com/devic
 ```bash
 npm run check                # formatting
 node scripts/verificar.js    # referenced files, anchors, projects and translations
-npm run pdf                 # generates the PDF in both languages; the test below checks that it opens
+npm run pdf                 # generates the summary as a PDF in both languages; the test below checks that it opens
 node scripts/fumaca.js       # uses the table, the filter and the robot in Chrome, at five widths
 ```
 
@@ -144,6 +145,10 @@ davi-furtado.github.io/
 │   └── style.css
 ├── docs/
 │   └── icons/                # images of this README and their links
+├── folha/                    # text and style of the PDF summary
+│   ├── en.md
+│   ├── folha.css
+│   └── pt.md
 ├── js/
 │   ├── mesa.js               # projects table
 │   ├── robot.js              # 3D robot
@@ -152,6 +157,7 @@ davi-furtado.github.io/
 │   ├── copy-assets.js
 │   ├── fumaca.js
 │   ├── pdf.js
+│   ├── resumo.js
 │   ├── three.js
 │   └── verificar.js
 ├── .dockerignore

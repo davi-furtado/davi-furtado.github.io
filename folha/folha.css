@@ -1,0 +1,356 @@
+/* Folha do resumo: a mesma na tela e no papel. scripts/resumo.js põe este
+   arquivo dentro das páginas geradas, que ficam na raiz do site. */
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next Portfolio';
+  src: url('assets/fonts/AtkinsonHyperlegibleNext.woff2') format('woff2');
+  font-weight: 200 800;
+}
+
+@font-face {
+  font-family: 'Kalam Portfolio';
+  src: url('assets/fonts/Kalam-Bold.woff2') format('woff2');
+  font-weight: 700;
+}
+
+@page {
+  size: A4;
+  margin: 11mm 13mm;
+}
+
+:root {
+  --ink: #1d3fbf;
+  --ink-deep: #142a85;
+  --text: #141b3a;
+  --muted: #44507a;
+  --line: #c9daf4;
+  --mark: #ffe45c;
+  --tile: #141b3a;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #e3ebf9;
+  color: var(--text);
+  font:
+    400 1rem/1.45 'Atkinson Hyperlegible Next Portfolio',
+    sans-serif;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* só na tela */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  align-items: center;
+  max-width: 210mm;
+  margin: 0 auto;
+  padding: 14px 16px;
+}
+
+.bar a {
+  padding-block: 10px;
+}
+
+.bar .download {
+  margin-left: auto;
+  padding-inline: 18px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+}
+
+.bar a:focus-visible,
+main a:focus-visible {
+  outline: 3px solid var(--ink-deep);
+  outline-offset: 2px;
+}
+
+main {
+  max-width: 210mm;
+  margin: 0 auto 40px;
+  padding: 11mm 13mm;
+  background: #fff;
+  box-shadow: 0 22px 36px -22px rgba(20, 42, 133, 0.55);
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: var(--ink-deep);
+  font-family: 'Kalam Portfolio', cursive;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 2.7rem;
+  line-height: 1;
+}
+
+h2 {
+  width: fit-content;
+  margin-bottom: 7px;
+  padding-right: 10px;
+  background: linear-gradient(
+    transparent 58%,
+    var(--mark) 58% 88%,
+    transparent 88%
+  );
+  font-size: 1.45rem;
+  line-height: 1.25;
+  break-after: avoid;
+}
+
+h3 {
+  display: inline;
+  margin: 0 8px 0 0;
+  font-size: 1.1rem;
+}
+
+section {
+  margin-top: 14px;
+}
+
+/* cabeçalho */
+header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px;
+  gap: 18px;
+  align-items: center;
+}
+
+header img {
+  width: 104px;
+  height: 104px;
+  border-radius: 10px;
+}
+
+header p:nth-of-type(1) {
+  font-size: 1.15rem;
+}
+
+header p:nth-of-type(3) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  margin-block: 3px;
+}
+
+/* tecnologia: ícone e nome, sempre juntos */
+.tech {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  margin-right: 11px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.tech img {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  padding: 2px;
+  border-radius: 4px;
+  background: var(--tile);
+  object-fit: contain;
+}
+
+/* sem logo: a sigla, como no site */
+.tech b {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--muted);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 7px;
+}
+
+.tech small {
+  color: var(--muted);
+  font-size: 0.8em;
+}
+
+/* tecnologias: a primeira coisa que se procura num currículo */
+section:first-of-type {
+  margin-top: 10px;
+}
+
+section:first-of-type li {
+  position: relative;
+  padding: 3px 0 3px 9.9rem;
+  border-top: 1px solid var(--line);
+  break-inside: avoid;
+}
+
+section:first-of-type li > strong {
+  position: absolute;
+  top: 5px;
+  left: 0;
+}
+
+section:first-of-type .tech {
+  margin: 2px 13px 2px 0;
+  font-size: 1.04rem;
+  font-weight: 600;
+}
+
+section:first-of-type .tech img {
+  width: 20px;
+  height: 20px;
+  padding: 3px;
+}
+
+section:first-of-type > p {
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+/* projetos */
+article {
+  padding-block: 6px;
+  border-top: 1px solid var(--line);
+  break-inside: avoid;
+}
+
+article .address {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.87rem;
+}
+
+article .techs {
+  margin-block: 2px;
+  font-size: 0.93rem;
+}
+
+article p:last-child:not(:nth-of-type(3)) {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+/* outros projetos, em duas colunas */
+section:nth-of-type(3) ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+}
+
+section:nth-of-type(3) li {
+  padding-block: 4px;
+  border-top: 1px solid var(--line);
+  font-size: 0.95rem;
+  break-inside: avoid;
+}
+
+section:nth-of-type(3) .tech {
+  margin: 0 0 0 9px;
+  font-size: 0.9em;
+}
+
+section:nth-of-type(n + 4) li {
+  margin-bottom: 4px;
+  break-inside: avoid;
+}
+
+section:nth-of-type(n + 4) li p + p {
+  color: var(--muted);
+}
+
+/* o lema, no pé da última folha */
+section:last-of-type > p:last-child {
+  margin-top: 12px;
+  color: var(--ink-deep);
+  font-family: 'Kalam Portfolio', cursive;
+  text-align: center;
+}
+
+section:last-of-type > p:last-child em {
+  font-style: normal;
+}
+
+@media screen and (max-width: 620px) {
+  main {
+    padding: 22px 18px;
+  }
+
+  header {
+    grid-template-columns: minmax(0, 1fr) 76px;
+    align-items: start;
+  }
+
+  header img {
+    width: 76px;
+    height: 76px;
+  }
+
+  section:first-of-type li {
+    padding-left: 0;
+  }
+
+  section:first-of-type li > strong {
+    display: block;
+    position: static;
+  }
+
+  section:nth-of-type(3) ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bar .download {
+    margin-left: 0;
+  }
+}
+
+/* no papel tudo encolhe junto, para caber em duas folhas */
+@media print {
+  html {
+    font-size: 12.1px;
+  }
+
+  body {
+    background: none;
+    line-height: 1.36;
+  }
+
+  .bar {
+    display: none;
+  }
+
+  main {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}

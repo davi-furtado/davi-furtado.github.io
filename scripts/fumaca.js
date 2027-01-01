@@ -193,6 +193,20 @@ for (const width of [320, 390, 768, 1280, 1920]) {
   expect(tab === '#contact', `no fim da página a aba marcada é ${tab}`)
   await page.close()
 }
+// o resumo: tecnologias antes dos projetos, ícones carregados e nada para o lado
+for (const sheet of ['resumo.html', 'resumo-en.html']) {
+  const page = await browser.newPage({ viewport: { width: 320, height: 900 } })
+  await page.goto(address + sheet, { waitUntil: 'load' })
+  const { sideways, broken, first } = await page.evaluate(() => ({
+    sideways: document.documentElement.scrollWidth - window.innerWidth,
+    broken: [...document.images].filter((it) => !it.naturalWidth).length,
+    first: document.querySelectorAll('section:first-of-type .tech img').length
+  }))
+  if (sideways > 0) problems.push(`${sheet}: rolagem para o lado`)
+  if (broken) problems.push(`${sheet}: ${broken} imagens não carregaram`)
+  if (first < 20) problems.push(`${sheet}: as tecnologias não vêm primeiro`)
+  await page.close()
+}
 await browser.close()
 server.close()
 
