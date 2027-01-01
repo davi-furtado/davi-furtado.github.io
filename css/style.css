@@ -39,8 +39,9 @@
   --print-edge: #34406f;
   --stamp-bg: rgba(16, 22, 47, 0.82);
   --tile: #060918;
-  --icon-tile: #060918;
-  --icon-edge: transparent;
+  /* fundo dos ícones: o contrário da folha, para eles se destacarem */
+  --icon-tile: #fff;
+  --icon-ink: #141b3a;
   --wall: rgb(120 145 255 / 24%);
   --floor: #5a69a6;
   --floor-rule: #6978b5;
@@ -77,8 +78,8 @@
   --print-edge: #cfdaf0;
   --stamp-bg: rgba(251, 252, 255, 0.82);
   --tile: #141b3a;
-  --icon-tile: #fff;
-  --icon-edge: #c9daf4;
+  --icon-tile: #141b3a;
+  --icon-ink: #fff;
   --clip: #4d5876;
   --lift: rgba(20, 42, 133, 0.5);
   --wall: rgb(29 63 191 / 56%);
@@ -2606,7 +2607,6 @@ main a,
   object-fit: contain;
   background: var(--icon-tile);
   border-radius: 8px;
-  box-shadow: inset 0 0 0 1px var(--icon-edge);
 }
 
 .what {
@@ -2620,11 +2620,11 @@ main a,
   place-items: center;
   width: 30px;
   height: 30px;
-  border: 2px solid var(--muted);
+  background: var(--icon-tile);
   border-radius: 8px;
   font-family: var(--mono);
-  font-size: 9px;
-  color: var(--muted);
+  font-size: 11px;
+  color: var(--icon-ink);
 }
 
 #skills .no-icon::after {
