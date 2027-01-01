@@ -200,14 +200,14 @@ section:first-of-type {
   margin-top: 10px;
 }
 
-section:first-of-type li {
+section:first-of-type ul:not(.key) li {
   position: relative;
   padding: 3px 0 3px 9.9rem;
   border-top: 1px solid var(--line);
   break-inside: avoid;
 }
 
-section:first-of-type li > strong {
+section:first-of-type ul:not(.key) li > strong {
   position: absolute;
   top: 5px;
   left: 0;
@@ -225,7 +225,43 @@ section:first-of-type .tech img {
   padding: 3px;
 }
 
-section:first-of-type > p {
+/* as estrelas e o que cada nota quer dizer, antes das tecnologias */
+.stars {
+  display: inline-flex;
+  gap: 1px;
+  margin-right: 3px;
+}
+
+.stars svg {
+  width: 10px;
+  height: 10px;
+  fill: #c77700;
+}
+
+.stars .off {
+  fill: none;
+  stroke: #8a93b5;
+  stroke-width: 2;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin-bottom: 7px;
+  font-size: 0.93rem;
+}
+
+.key li {
+  white-space: nowrap;
+}
+
+.key small {
+  margin-right: 3px;
+  color: var(--muted);
+}
+
+section:first-of-type > p:last-child {
   padding-top: 6px;
   border-top: 1px solid var(--line);
   color: var(--muted);
@@ -310,11 +346,11 @@ section:last-of-type > p:last-child em {
     height: 76px;
   }
 
-  section:first-of-type li {
+  section:first-of-type ul:not(.key) li {
     padding-left: 0;
   }
 
-  section:first-of-type li > strong {
+  section:first-of-type ul:not(.key) li > strong {
     display: block;
     position: static;
   }

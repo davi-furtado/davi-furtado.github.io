@@ -10,13 +10,15 @@ I have published a library on PyPI, taught two mini-courses, and co-authored two
 
 ## Technologies
 
+The stars are my own view of how well I know each one, from 1 to 5:
+
 - **Languages** `Python` `JavaScript` `HTML5` `CSS3` `SQL` `TypeScript`
 - **Front end** `Astro` `React` `Bootstrap` `Material UI` `Jekyll` `Tailwind CSS` `shadcn/ui` `React Native`
 - **Back end and data** `FastAPI` `SQLAlchemy` `Pandas`
 - **Tools** `Git` `GitHub` `Docker` `GitHub Actions` `Automated tests`
 - **Everyday** `VS Code` `Claude` `Claude Code` `Obsidian` `Notion`
 
-Python and JavaScript are the ones I use the most. The rating is my own view, from 1 (first look) to 5 (I know it well). Even with those below 5, I can build whatever is needed, and with others you suggest too.
+Python and JavaScript are the ones I use the most. Even with those below 5, I can build whatever is needed, and with others you suggest too.
 
 ## Projects
 
