@@ -332,6 +332,10 @@ section:last-of-type > p:last-child em {
 }
 
 @media screen and (max-width: 620px) {
+  .key li {
+    white-space: normal;
+  }
+
   main {
     padding: 22px 18px;
   }
