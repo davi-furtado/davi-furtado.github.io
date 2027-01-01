@@ -4,11 +4,12 @@
 
 _Site pessoal e portfólio de Davi Furtado._
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
-[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green?style=for-the-badge)](LICENSE)
+<img src="docs/icons/html5.svg" width="48" height="48" alt="HTML5" title="HTML5" />
+<img src="docs/icons/css3.svg" width="48" height="48" alt="CSS" title="CSS" />
+<img src="docs/icons/javascript.svg" width="48" height="48" alt="JavaScript" title="JavaScript" />
+<img src="docs/icons/threejs.svg" width="48" height="48" alt="Three.js" title="Three.js" />
+
+[![Licença MIT](docs/icons/licenca-mit.svg)](LICENSE)
 
 🇧🇷 Português | [🇺🇸 English](en.md)
 
@@ -131,7 +132,7 @@ Todo pull request passa pelas verificações. O merge na `main` roda tudo de nov
 
 ### Estrutura
 
-Gerada com o [PyleTree](https://github.com/davi-furtado/pyletree) (`pyletree -git -d -n -i .impeccable "assets/*"`); os comentários foram acrescentados à mão:
+Gerada com o [PyleTree](https://github.com/davi-furtado/pyletree) (`pyletree -git -d -n -i .impeccable "assets/*" "docs/icons/*"`); os comentários foram acrescentados à mão:
 
 ```text
 davi-furtado.github.io/
@@ -142,6 +143,8 @@ davi-furtado.github.io/
 ├── assets/                   # imagens, ícones, bandeiras, fontes, certificados e modelo 3D
 ├── css/                      # folha de estilo
 │   └── style.css
+├── docs/
+│   └── icons/                # imagens deste README e os links delas
 ├── js/
 │   ├── mesa.js               # mesa dos projetos
 │   ├── robot.js              # robô em 3D
