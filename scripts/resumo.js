@@ -47,10 +47,35 @@ function technologies() {
   return found
 }
 
+// o que cada nota quer dizer, com as palavras do site
+function meanings(language) {
+  const html = readFileSync('index.html', 'utf8')
+  const key = html.match(/<ul class="key">[\s\S]*?<\/ul>/)?.[0] ?? ''
+  const found = [
+    ...key.matchAll(
+      new RegExp(`<b>(\\d)</b>[\\s\\S]*?data-${language}="([^"]+)"`, 'g')
+    )
+  ]
+  if (found.length !== 5) throw new Error('index.html: legenda das notas mudou')
+  return found
+    .map(([, grade, text]) => `<li>${stars(grade)} ${text}</li>`)
+    .join('')
+}
+
+// as estrelas à vista e a nota em texto, para leitor de tela e busca
+const stars = (grade) =>
+  `<span class="stars" aria-hidden="true">${[1, 2, 3, 4, 5]
+    .map(
+      (it) =>
+        `<svg viewBox="0 0 24 24"${it > grade ? ' class="off"' : ''}><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8l-6.2 3.3L7 14.2l-5-4.9 6.9-1z"/></svg>`
+    )
+    .join('')}</span><small>${grade}/5</small>`
+
 function render(language, known) {
   const source = `folha/${language}.md`
   const text = summaries[language]
   let graded = false
+  let explained = false
 
   const technology = (name) => {
     const file = `assets/icons/${name.toLowerCase().replace(/[^a-z0-9]/g, '')}.svg`
@@ -58,7 +83,7 @@ function render(language, known) {
     const image = icon ?? (existsSync(file) ? file : undefined)
     if (!image && !known.has(name))
       throw new Error(`${source}: tecnologia sem ícone no site: ${name}`)
-    return `<span class="tech">${image ? `<img src="${image}" alt="">` : `<b aria-hidden="true">${name.slice(0, 3)}</b>`}${name}${graded && grade ? ` <small>${grade}</small>` : ''}</span>`
+    return `<span class="tech">${image ? `<img src="${image}" alt="">` : `<b aria-hidden="true">${name.slice(0, 3)}</b>`}${name}${graded && grade ? ` ${stars(grade[0])}` : ''}</span>`
   }
 
   const marked = new Marked({
@@ -91,6 +116,11 @@ function render(language, known) {
       } else body += '<article>'
     }
     body += marked.parser([token])
+    // a primeira frase das tecnologias apresenta as notas
+    if (graded && token.type === 'paragraph' && !explained) {
+      body += `<ul class="key">${meanings(language)}</ul>`
+      explained = true
+    }
     if (token.type === 'heading' && token.depth === 3) {
       const { href } = token.tokens[0]
       body += `<a class="address" href="${href}" tabindex="-1" aria-hidden="true">${href.replace(/^https:\/\/|\/$/g, '')}</a>`

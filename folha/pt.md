@@ -10,13 +10,15 @@ Já publiquei uma biblioteca no PyPI, dei dois minicursos e sou coautor de dois 
 
 ## Tecnologias
 
+As estrelas são a minha própria avaliação do quanto domino cada uma, de 1 a 5:
+
 - **Linguagens** `Python` `JavaScript` `HTML5` `CSS3` `SQL` `TypeScript`
 - **Front-end** `Astro` `React` `Bootstrap` `Material UI` `Jekyll` `Tailwind CSS` `shadcn/ui` `React Native`
 - **Back-end e dados** `FastAPI` `SQLAlchemy` `Pandas`
 - **Ferramentas** `Git` `GitHub` `Docker` `GitHub Actions` `Testes automatizados`
 - **No dia a dia** `VS Code` `Claude` `Claude Code` `Obsidian` `Notion`
 
-Python e JavaScript são as que mais uso. A nota é a minha própria avaliação, de 1 (primeiro contato) a 5 (domino). Mesmo nas que não têm 5, consigo construir o que for preciso, e também com outras que me propuserem.
+Python e JavaScript são as que mais uso. Mesmo nas que não têm 5, consigo construir o que for preciso, e também com outras que me propuserem.
 
 ## Projetos
 
