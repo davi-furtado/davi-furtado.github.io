@@ -95,7 +95,7 @@ O `-d` controla a perda: 1.9 para fotos e 3 para as capturas de tela.
 
 A imagem de compartilhamento (`assets/og.jpg`) e os ícones continuam em JPG e PNG, porque as redes sociais e os sistemas não leem JPEG XL.
 
-Os ícones ficam em fundo branco no tema escuro e no PDF, e em fundo escuro no tema claro. Um ícone branco (`nome.svg`) precisa de uma versão escura, `nome-light.svg`; no `index.html`, cite a `-light` e marque a imagem com `data-themed`. Use SVG sem filtro nem máscara, que saem borrados no PDF.
+Os ícones ficam em fundo branco no tema escuro e no PDF, e em fundo escuro no tema claro. Um ícone branco ou muito claro (`nome.svg`) precisa de uma versão escura, `nome-light.svg`; no `index.html`, cite a `-light` e marque a imagem com `data-themed`. Use SVG sem filtro nem máscara, que saem borrados no PDF.
 
 Os ícones do GitHub Actions e do pytest vêm do [Devicon](https://github.com/devicons/devicon), sob licença MIT (Copyright (c) 2015 konpa).
 

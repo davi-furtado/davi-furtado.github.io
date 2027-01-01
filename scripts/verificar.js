@@ -32,21 +32,22 @@ cited.forEach((path) => {
   if (!existsSync(path)) problems.push(`arquivo citado não existe: ${path}`)
 })
 
-// ícone marcado com data-themed tem as duas versões, e nenhum usa
-// filtro ou máscara, que saem borrados no PDF
-for (const [, path] of html.matchAll(/src="([^"]+)\.svg"\s+data-themed/g))
-  if (!path.endsWith('-light') || !existsSync(`${path.slice(0, -6)}.svg`))
-    problems.push(`ícone sem as duas versões: ${path}.svg`)
+// ícone com versão para fundo claro (nome-light.svg) troca com o tema em todo
+// lugar: o HTML cita a clara, com data-themed
+for (const [, path, themed] of html.matchAll(
+  /src="(assets\/icons\/[^"]+?)\.svg"(\s+data-themed)?/g
+)) {
+  const base = path.replace(/-light$/, '')
+  const pair = existsSync(`${base}.svg`) && existsSync(`${base}-light.svg`)
+  if (pair ? path === base || !themed : themed)
+    problems.push(`ícone que não troca com o tema: ${path}.svg`)
+}
+
+// filtro e máscara saem borrados no PDF
 for (const path of new Set(attribute('src')))
   if (/icons\/.+\.svg$/.test(path) && existsSync(path))
     if (/<(filter|mask)\b/.test(readFileSync(path, 'utf8')))
       problems.push(`ícone com filtro ou máscara: ${path}`)
-
-// os blocos dos cards são escuros nos dois temas: lá o logo é sempre o branco
-for (const [, path] of html.matchAll(
-  /<li class="logo">\s*<img\s+src="([^"]+-light\.svg)"/g
-))
-  problems.push(`logo escuro em bloco escuro: ${path}`)
 
 // ids únicos, e toda âncora ou referência aponta para um deles
 const ids = attribute('id')
