@@ -95,10 +95,9 @@ function setTheme(light) {
   else delete document.documentElement.dataset.theme
   themeButton.setAttribute('aria-pressed', String(light))
   themeColor.content = light ? '#fbfcff' : '#10162f'
-  // as telas e os ícones brancos acompanham o tema: nome.svg (escuro) e
-  // nome-light.svg
+  // a tela do notebook acompanha o tema: nome.webp (escuro) e nome-light.webp
   const themed = (file) =>
-    file.replace(/(-light)?\.(jxl|webp|svg)$/, light ? '-light.$2' : '.$2')
+    file.replace(/(-light)?\.(jxl|webp)$/, light ? '-light.$2' : '.$2')
   themedPictures.forEach((picture) => {
     const source = picture.querySelector('source')
     const image = picture.querySelector('img')
@@ -106,7 +105,11 @@ function setTheme(light) {
     image.src = themed(image.getAttribute('src'))
   })
   themedIcons.forEach((icon) => {
-    icon.src = themed(icon.getAttribute('src'))
+    // o quadradinho contrasta com a folha: branco no tema escuro, onde entra
+    // nome-light.svg, e escuro no claro, onde entra nome.svg
+    icon.src = icon
+      .getAttribute('src')
+      .replace(/(-light)?\.svg$/, light ? '.svg' : '-light.svg')
   })
 }
 

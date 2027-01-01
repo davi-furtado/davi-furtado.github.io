@@ -95,7 +95,7 @@ cjxl photo.jpg photo.jxl --lossless_jpeg=0 -d 1.9
 
 The sharing image (`assets/og.jpg`) and the icons remain JPG and PNG, because social networks and operating systems do not read JPEG XL.
 
-A white icon needs a dark version, `name-light.svg`, for the light theme and the PDF summary; mark it with `data-themed` in `index.html`. Use SVG without filters or masks, which come out blurry in the PDF.
+Icons sit on white in the dark theme and in the PDF, and on a dark tile in the light theme. A white icon (`name.svg`) needs a dark version, `name-light.svg`; in `index.html`, cite the `-light` one and mark the image with `data-themed`. Use SVG without filters or masks, which come out blurry in the PDF.
 
 The GitHub Actions and pytest icons come from [Devicon](https://github.com/devicons/devicon), under the MIT license (Copyright (c) 2015 konpa).
 
