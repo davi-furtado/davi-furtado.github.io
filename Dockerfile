@@ -1,4 +1,4 @@
-# Prepara o three.js e os PDFs, como na publicação, e serve o site com o nginx, na porta 8080.
+# Prepara o three.js e o resumo em PDF, como na publicação, e serve o site com o nginx, na porta 8080.
 FROM node:26-slim AS build
 RUN apt-get update \
   && apt-get install -y --no-install-recommends chromium \
