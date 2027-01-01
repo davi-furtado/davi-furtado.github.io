@@ -174,7 +174,7 @@ Plano por padrão: a hierarquia vem do traço (linhas de tinta de 2px) e não de
 
 ## Shapes
 
-Cantos pequenos e honestos de papelaria: carimbos (4px), ícones em ladrilho escuro (8px), botões (10px) abas de índice com cantos superiores de 12px e o seletor de idioma em cápsula (999px). A linha de tinta e os círculos do botão de chamada são traços à mão (geometria vetorial), nunca ilustrações. Nenhuma forma de máscara imita contornos orgânicos.
+Cantos pequenos e honestos de papelaria: carimbos (4px), ícones em ladrilho branco no tema escuro e escuro no claro (8px), botões (10px) abas de índice com cantos superiores de 12px e o seletor de idioma em cápsula (999px). A linha de tinta e os círculos do botão de chamada são traços à mão (geometria vetorial), nunca ilustrações. Nenhuma forma de máscara imita contornos orgânicos.
 
 ## Components
 
