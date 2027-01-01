@@ -80,7 +80,10 @@ function render(language, known) {
   const technology = (name) => {
     const file = `assets/icons/${name.toLowerCase().replace(/[^a-z0-9]/g, '')}.svg`
     const { icon, grade } = known.get(name) ?? {}
-    const image = icon ?? (existsSync(file) ? file : undefined)
+    const dark = icon ?? (existsSync(file) ? file : undefined)
+    // a folha é branca: os ícones brancos têm uma versão escura
+    const light = dark?.replace('.svg', '-light.svg')
+    const image = light && existsSync(light) ? light : dark
     if (!image && !known.has(name))
       throw new Error(`${source}: tecnologia sem ícone no site: ${name}`)
     return `<span class="tech">${image ? `<img src="${image}" alt="">` : `<b aria-hidden="true">${name.slice(0, 3)}</b>`}${name}${graded && grade ? ` ${stars(grade[0])}` : ''}</span>`

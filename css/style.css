@@ -39,6 +39,8 @@
   --print-edge: #34406f;
   --stamp-bg: rgba(16, 22, 47, 0.82);
   --tile: #060918;
+  --icon-tile: #060918;
+  --icon-edge: transparent;
   --wall: rgb(120 145 255 / 24%);
   --floor: #5a69a6;
   --floor-rule: #6978b5;
@@ -75,6 +77,8 @@
   --print-edge: #cfdaf0;
   --stamp-bg: rgba(251, 252, 255, 0.82);
   --tile: #141b3a;
+  --icon-tile: #fff;
+  --icon-edge: #c9daf4;
   --clip: #4d5876;
   --lift: rgba(20, 42, 133, 0.5);
   --wall: rgb(29 63 191 / 56%);
@@ -2600,8 +2604,9 @@ main a,
   height: 30px;
   padding: 4px;
   object-fit: contain;
-  background: var(--tile);
+  background: var(--icon-tile);
   border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--icon-edge);
 }
 
 .what {

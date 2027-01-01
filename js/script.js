@@ -88,20 +88,25 @@ const themeColor = document.querySelector('meta[name="theme-color"]')
 let lightTheme = document.documentElement.dataset.theme === 'light'
 
 const themedPictures = document.querySelectorAll('picture[data-themed]')
+const themedIcons = document.querySelectorAll('img[data-themed]')
 
 function setTheme(light) {
   if (light) document.documentElement.dataset.theme = 'light'
   else delete document.documentElement.dataset.theme
   themeButton.setAttribute('aria-pressed', String(light))
   themeColor.content = light ? '#fbfcff' : '#10162f'
-  // a tela do notebook acompanha o tema: nome.webp (escuro) e nome-light.webp
+  // as telas e os ícones brancos acompanham o tema: nome.svg (escuro) e
+  // nome-light.svg
   const themed = (file) =>
-    file.replace(/(-light)?\.(jxl|webp)$/, light ? '-light.$2' : '.$2')
+    file.replace(/(-light)?\.(jxl|webp|svg)$/, light ? '-light.$2' : '.$2')
   themedPictures.forEach((picture) => {
     const source = picture.querySelector('source')
     const image = picture.querySelector('img')
     source.srcset = themed(source.getAttribute('srcset'))
     image.src = themed(image.getAttribute('src'))
+  })
+  themedIcons.forEach((icon) => {
+    icon.src = themed(icon.getAttribute('src'))
   })
 }
 
