@@ -1401,7 +1401,7 @@ main a,
 }
 
 .pile li {
-  --face: #0d1433;
+  --face: var(--icon-tile);
   --edge: #a3b8ff;
   --top: #dbe3ff;
   --side: #7288d8;
@@ -1415,7 +1415,7 @@ main a,
   gap: 2px 3px;
   height: calc(var(--brick) * 0.62);
   text-align: center;
-  color: #e8ecfb;
+  color: var(--icon-ink);
   background: var(--face);
   border: 3px solid var(--edge);
   border-radius: 5px;
