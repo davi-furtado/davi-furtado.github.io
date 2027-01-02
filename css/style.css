@@ -212,8 +212,10 @@ h3 {
   overflow-wrap: break-word;
 }
 
-/* recuo do cabeçalho fixo nos destinos, não no html: lá, focar um botão do
-   próprio cabeçalho pelo teclado fazia a página rolar sozinha */
+/*
+  recuo do cabeçalho fixo nos destinos, não no html: lá, focar um botão do
+  próprio cabeçalho pelo teclado fazia a página rolar sozinha
+*/
 main,
 section[id],
 .contact,
@@ -925,8 +927,10 @@ main a,
   right: 0;
 }
 
-/* pouco espaço para a letra (tela estreita ou texto ampliado):
-   o carimbo vai para a linha de cima do título */
+/*
+  pouco espaço para a letra (tela estreita ou texto ampliado):
+  o carimbo vai para a linha de cima do título
+*/
 @container (max-width: 15em) {
   .entry .stamp {
     display: inline-block;
@@ -1027,8 +1031,10 @@ main a,
   min-height: 40px;
   margin: 2px;
   padding: 6px 10px;
-  /* o navegador cola a seta dele na borda: aqui a borda direita é larga e
-     invisível, e o contorno da caixa vem por fora */
+  /*
+    o navegador cola a seta dele na borda: aqui a borda direita é larga e
+    invisível, e o contorno da caixa vem por fora
+  */
   border: 0;
   border-right: 10px solid transparent;
   border-radius: 8px;
@@ -1171,8 +1177,10 @@ main a,
 
 /* ---------- notebook e blocos ---------- */
 
-/* a cena é vista 15° de cima (PITCH, em js/mesa.js): a tampa aberta fica de
-   frente, para a tela sair nítida, e a base assenta na mesa */
+/*
+  a cena é vista 15° de cima (PITCH, em js/mesa.js): a tampa aberta fica de
+  frente, para a tela sair nítida, e a base assenta na mesa
+*/
 .desk {
   --brick: clamp(50px, 15cqw, 96px);
   --gap: clamp(6px, 3cqw, 24px);
@@ -1280,9 +1288,11 @@ main a,
   transform: rotateY(90deg);
 }
 
-/* a tampa: a folha da tela (.lid) na frente e o corpo (.case) atrás. Nenhuma
-   peça encosta no plano da tela: quando outra a atravessa, o Chrome a divide e,
-   com a página rolada, desenha a parte errada (a tela some de baixo para cima) */
+/*
+  a tampa: a folha da tela (.lid) na frente e o corpo (.case) atrás. Nenhuma
+  peça encosta no plano da tela: quando outra a atravessa, o Chrome a divide e,
+  com a página rolada, desenha a parte errada (a tela some de baixo para cima)
+*/
 .lid,
 .case {
   bottom: calc(25.5% + 2px);
@@ -1792,8 +1802,10 @@ main a,
   gap: 8px 36px;
 }
 
-/* a folha deita e vira o chão do robô: vai de ponta a ponta e termina
-   encostada na próxima seção, sem o respiro de baixo desta */
+/*
+  a folha deita e vira o chão do robô: vai de ponta a ponta e termina
+  encostada na próxima seção, sem o respiro de baixo desta
+*/
 .robot-stage {
   position: relative;
   margin: 28px 0 calc(-1 * clamp(44px, 6vw, 72px));
@@ -1830,8 +1842,10 @@ main a,
   width: 100%;
   height: clamp(400px, 44vw, 610px);
   cursor: grab;
-  /* no celular, a vertical rola a página; depois de um leve arrasto para o
-     lado, ela move a câmera */
+  /*
+    no celular, a vertical rola a página; depois de um leve arrasto para o
+    lado, ela move a câmera
+  */
   touch-action: pan-y pinch-zoom;
   user-select: none;
   -webkit-user-select: none;
@@ -1852,8 +1866,10 @@ main a,
   pointer-events: none;
 }
 
-/* o papel do chão, da dobra do fundo (js/robot.js) até a próxima seção: a cor
-   muda de uma vez, no vinco, e destaca as peças do robô */
+/*
+  o papel do chão, da dobra do fundo (js/robot.js) até a próxima seção: a cor
+  muda de uma vez, no vinco, e destaca as peças do robô
+*/
 .stage::before,
 .floor-ink {
   content: '';
@@ -1964,8 +1980,10 @@ main a,
   }
 }
 
-/* os botões de dirigir ficam sobre a parede, no alto do palco: sem altura
-   própria, a página não pula quando eles aparecem */
+/*
+  os botões de dirigir ficam sobre a parede, no alto do palco: sem altura
+  própria, a página não pula quando eles aparecem
+*/
 .robot-panel {
   position: relative;
   z-index: 6;
@@ -1976,9 +1994,11 @@ main a,
   margin-top: 12px;
 }
 
-/* no autônomo, ficam recolhidos atrás do botão do meio: já ocupam o lugar,
-   mas não se veem nem recebem foco. No controlado, saem dele para os lados, os
-   de dentro primeiro, e voltam na ordem contrária */
+/*
+  no autônomo, ficam recolhidos atrás do botão do meio: já ocupam o lugar,
+  mas não se veem nem recebem foco. No controlado, saem dele para os lados, os
+  de dentro primeiro, e voltam na ordem contrária
+*/
 .robot-drive {
   display: flex;
   gap: 8px;
@@ -2048,8 +2068,10 @@ main a,
   fill: currentColor;
 }
 
-/* setas curvas: o sentido em que o robô gira. De ré ele se inverte, e elas
-   também */
+/*
+  setas curvas: o sentido em que o robô gira. De ré ele se inverte, e elas
+  também
+*/
 .round .turn {
   fill: none;
   stroke: currentColor;
@@ -2213,8 +2235,10 @@ main a,
   flex: 0 1 min(340px, 50% - var(--gap) / 2 - 1px);
 }
 
-/* sem JavaScript ou sem 3D no navegador ficam o texto e as fotos: a classe já
-   vem no HTML e js/robot.js a retira */
+/*
+  sem JavaScript ou sem 3D no navegador ficam o texto e as fotos: a classe já
+  vem no HTML e js/robot.js a retira
+*/
 .robot-stage.no-3d {
   display: none;
 }
@@ -2691,9 +2715,11 @@ main a,
   overflow-wrap: anywhere;
 }
 
-/* ---------- telas pequenas ----------
-   larguras em em: quem aumenta a letra no navegador recebe o arranjo de
-   tela menor, em vez de texto espremido */
+/*
+  ---------- telas pequenas ----------
+  larguras em em: quem aumenta a letra no navegador recebe o arranjo de
+  tela menor, em vez de texto espremido
+*/
 
 @media (max-width: 68.75em) {
   .tab {
@@ -3091,8 +3117,10 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .key-hint) {
   }
 }
 
-/* alto contraste do sistema: logos claros mantêm o ladrilho escuro, e a aba e
-   o idioma ativos continuam marcados */
+/*
+  alto contraste do sistema: logos claros mantêm o ladrilho escuro, e a aba e
+  o idioma ativos continuam marcados
+*/
 @media (forced-colors: active) {
   .bar i,
   .pile li,
@@ -3358,9 +3386,11 @@ html:not(.js) :is(.menu-btn, .theme-btn, .lang, .key-hint) {
     padding: 0 !important;
   }
 
-  /* flutuando em pares: a grade às vezes pulava inteira para a página 2, e as
-     colunas deixavam metade dela vazia.
-     Vale também para a mesa, que na tela empilha todos no mesmo lugar */
+  /*
+    flutuando em pares: a grade às vezes pulava inteira para a página 2, e as
+    colunas deixavam metade dela vazia.
+    Vale também para a mesa, que na tela empilha todos no mesmo lugar
+  */
   .entries,
   .turning:not(.listed) .entries {
     display: flow-root;

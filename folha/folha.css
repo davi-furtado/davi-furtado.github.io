@@ -1,5 +1,8 @@
-/* Folha do resumo: a mesma na tela e no papel. scripts/resumo.js põe este
-   arquivo dentro das páginas geradas, que ficam na raiz do site. */
+/*
+  Folha do resumo: a mesma na tela e no papel. scripts/resumo.js põe este
+  arquivo dentro das páginas geradas, que ficam na raiz do site.
+*/
+
 @font-face {
   font-family: 'Atkinson Hyperlegible Next Portfolio';
   src: url('assets/fonts/AtkinsonHyperlegibleNext.woff2') format('woff2');
