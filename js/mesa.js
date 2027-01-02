@@ -1,6 +1,7 @@
 // Mesa redonda dos projetos, vista da borda. Ela gira com a mão e, solta, segue
 // no embalo até parar com um projeto na frente.
 // Sem JavaScript, a mesma marcação é uma lista.
+
 {
   const table = document.getElementById('table')
   const track = table.querySelector('.entries')

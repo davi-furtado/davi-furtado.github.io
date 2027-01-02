@@ -1,5 +1,6 @@
 // Confere o site sem abrir o navegador: arquivos citados, ids, âncoras e
 // traduções. Uso: node scripts/verificar.js
+
 import { existsSync, readFileSync } from 'node:fs'
 
 const html = readFileSync('index.html', 'utf8')

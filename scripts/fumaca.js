@@ -1,5 +1,6 @@
 // Teste de fumaça: abre o site num navegador de verdade e confere o básico.
 // Uso: node scripts/fumaca.js [pasta]   (no GitHub, usa o Chrome já instalado)
+
 import { createReadStream, existsSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { extname, join, normalize } from 'node:path'

@@ -1,5 +1,6 @@
 // Monta o resumo (scripts/resumo.js) e o salva em PDF, nos dois idiomas.
 // Uso: node scripts/pdf.js [pasta]   (no GitHub, usa o Chrome já instalado)
+
 import { existsSync, statSync } from 'node:fs'
 import { join, normalize } from 'node:path'
 import { chromium } from 'playwright-core'

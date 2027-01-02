@@ -2,6 +2,7 @@
 // No Markdown, `Python` entre crases vira o ícone e o nome da tecnologia. O
 // ícone e a nota saem do index.html, para o resumo nunca discordar do site.
 // Uso: node scripts/resumo.js [pasta]
+
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
